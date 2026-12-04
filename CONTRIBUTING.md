@@ -3,7 +3,7 @@
 Thank you for looking. Right now:
 
 - **Issues are welcome**: bugs, confusing docs, a provider or framework you want supported, a failure mode we do not handle.
-- **Outside pull requests are not merged yet.** We will accept them once the contributor license agreement check ([CLA.md](CLA.md)) runs on every pull request. This notice will change when it does.
+- **Sign the contributor license agreement.** The CLA check (`.github/workflows/cla.yml`) comments on your first pull request; reply with the sentence it gives ([CLA.md](CLA.md)). A pull request is merged only after its author has signed.
 - **Security problems:** report them privately, as [SECURITY.md](SECURITY.md) explains. Do not open a public issue.
 
 ## Working on the code

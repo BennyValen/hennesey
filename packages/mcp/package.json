@@ -1,6 +1,6 @@
 {
   "name": "@hennesey/mcp",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "MCP server for Hennesey: let Claude Code, Cursor or Codex read runs, leases and unknown outcomes, and propose resolutions that a human approves.",
   "license": "Apache-2.0",
   "type": "module",

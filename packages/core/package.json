@@ -1,6 +1,6 @@
 {
   "name": "@hennesey/core",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Hennesey core: shared types, lease state machine, journal logic, lock logic, signing. Pure TypeScript, no I/O.",
   "license": "Apache-2.0",
   "type": "module",

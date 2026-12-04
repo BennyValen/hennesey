@@ -41,7 +41,7 @@ from .errors import (
 )
 from .merge import three_way_merge
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 __all__ = [
     "Hennesey", "Run", "Workspace", "TaskQueue", "Inbox", "ApprovalHandle",

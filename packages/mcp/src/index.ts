@@ -8,7 +8,7 @@
  * human-authority path.
  */
 
-export const MCP_VERSION = '0.4.0';
+export const MCP_VERSION = '0.5.0';
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
 export type Scope = 'read' | 'propose';

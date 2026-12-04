@@ -43,7 +43,7 @@ export { runInitProject, detectStack, upsertEnv, ensureGitignore, writeAgentFile
 export { CLI_SCHEMA, EXIT, CliError, exitCodeFor, errorJson } from './exit.js';
 export { formatEvent } from './commands/tui.js';
 
-export const VERSION = '0.4.0';
+export const VERSION = '0.5.0';
 
 const stderr: Out = (line = '') => process.stderr.write(`${line}\n`);
 const silent: Out = () => {};

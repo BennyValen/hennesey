@@ -17,6 +17,10 @@ Hennesey is open source under Apache-2.0, and the same people also run a paid ho
 
 ## How to sign
 
-When the CLA check is live, a bot comments on your first pull request with a link; signing takes one click with your GitHub account and covers all your later pull requests. Until then, we do not merge outside pull requests (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+A bot comments on your first pull request. To sign, reply on that pull request with this exact sentence:
+
+> I have read the CLA Document and I hereby sign the CLA
+
+Your signature (your GitHub user name, id and the time) is stored in this repository on the `cla-signatures` branch and covers all your later pull requests. A pull request is not merged until its author has signed (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 Contributing on behalf of a company? Contact us through the [contact page](https://hennesey-udsr.vercel.app/contact) for a company agreement first.
