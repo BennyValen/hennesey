@@ -1,0 +1,11 @@
+Hennesey
+Copyright 2026 The Hennesey authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+"Hennesey" and the Hennesey logo are trademarks of the Hennesey project and are
+not licensed under the Apache License; see TRADEMARK.md.
+
+This product includes software developed by third parties, each under its own
+license, as listed in the package.json and pyproject.toml files of each package
+(for example PGlite, Apache-2.0; zod, MIT; commander, MIT; PyYAML, MIT).

@@ -1,0 +1,420 @@
+{
+  "generated_at": "2026-11-24T18:45:19.951Z",
+  "machine": "AMD Ryzen 7 7435HS                             , 17 GB RAM, win32, Node v24.11.1",
+  "method": "With Hennesey: medians over the rounds of the real failure-injection suite (tests/failure-injection; real SIGKILLs against a local control plane with FAST_LEASE timings: 1.5 s TTL). Without Hennesey: a naive version of each scenario in scripts/proof.ts (no lease, no journal, plain retry), written by us to show the failure mode.",
+  "rounds": 3,
+  "scenarios": [
+    {
+      "id": 1,
+      "slug": "worker-killed",
+      "title": "Worker killed mid-run",
+      "problem": "A worker is SIGKILLed after two of three steps.",
+      "rounds": 3,
+      "with": {
+        "recover_ms": 1500,
+        "duplicate_effects": 0,
+        "data_lost": 0,
+        "steps_reexecuted": 0
+      },
+      "runs": [
+        {
+          "at": "2026-11-24T18:41:50.502Z",
+          "recover_ms": 1500,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "steps_reexecuted": 0
+        },
+        {
+          "at": "2026-11-24T18:43:08.888Z",
+          "recover_ms": 1480,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "steps_reexecuted": 0
+        },
+        {
+          "at": "2026-11-24T18:44:32.881Z",
+          "recover_ms": 1501,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "steps_reexecuted": 0
+        }
+      ],
+      "without": {
+        "recover_ms": null,
+        "duplicate_effects": 2,
+        "data_lost": 0,
+        "steps_reexecuted": 2
+      }
+    },
+    {
+      "id": 2,
+      "slug": "crash-window",
+      "title": "Crash after the charge, before it was recorded",
+      "problem": "The card is charged, then the worker dies before writing down that it did.",
+      "rounds": 3,
+      "with": {
+        "recover_ms": 1535,
+        "duplicate_effects": 0,
+        "data_lost": 0,
+        "charges": 1
+      },
+      "runs": [
+        {
+          "at": "2026-11-24T18:41:52.489Z",
+          "recover_ms": 1535,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "charges": 1
+        },
+        {
+          "at": "2026-11-24T18:43:10.876Z",
+          "recover_ms": 1538,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "charges": 1
+        },
+        {
+          "at": "2026-11-24T18:44:34.854Z",
+          "recover_ms": 1530,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "charges": 1
+        }
+      ],
+      "without": {
+        "recover_ms": null,
+        "duplicate_effects": 1,
+        "data_lost": 0,
+        "charges": 2
+      }
+    },
+    {
+      "id": 3,
+      "slug": "race",
+      "title": "50 workers grab one sandbox at once",
+      "problem": "Fifty workers try to take the same sandbox at the same moment.",
+      "rounds": 3,
+      "with": {
+        "recover_ms": null,
+        "decide_ms": 118,
+        "duplicate_effects": 0,
+        "owners": 1,
+        "conflicts": 49,
+        "data_lost": 0
+      },
+      "runs": [
+        {
+          "at": "2026-11-24T18:41:54.590Z",
+          "recover_ms": null,
+          "decide_ms": 120,
+          "duplicate_effects": 0,
+          "owners": 1,
+          "conflicts": 49,
+          "data_lost": 0
+        },
+        {
+          "at": "2026-11-24T18:43:12.999Z",
+          "recover_ms": null,
+          "decide_ms": 118,
+          "duplicate_effects": 0,
+          "owners": 1,
+          "conflicts": 49,
+          "data_lost": 0
+        },
+        {
+          "at": "2026-11-24T18:44:36.929Z",
+          "recover_ms": null,
+          "decide_ms": 117,
+          "duplicate_effects": 0,
+          "owners": 1,
+          "conflicts": 49,
+          "data_lost": 0
+        }
+      ],
+      "without": {
+        "recover_ms": null,
+        "duplicate_effects": 49,
+        "owners": 50,
+        "conflicts": 0,
+        "data_lost": 0
+      }
+    },
+    {
+      "id": 4,
+      "slug": "zombie",
+      "title": "A paused worker wakes up after being replaced",
+      "problem": "A worker freezes, loses its lease to a rescuer, then wakes up and carries on.",
+      "rounds": 3,
+      "with": {
+        "recover_ms": 12,
+        "duplicate_effects": 0,
+        "stale_actions_accepted": 0,
+        "data_lost": 0
+      },
+      "runs": [
+        {
+          "at": "2026-11-24T18:41:55.922Z",
+          "recover_ms": 15,
+          "duplicate_effects": 0,
+          "stale_actions_accepted": 0,
+          "data_lost": 0
+        },
+        {
+          "at": "2026-11-24T18:43:14.334Z",
+          "recover_ms": 12,
+          "duplicate_effects": 0,
+          "stale_actions_accepted": 0,
+          "data_lost": 0
+        },
+        {
+          "at": "2026-11-24T18:44:38.269Z",
+          "recover_ms": 12,
+          "duplicate_effects": 0,
+          "stale_actions_accepted": 0,
+          "data_lost": 0
+        }
+      ],
+      "without": {
+        "recover_ms": null,
+        "duplicate_effects": 1,
+        "stale_actions_accepted": 5,
+        "data_lost": 0
+      }
+    },
+    {
+      "id": 5,
+      "slug": "same-file",
+      "title": "Two agents write the same file",
+      "problem": "Two agents read the same file and both write their version.",
+      "rounds": 3,
+      "with": {
+        "recover_ms": null,
+        "duplicate_effects": 0,
+        "data_lost": 0,
+        "conflicts_detected": 1,
+        "silent_overwrites": 0
+      },
+      "runs": [
+        {
+          "at": "2026-11-24T18:42:07.106Z",
+          "recover_ms": null,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "conflicts_detected": 1,
+          "silent_overwrites": 0
+        },
+        {
+          "at": "2026-11-24T18:43:25.316Z",
+          "recover_ms": null,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "conflicts_detected": 1,
+          "silent_overwrites": 0
+        },
+        {
+          "at": "2026-11-24T18:44:48.811Z",
+          "recover_ms": null,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "conflicts_detected": 1,
+          "silent_overwrites": 0
+        }
+      ],
+      "without": {
+        "recover_ms": null,
+        "duplicate_effects": 0,
+        "data_lost": 1,
+        "conflicts_detected": 0,
+        "silent_overwrites": 1
+      }
+    },
+    {
+      "id": 6,
+      "slug": "dead-lock-owner",
+      "title": "The lock owner dies mid-write",
+      "problem": "An agent holding a write lock dies halfway through a file.",
+      "rounds": 3,
+      "with": {
+        "recover_ms": 1731,
+        "duplicate_effects": 0,
+        "data_lost": 0,
+        "partial_writes_reported": 1,
+        "lock_stuck": false
+      },
+      "runs": [
+        {
+          "at": "2026-11-24T18:42:09.623Z",
+          "recover_ms": 1730,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "partial_writes_reported": 1,
+          "lock_stuck": false
+        },
+        {
+          "at": "2026-11-24T18:43:27.808Z",
+          "recover_ms": 1731,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "partial_writes_reported": 1,
+          "lock_stuck": false
+        },
+        {
+          "at": "2026-11-24T18:44:51.235Z",
+          "recover_ms": 1732,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "partial_writes_reported": 1,
+          "lock_stuck": false
+        }
+      ],
+      "without": {
+        "recover_ms": null,
+        "duplicate_effects": 0,
+        "data_lost": 1,
+        "partial_writes_reported": 0,
+        "lock_stuck": true
+      }
+    },
+    {
+      "id": 7,
+      "slug": "denied",
+      "title": "Approval denied while work is in flight",
+      "problem": "A human denies a deploy after three reversible steps already ran.",
+      "rounds": 3,
+      "with": {
+        "recover_ms": 1032,
+        "duplicate_effects": 0,
+        "data_lost": 0,
+        "effects_undone": 3,
+        "effects_to_undo": 3,
+        "irreversible_flagged": 1
+      },
+      "runs": [
+        {
+          "at": "2026-11-24T18:42:10.784Z",
+          "recover_ms": 1032,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "effects_undone": 3,
+          "effects_to_undo": 3,
+          "irreversible_flagged": 1
+        },
+        {
+          "at": "2026-11-24T18:43:28.975Z",
+          "recover_ms": 1034,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "effects_undone": 3,
+          "effects_to_undo": 3,
+          "irreversible_flagged": 1
+        },
+        {
+          "at": "2026-11-24T18:44:52.387Z",
+          "recover_ms": 1019,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "effects_undone": 3,
+          "effects_to_undo": 3,
+          "irreversible_flagged": 1
+        }
+      ],
+      "without": {
+        "recover_ms": null,
+        "duplicate_effects": 0,
+        "data_lost": 0,
+        "effects_undone": 0,
+        "effects_to_undo": 3,
+        "irreversible_flagged": 0
+      }
+    },
+    {
+      "id": 8,
+      "slug": "sandbox-death",
+      "title": "The sandbox dies",
+      "problem": "The machine running the sandbox disappears.",
+      "rounds": 3,
+      "with": {
+        "recover_ms": 228,
+        "duplicate_effects": 0,
+        "data_lost": 0,
+        "files_restored": 2,
+        "files_total": 2
+      },
+      "runs": [
+        {
+          "at": "2026-11-24T18:42:11.070Z",
+          "recover_ms": 242,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "files_restored": 2,
+          "files_total": 2
+        },
+        {
+          "at": "2026-11-24T18:43:29.248Z",
+          "recover_ms": 228,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "files_restored": 2,
+          "files_total": 2
+        },
+        {
+          "at": "2026-11-24T18:44:52.658Z",
+          "recover_ms": 228,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "files_restored": 2,
+          "files_total": 2
+        }
+      ],
+      "without": {
+        "recover_ms": null,
+        "duplicate_effects": 0,
+        "data_lost": 2,
+        "files_restored": 0,
+        "files_total": 2
+      }
+    },
+    {
+      "id": 9,
+      "slug": "approval-wait",
+      "title": "Worker dies while waiting for a human",
+      "problem": "A worker asks for approval, then dies before the answer comes.",
+      "rounds": 3,
+      "with": {
+        "recover_ms": 1527,
+        "duplicate_effects": 0,
+        "data_lost": 0,
+        "approval_requests": 1
+      },
+      "runs": [
+        {
+          "at": "2026-11-24T18:42:13.597Z",
+          "recover_ms": 1525,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "approval_requests": 1
+        },
+        {
+          "at": "2026-11-24T18:43:31.595Z",
+          "recover_ms": 1529,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "approval_requests": 1
+        },
+        {
+          "at": "2026-11-24T18:44:55.012Z",
+          "recover_ms": 1527,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "approval_requests": 1
+        }
+      ],
+      "without": {
+        "recover_ms": null,
+        "duplicate_effects": 1,
+        "data_lost": 0,
+        "approval_requests": 2
+      }
+    }
+  ]
+}

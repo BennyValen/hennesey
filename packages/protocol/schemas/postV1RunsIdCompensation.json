@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "postV1RunsIdCompensation",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "since_checkpoint": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "all": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "entry_ids": {
+              "anyOf": [
+                {
+                  "maxItems": 1000,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

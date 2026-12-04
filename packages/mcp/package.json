@@ -1,0 +1,45 @@
+{
+  "name": "@hennesey/mcp",
+  "version": "0.4.0",
+  "description": "MCP server for Hennesey: let Claude Code, Cursor or Codex read runs, leases and unknown outcomes, and propose resolutions that a human approves.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "hennesey-mcp": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "hennesey-src": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "README.md",
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@hennesey/local-server": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BennyValen/hennesey.git",
+    "directory": "packages/mcp"
+  }
+}

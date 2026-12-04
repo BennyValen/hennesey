@@ -1,0 +1,31 @@
+{
+  "name": "@hennesey/protocol",
+  "version": "0.5.0",
+  "description": "The Hennesey protocol as data: OpenAPI 3.1, JSON Schemas for every request body, the error catalog, and the prose specification.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./openapi.json": "./openapi.json",
+    "./errors.json": "./errors.json",
+    "./schemas/*": "./schemas/*",
+    "./PROTOCOL.md": "./PROTOCOL.md"
+  },
+  "files": [
+    "README.md",
+    "PROTOCOL.md",
+    "openapi.json",
+    "errors.json",
+    "schemas"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node --conditions=hennesey-src --import tsx scripts/build.ts --check",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@hennesey/core": "workspace:*",
+    "@hennesey/local-server": "workspace:*"
+  }
+}

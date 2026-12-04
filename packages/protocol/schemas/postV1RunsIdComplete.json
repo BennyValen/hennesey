@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "postV1RunsIdComplete",
+  "type": "object",
+  "properties": {
+    "status": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "completed",
+            "failed"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

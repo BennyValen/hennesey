@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "putV1WorkspacesWs",
+  "type": "object",
+  "properties": {
+    "merge_policy": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "last-write-wins",
+            "block-and-notify",
+            "three-way-text-merge",
+            "custom"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sandbox_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "root": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 1000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

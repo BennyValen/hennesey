@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "postV1JournalIdReconcile",
+  "type": "object",
+  "properties": {
+    "result": {
+      "type": "string",
+      "enum": [
+        "happened",
+        "not_happened",
+        "cannot_tell"
+      ]
+    },
+    "outcome": {},
+    "note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 2000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "by": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "reconciler",
+            "human"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "result"
+  ]
+}

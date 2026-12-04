@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Enable pnpm
+        run: corepack enable
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Secret scan (working tree and full history)
+        run: node scripts/scan-secrets.mjs && node scripts/scan-history.mjs
+      - name: Generated files are current (local-server schema, protocol files)
+        run: pnpm check:generated
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Build
+        run: pnpm build
+      - name: Unit tests
+        run: pnpm test:unit
+      - name: Failure-injection suite (9 scenarios, real process kills, local server only)
+        run: pnpm test:failure
+      - name: Real-provider suite (dry run against the local adapter)
+        run: pnpm test:providers:dry
+      - name: Real-provider failure scenarios on Docker (GitHub's runners have Docker)
+        run: pnpm test:providers:docker
+      - name: Python SDK
+        run: python -m pip install -e "packages/sdk-py[test]" && pnpm test:py

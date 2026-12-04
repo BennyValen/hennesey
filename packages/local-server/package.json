@@ -1,0 +1,62 @@
+{
+  "name": "@hennesey/local-server",
+  "version": "0.5.0",
+  "description": "The Hennesey protocol for local development: leases, fencing, the intent journal, workspaces and approvals in one process (PGlite). Used by `hennesey dev`.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "hennesey-src": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./pglite": {
+      "hennesey-src": "./src/pglite.ts",
+      "types": "./dist/pglite.d.ts",
+      "import": "./dist/pglite.js"
+    },
+    "./node": {
+      "hennesey-src": "./src/node.ts",
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    }
+  },
+  "files": [
+    "README.md",
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./pglite": {
+        "types": "./dist/pglite.d.ts",
+        "import": "./dist/pglite.js"
+      },
+      "./node": {
+        "types": "./dist/node.d.ts",
+        "import": "./dist/node.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.17",
+    "@hennesey/core": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BennyValen/hennesey.git",
+    "directory": "packages/local-server"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

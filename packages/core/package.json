@@ -1,0 +1,46 @@
+{
+  "name": "@hennesey/core",
+  "version": "0.4.0",
+  "description": "Hennesey core: shared types, lease state machine, journal logic, lock logic, signing. Pure TypeScript, no I/O.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "hennesey-src": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README.md",
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.4.0",
+    "node-diff3": "^4.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BennyValen/hennesey.git",
+    "directory": "packages/core"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

@@ -1,0 +1,5038 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Hennesey API",
+    "version": "0.5.0",
+    "description": "Durable sandbox leases, an intent journal, workspace conflict control and human approvals for AI agents. The same contract is served by the open-source local server (hennesey dev) and by the hosted control plane; routes marked \"Hosted service only\" exist only there. Every error has the shape in components.schemas.Error. Generated from the route table; see https://hennesey-udsr.vercel.app/docs/protocol for the protocol.",
+    "license": {
+      "name": "Apache-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://hennesey-udsr.vercel.app"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Authorization: Bearer <key or token>"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "why",
+              "fix",
+              "retry_safe",
+              "docs_url",
+              "details"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "LeaseConflict",
+                  "LeaseLost",
+                  "LeaseNotFound",
+                  "LeaseNotClaimable",
+                  "LeaseTampered",
+                  "WriteConflict",
+                  "ResourceLocked",
+                  "AuthorityRevoked",
+                  "ApprovalDenied",
+                  "ApprovalExpired",
+                  "TaskLost",
+                  "IdempotencyConflict",
+                  "OutcomeUnknown",
+                  "ProviderUnavailable",
+                  "InvalidTransition",
+                  "NotFound",
+                  "ValidationError",
+                  "Unauthorized",
+                  "Forbidden",
+                  "RateLimited",
+                  "PlanLimitExceeded",
+                  "HostedOnly",
+                  "InternalError"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              },
+              "fix": {
+                "type": "string"
+              },
+              "retry_safe": {
+                "type": "boolean"
+              },
+              "docs_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "details": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/v1/whoami": {
+      "get": {
+        "operationId": "getV1Whoami",
+        "tags": [
+          "Health"
+        ],
+        "summary": "GET /v1/whoami",
+        "description": "Project API key or approver token.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/keys": {
+      "get": {
+        "operationId": "getV1Keys",
+        "tags": [
+          "Keys"
+        ],
+        "summary": "GET /v1/keys",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver. Hosted service only (API key management); the local server answers HostedOnly.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postV1Keys",
+        "tags": [
+          "Keys"
+        ],
+        "summary": "POST /v1/keys",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver. Hosted service only (API key management); the local server answers HostedOnly.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/keys/{id}/revoke": {
+      "post": {
+        "operationId": "postV1KeysIdRevoke",
+        "tags": [
+          "Keys"
+        ],
+        "summary": "POST /v1/keys/:id/revoke",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver. Hosted service only (API key management); the local server answers HostedOnly.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvers": {
+      "post": {
+        "operationId": "postV1Approvers",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "POST /v1/approvers",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver. Hosted service only (Approver identities); the local server answers HostedOnly.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "roles": {
+                    "anyOf": [
+                      {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "label": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "webhook_url": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "format": "uri"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "user_id"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getV1Approvers",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "GET /v1/approvers",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver. Hosted service only (Approver identities); the local server answers HostedOnly.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvers/{id}/revoke": {
+      "post": {
+        "operationId": "postV1ApproversIdRevoke",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "POST /v1/approvers/:id/revoke",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver. Hosted service only (Approver identities); the local server answers HostedOnly.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/leases": {
+      "post": {
+        "operationId": "postV1Leases",
+        "tags": [
+          "Leases"
+        ],
+        "summary": "POST /v1/leases",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sandbox_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "provider": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "e2b",
+                          "fly",
+                          "daytona",
+                          "local",
+                          "docker",
+                          "mock"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "worker_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "agent_run_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "ttl_ms": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 100,
+                        "maximum": 86400000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "heartbeat_interval_ms": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 50,
+                        "maximum": 86400000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "transfer_grace_period_ms": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 86400000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "snapshot_ref": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "process_manifest": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "sandbox_id",
+                  "worker_id",
+                  "agent_run_id"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getV1Leases",
+        "tags": [
+          "Leases"
+        ],
+        "summary": "GET /v1/leases",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "agent_run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "sandbox_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "active",
+                "transferring",
+                "expired",
+                "released"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/leases/claim": {
+      "post": {
+        "operationId": "postV1LeasesClaim",
+        "tags": [
+          "Leases"
+        ],
+        "summary": "POST /v1/leases/claim",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "worker_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "lease_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sandbox_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "agent_run_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "worker_id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/leases/{id}": {
+      "get": {
+        "operationId": "getV1LeasesId",
+        "tags": [
+          "Leases"
+        ],
+        "summary": "GET /v1/leases/:id",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/leases/{id}/history": {
+      "get": {
+        "operationId": "getV1LeasesIdHistory",
+        "tags": [
+          "Leases"
+        ],
+        "summary": "GET /v1/leases/:id/history",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/leases/{id}/heartbeat": {
+      "post": {
+        "operationId": "postV1LeasesIdHeartbeat",
+        "tags": [
+          "Leases"
+        ],
+        "summary": "POST /v1/leases/:id/heartbeat",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "worker_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "process_manifest": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "snapshot_ref": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "worker_id",
+                  "version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/leases/{id}/transfer": {
+      "post": {
+        "operationId": "postV1LeasesIdTransfer",
+        "tags": [
+          "Leases"
+        ],
+        "summary": "POST /v1/leases/:id/transfer",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "worker_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "target_worker_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "worker_id",
+                  "version",
+                  "target_worker_id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/leases/{id}/release": {
+      "post": {
+        "operationId": "postV1LeasesIdRelease",
+        "tags": [
+          "Leases"
+        ],
+        "summary": "POST /v1/leases/:id/release",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "worker_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "reason": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "worker_id",
+                  "version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/leases/{id}/failover": {
+      "post": {
+        "operationId": "postV1LeasesIdFailover",
+        "tags": [
+          "Leases"
+        ],
+        "summary": "POST /v1/leases/:id/failover",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "worker_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "sandbox_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "provider": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "e2b",
+                          "fly",
+                          "daytona",
+                          "local",
+                          "docker",
+                          "mock"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reason": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "worker_id",
+                  "version",
+                  "sandbox_id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs": {
+      "get": {
+        "operationId": "getV1Runs",
+        "tags": [
+          "Runs"
+        ],
+        "summary": "GET /v1/runs",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{id}": {
+      "get": {
+        "operationId": "getV1RunsId",
+        "tags": [
+          "Runs"
+        ],
+        "summary": "GET /v1/runs/:id",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{id}/timeline": {
+      "get": {
+        "operationId": "getV1RunsIdTimeline",
+        "tags": [
+          "Runs"
+        ],
+        "summary": "GET /v1/runs/:id/timeline",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{id}/recover": {
+      "post": {
+        "operationId": "postV1RunsIdRecover",
+        "tags": [
+          "Runs"
+        ],
+        "summary": "POST /v1/runs/:id/recover",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{id}/complete": {
+      "post": {
+        "operationId": "postV1RunsIdComplete",
+        "tags": [
+          "Runs"
+        ],
+        "summary": "POST /v1/runs/:id/complete",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "completed",
+                          "failed"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{id}/compensation": {
+      "post": {
+        "operationId": "postV1RunsIdCompensation",
+        "tags": [
+          "Runs"
+        ],
+        "summary": "POST /v1/runs/:id/compensation",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "since_checkpoint": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 500
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "all": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          },
+                          "entry_ids": {
+                            "anyOf": [
+                              {
+                                "maxItems": 1000,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 200
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{id}/compensation/done": {
+      "post": {
+        "operationId": "postV1RunsIdCompensationDone",
+        "tags": [
+          "Runs"
+        ],
+        "summary": "POST /v1/runs/:id/compensation/done",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/journal": {
+      "post": {
+        "operationId": "postV1Journal",
+        "tags": [
+          "Journal"
+        ],
+        "summary": "POST /v1/journal",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "run_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "effect_type": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "params": {},
+                  "idempotency_key": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "compensable": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "irreversible": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "approval_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "run_id",
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getV1Journal",
+        "tags": [
+          "Journal"
+        ],
+        "summary": "GET /v1/journal",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "confirmed",
+                "failed",
+                "unknown",
+                "compensated"
+              ]
+            }
+          },
+          {
+            "name": "since_seq",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            }
+          },
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/journal/{id}": {
+      "get": {
+        "operationId": "getV1JournalId",
+        "tags": [
+          "Journal"
+        ],
+        "summary": "GET /v1/journal/:id",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/journal/{id}/outcome": {
+      "post": {
+        "operationId": "postV1JournalIdOutcome",
+        "tags": [
+          "Journal"
+        ],
+        "summary": "POST /v1/journal/:id/outcome",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "confirmed",
+                      "failed"
+                    ]
+                  },
+                  "outcome": {},
+                  "error": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 10000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "state"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/journal/{id}/reconcile": {
+      "post": {
+        "operationId": "postV1JournalIdReconcile",
+        "tags": [
+          "Journal"
+        ],
+        "summary": "POST /v1/journal/:id/reconcile",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "result": {
+                    "type": "string",
+                    "enum": [
+                      "happened",
+                      "not_happened",
+                      "cannot_tell"
+                    ]
+                  },
+                  "outcome": {},
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "by": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "reconciler",
+                          "human"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "result"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/journal/{id}/compensated": {
+      "post": {
+        "operationId": "postV1JournalIdCompensated",
+        "tags": [
+          "Journal"
+        ],
+        "summary": "POST /v1/journal/:id/compensated",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "result": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/journal/{id}/compensation-failed": {
+      "post": {
+        "operationId": "postV1JournalIdCompensationfailed",
+        "tags": [
+          "Journal"
+        ],
+        "summary": "POST /v1/journal/:id/compensation-failed",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "error": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 10000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/journal/{id}/proposals": {
+      "post": {
+        "operationId": "postV1JournalIdProposals",
+        "tags": [
+          "Journal"
+        ],
+        "summary": "POST /v1/journal/:id/proposals",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver. Hosted service only (Resolution proposals); the local server answers HostedOnly.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/checkpoints": {
+      "post": {
+        "operationId": "postV1Checkpoints",
+        "tags": [
+          "Snapshots"
+        ],
+        "summary": "POST /v1/checkpoints",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "run_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "snapshot_ref": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "portable_snapshot_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "run_id",
+                  "label"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getV1Checkpoints",
+        "tags": [
+          "Snapshots"
+        ],
+        "summary": "GET /v1/checkpoints",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "label",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/snapshots": {
+      "post": {
+        "operationId": "postV1Snapshots",
+        "tags": [
+          "Snapshots"
+        ],
+        "summary": "POST /v1/snapshots",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "run_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sandbox_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "e2b",
+                      "fly",
+                      "daytona",
+                      "local",
+                      "docker",
+                      "mock"
+                    ]
+                  },
+                  "manifest": {
+                    "type": "object",
+                    "properties": {
+                      "format": {
+                        "type": "string",
+                        "const": "hennesey-portable-v1"
+                      },
+                      "root": {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      "files": {
+                        "maxItems": 200000,
+                        "type": "array",
+                        "items": {}
+                      },
+                      "created_at": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      }
+                    },
+                    "required": [
+                      "format",
+                      "root",
+                      "files",
+                      "created_at",
+                      "source"
+                    ],
+                    "additionalProperties": {}
+                  },
+                  "size_bytes": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "sandbox_id",
+                  "provider",
+                  "manifest"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getV1Snapshots",
+        "tags": [
+          "Snapshots"
+        ],
+        "summary": "GET /v1/snapshots",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/snapshots/{id}": {
+      "get": {
+        "operationId": "getV1SnapshotsId",
+        "tags": [
+          "Snapshots"
+        ],
+        "summary": "GET /v1/snapshots/:id",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/snapshots/{id}/blob": {
+      "put": {
+        "operationId": "putV1SnapshotsIdBlob",
+        "tags": [
+          "Snapshots"
+        ],
+        "summary": "PUT /v1/snapshots/:id/blob",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getV1SnapshotsIdBlob",
+        "tags": [
+          "Snapshots"
+        ],
+        "summary": "GET /v1/snapshots/:id/blob",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/snapshots/{id}/complete": {
+      "post": {
+        "operationId": "postV1SnapshotsIdComplete",
+        "tags": [
+          "Snapshots"
+        ],
+        "summary": "POST /v1/snapshots/:id/complete",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "size_bytes": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{ws}": {
+      "put": {
+        "operationId": "putV1WorkspacesWs",
+        "tags": [
+          "Workspaces"
+        ],
+        "summary": "PUT /v1/workspaces/:ws",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ws",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "merge_policy": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "last-write-wins",
+                          "block-and-notify",
+                          "three-way-text-merge",
+                          "custom"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sandbox_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "root": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getV1WorkspacesWs",
+        "tags": [
+          "Workspaces"
+        ],
+        "summary": "GET /v1/workspaces/:ws",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ws",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{ws}/locks": {
+      "post": {
+        "operationId": "postV1WorkspacesWsLocks",
+        "tags": [
+          "Workspaces"
+        ],
+        "summary": "POST /v1/workspaces/:ws/locks",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ws",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "agent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "read",
+                      "write"
+                    ]
+                  }
+                },
+                "required": [
+                  "agent_id",
+                  "pattern",
+                  "mode"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getV1WorkspacesWsLocks",
+        "tags": [
+          "Workspaces"
+        ],
+        "summary": "GET /v1/workspaces/:ws/locks",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ws",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{ws}/locks/{lock}/release": {
+      "post": {
+        "operationId": "postV1WorkspacesWsLocksLockRelease",
+        "tags": [
+          "Workspaces"
+        ],
+        "summary": "POST /v1/workspaces/:ws/locks/:lock/release",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ws",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lock",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "agent_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{ws}/cleanup": {
+      "post": {
+        "operationId": "postV1WorkspacesWsCleanup",
+        "tags": [
+          "Workspaces"
+        ],
+        "summary": "POST /v1/workspaces/:ws/cleanup",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ws",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{ws}/files": {
+      "get": {
+        "operationId": "getV1WorkspacesWsFiles",
+        "tags": [
+          "Workspaces"
+        ],
+        "summary": "GET /v1/workspaces/:ws/files",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ws",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 4096
+            }
+          },
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postV1WorkspacesWsFiles",
+        "tags": [
+          "Workspaces"
+        ],
+        "summary": "POST /v1/workspaces/:ws/files",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ws",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "base_version": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "content_hash": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "content": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "agent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "force": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "path",
+                  "content_hash",
+                  "agent_id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{ws}/files/content": {
+      "get": {
+        "operationId": "getV1WorkspacesWsFilesContent",
+        "tags": [
+          "Workspaces"
+        ],
+        "summary": "GET /v1/workspaces/:ws/files/content",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ws",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queues/{queue}/tasks": {
+      "post": {
+        "operationId": "postV1QueuesQueueTasks",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "POST /v1/queues/:queue/tasks",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "queue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tasks": {
+                    "minItems": 1,
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "payload": {},
+                        "resources": {
+                          "anyOf": [
+                            {
+                              "maxItems": 100,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "pattern": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 1000
+                                  },
+                                  "mode": {
+                                    "type": "string",
+                                    "enum": [
+                                      "read",
+                                      "write"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "pattern",
+                                  "mode"
+                                ]
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "depends_on": {
+                          "anyOf": [
+                            {
+                              "maxItems": 500,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "max_attempts": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "task_id": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 200
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "group_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "conflict_mode": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "serialize",
+                          "reject"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "tasks"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/queues/{queue}/claim": {
+      "post": {
+        "operationId": "postV1QueuesQueueClaim",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "POST /v1/queues/:queue/claim",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "queue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "agent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "visibility_timeout_ms": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 100,
+                        "maximum": 86400000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "agent_id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tasks": {
+      "get": {
+        "operationId": "getV1Tasks",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "GET /v1/tasks",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "queue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "group_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "queued",
+                "claimed",
+                "completed",
+                "failed",
+                "dead"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tasks/{id}": {
+      "get": {
+        "operationId": "getV1TasksId",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "GET /v1/tasks/:id",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tasks/{id}/complete": {
+      "post": {
+        "operationId": "postV1TasksIdComplete",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "POST /v1/tasks/:id/complete",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "agent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "claim_token": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "result": {}
+                },
+                "required": [
+                  "agent_id",
+                  "claim_token"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tasks/{id}/fail": {
+      "post": {
+        "operationId": "postV1TasksIdFail",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "POST /v1/tasks/:id/fail",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "agent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "claim_token": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "error": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 10000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "retry": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "agent_id",
+                  "claim_token"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tasks/{id}/extend": {
+      "post": {
+        "operationId": "postV1TasksIdExtend",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "POST /v1/tasks/:id/extend",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "agent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "claim_token": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "visibility_timeout_ms": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 100,
+                        "maximum": 86400000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "agent_id",
+                  "claim_token"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/messages": {
+      "post": {
+        "operationId": "postV1Messages",
+        "tags": [
+          "Messages"
+        ],
+        "summary": "POST /v1/messages",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "to": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "from": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "body": {},
+                  "run_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "to",
+                  "from"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/agents/{agent}/inbox/receive": {
+      "post": {
+        "operationId": "postV1AgentsAgentInboxReceive",
+        "tags": [
+          "Messages"
+        ],
+        "summary": "POST /v1/agents/:agent/inbox/receive",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "agent",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "max": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "visibility_timeout_ms": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 100,
+                        "maximum": 86400000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/messages/{id}/ack": {
+      "post": {
+        "operationId": "postV1MessagesIdAck",
+        "tags": [
+          "Messages"
+        ],
+        "summary": "POST /v1/messages/:id/ack",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "agent_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/policies": {
+      "put": {
+        "operationId": "putV1Policies",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "PUT /v1/policies",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "policies": {
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "action": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "approvers": {
+                          "minItems": 1,
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        }
+                      },
+                      "required": [
+                        "action",
+                        "approvers"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "users": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "roles": {
+                              "anyOf": [
+                                {
+                                  "maxItems": 50,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 64
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "webhook_url": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2000,
+                        "format": "uri"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "actor": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "policies"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getV1Policies",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "GET /v1/policies",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvals": {
+      "post": {
+        "operationId": "postV1Approvals",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "POST /v1/approvals",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "run_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "action": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  },
+                  "context": {},
+                  "request_key": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "run_id",
+                  "action"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getV1Approvals",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "GET /v1/approvals",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "approved",
+                "denied",
+                "expired",
+                "revoked"
+              ]
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "x-hennesey-lease-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-worker-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          },
+          {
+            "name": "x-hennesey-lease-version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fence: the lease you act under."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvals/{id}": {
+      "get": {
+        "operationId": "getV1ApprovalsId",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "GET /v1/approvals/:id",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvals/{id}/approve": {
+      "post": {
+        "operationId": "postV1ApprovalsIdApprove",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "POST /v1/approvals/:id/approve",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "comment": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "user_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvals/{id}/deny": {
+      "post": {
+        "operationId": "postV1ApprovalsIdDeny",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "POST /v1/approvals/:id/deny",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "comment": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "user_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvals/{id}/revoke": {
+      "post": {
+        "operationId": "postV1ApprovalsIdRevoke",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "POST /v1/approvals/:id/revoke",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "comment": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "user_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvals/{id}/links": {
+      "post": {
+        "operationId": "postV1ApprovalsIdLinks",
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "POST /v1/approvals/:id/links",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver. Hosted service only (Signed approval links); the local server answers HostedOnly.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "approver_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approve",
+                      "deny"
+                    ]
+                  }
+                },
+                "required": [
+                  "approver_id",
+                  "decision"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audit": {
+      "get": {
+        "operationId": "getV1Audit",
+        "tags": [
+          "Audit"
+        ],
+        "summary": "GET /v1/audit",
+        "description": "Project API key (hk_…). On the local server, the project key is also the single approver. Hosted service only (The audit log); the local server answers HostedOnly.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (JSON)."
+          },
+          "default": {
+            "description": "Error. See /docs/errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "postV1ApprovalsIdLinks",
+  "type": "object",
+  "properties": {
+    "approver_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "approve",
+        "deny"
+      ]
+    }
+  },
+  "required": [
+    "approver_id",
+    "decision"
+  ]
+}

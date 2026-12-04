@@ -1,0 +1,66 @@
+{
+  "name": "hennesey",
+  "version": "0.4.0",
+  "description": "Hennesey TypeScript SDK: durable sandbox leases, an intent journal for side effects, multi-agent workspace conflict control, and human approval policies.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "keywords": [
+    "agents",
+    "sandbox",
+    "e2b",
+    "durable",
+    "orchestration",
+    "leases",
+    "idempotency"
+  ],
+  "exports": {
+    ".": {
+      "hennesey-src": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README.md",
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hennesey/adapters": "workspace:*",
+    "@hennesey/core": "workspace:*",
+    "yaml": "^2.9.1"
+  },
+  "peerDependencies": {
+    "@supabase/supabase-js": ">=2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@supabase/supabase-js": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BennyValen/hennesey.git",
+    "directory": "packages/sdk-ts"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "hennesey": "./dist/bin.js"
+  }
+}

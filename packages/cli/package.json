@@ -1,0 +1,50 @@
+{
+  "name": "@hennesey/cli",
+  "version": "0.4.0",
+  "description": "The hennesey command line: local control plane (hennesey dev), demo, doctor, approvals, inspection.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "hennesey": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "hennesey-src": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "README.md",
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hennesey/adapters": "workspace:*",
+    "@hennesey/core": "workspace:*",
+    "@hennesey/local-server": "workspace:*",
+    "commander": "^15.1.0",
+    "hennesey": "workspace:*",
+    "picocolors": "^1.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BennyValen/hennesey.git",
+    "directory": "packages/cli"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

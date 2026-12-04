@@ -1,0 +1,495 @@
+{
+  "measured_at": "2026-11-23T11:19:38.751Z",
+  "machine": {
+    "cpu": "AMD Ryzen 7 7435HS",
+    "cores": 16,
+    "ram_gb": 15.8,
+    "os": "win32 10.0.26300",
+    "node": "v24.11.1"
+  },
+  "method": "scripts/bench.ts",
+  "lease_latency_local": {
+    "label": "local (PGlite)",
+    "acquire": {
+      "n": 300,
+      "p50": 2.4,
+      "p95": 3.4,
+      "p99": 5.3,
+      "mean": 2.5,
+      "min": 1.8,
+      "max": 6.5
+    },
+    "release": {
+      "n": 300,
+      "p50": 2.5,
+      "p95": 3.6,
+      "p99": 4.6,
+      "mean": 2.6,
+      "min": 2,
+      "max": 6
+    }
+  },
+  "lease_latency_postgres": {
+    "label": "real PostgreSQL (local)",
+    "acquire": {
+      "n": 300,
+      "p50": 2.8,
+      "p95": 4,
+      "p99": 5.2,
+      "mean": 2.9,
+      "min": 2.2,
+      "max": 6.6
+    },
+    "release": {
+      "n": 300,
+      "p50": 2.9,
+      "p95": 3.9,
+      "p99": 5.5,
+      "mean": 3,
+      "min": 2.2,
+      "max": 6.1
+    }
+  },
+  "kill_to_recovered": [
+    {
+      "ttl_ms": 2000,
+      "heartbeat_interval_ms": 400,
+      "kill_to_recovered": {
+        "n": 8,
+        "p50": 1880.1,
+        "p95": 1995.9,
+        "p99": 1995.9,
+        "mean": 1814.2,
+        "min": 1669.6,
+        "max": 1995.9
+      },
+      "kill_to_claimed": {
+        "n": 8,
+        "p50": 1871,
+        "p95": 1979,
+        "p99": 1979,
+        "mean": 1803.1,
+        "min": 1661,
+        "max": 1979
+      }
+    },
+    {
+      "ttl_ms": 5000,
+      "heartbeat_interval_ms": 1000,
+      "kill_to_recovered": {
+        "n": 5,
+        "p50": 4392.3,
+        "p95": 5010.4,
+        "p99": 5010.4,
+        "mean": 4377.3,
+        "min": 3834.4,
+        "max": 5010.4
+      },
+      "kill_to_claimed": {
+        "n": 5,
+        "p50": 4383,
+        "p95": 5001,
+        "p99": 5001,
+        "mean": 4365.8,
+        "min": 3824,
+        "max": 5001
+      }
+    }
+  ],
+  "portable_snapshots": [
+    {
+      "workspace": "small",
+      "files": 100,
+      "raw_bytes": 68560,
+      "snapshot_bytes": 3330,
+      "compression_ratio": 20.59,
+      "snapshot_ms": 150,
+      "upload_ms": 9,
+      "download_ms": 4,
+      "restore_ms": 148,
+      "failover_local_to_local_ms": 159
+    },
+    {
+      "workspace": "medium",
+      "files": 1020,
+      "raw_bytes": 1430331,
+      "snapshot_bytes": 315025,
+      "compression_ratio": 4.54,
+      "snapshot_ms": 1286,
+      "upload_ms": 26,
+      "download_ms": 6,
+      "restore_ms": 1404,
+      "failover_local_to_local_ms": 1379
+    },
+    {
+      "workspace": "large",
+      "files": 1008,
+      "raw_bytes": 17486576,
+      "snapshot_bytes": 16815761,
+      "compression_ratio": 1.04,
+      "snapshot_ms": 1649,
+      "upload_ms": 64,
+      "download_ms": 59,
+      "restore_ms": 1467,
+      "failover_local_to_local_ms": 1527
+    }
+  ],
+  "failover_mock_to_local": {
+    "workspace": "50 files, ~22 KB",
+    "n": 10,
+    "p50": 82.7,
+    "p95": 89.7,
+    "p99": 89.7,
+    "mean": 82.6,
+    "min": 77.6,
+    "max": 89.7
+  },
+  "lease_latency_cloud": {
+    "label": "live Vercel + Supabase",
+    "acquire": {
+      "n": 50,
+      "p50": 2969.3,
+      "p95": 3317.8,
+      "p99": 3420.8,
+      "mean": 2998.2,
+      "min": 2873.1,
+      "max": 3420.8
+    },
+    "release": {
+      "n": 50,
+      "p50": 2570.3,
+      "p95": 2956.2,
+      "p99": 3110,
+      "mean": 2622.5,
+      "min": 2512.3,
+      "max": 3110
+    },
+    "note": "measured 2026-11-23T11:07:11.435Z against the deployed version (commit a8df20a, 8 SQL round trips per acquire), functions in iad1"
+  },
+  "lease_latency_local_before_roundtrip_optimization": {
+    "label": "local (PGlite)",
+    "acquire": {
+      "n": 300,
+      "p50": 2.6,
+      "p95": 3.7,
+      "p99": 5.2,
+      "mean": 2.8,
+      "min": 2.1,
+      "max": 6.9
+    },
+    "release": {
+      "n": 300,
+      "p50": 2.5,
+      "p95": 3.9,
+      "p99": 5.8,
+      "mean": 2.7,
+      "min": 2,
+      "max": 7.1
+    }
+  },
+  "lease_latency_postgres_before_roundtrip_optimization": {
+    "label": "real PostgreSQL (local)",
+    "acquire": {
+      "n": 300,
+      "p50": 3.3,
+      "p95": 4.8,
+      "p99": 9.9,
+      "mean": 3.6,
+      "min": 2.6,
+      "max": 14.3
+    },
+    "release": {
+      "n": 300,
+      "p50": 3.2,
+      "p95": 4.6,
+      "p99": 20,
+      "mean": 3.6,
+      "min": 2.5,
+      "max": 28
+    }
+  },
+  "sql_round_trips": {
+    "before": {
+      "acquire": 8,
+      "heartbeat": 4,
+      "intent": 7,
+      "outcome": 6,
+      "release": 7
+    },
+    "after": {
+      "acquire": 4,
+      "heartbeat": 4,
+      "intent": 5,
+      "outcome": 5,
+      "release": 4
+    },
+    "method": "scripts/roundtrips.ts"
+  },
+  "cloud_runs": [
+    {
+      "measured_at": "2026-11-23T15:33:11.989Z",
+      "server_version": "0.2.0",
+      "function_region": "iad1",
+      "note": "commit 10db2e3 (4 round trips per acquire), before the region change",
+      "acquire": {
+        "n": 50,
+        "p50": 2151.7,
+        "p95": 2587.8,
+        "p99": 2624.8,
+        "mean": 2230.3,
+        "min": 2095.5,
+        "max": 2624.8
+      },
+      "release": {
+        "n": 50,
+        "p50": 2154.1,
+        "p95": 2561.7,
+        "p99": 2739.6,
+        "mean": 2240.5,
+        "min": 2090.8,
+        "max": 2739.6
+      }
+    },
+    {
+      "measured_at": "2026-11-23T15:35:14.145Z",
+      "server_version": "0.2.0",
+      "function_region": "bom1",
+      "note": "commit 3fa9130: functions in bom1, same region as the database",
+      "acquire": {
+        "n": 50,
+        "p50": 137.7,
+        "p95": 205.4,
+        "p99": 206,
+        "mean": 146.3,
+        "min": 106.5,
+        "max": 206
+      },
+      "release": {
+        "n": 50,
+        "p50": 131.9,
+        "p95": 205.8,
+        "p99": 277.9,
+        "mean": 147.9,
+        "min": 102.9,
+        "max": 277.9
+      }
+    }
+  ],
+  "provider_runs": [
+    {
+      "measured_at": "2026-11-23T15:52:02.719Z",
+      "provider": "e2b",
+      "create": {
+        "n": 5,
+        "p50": 1092.9,
+        "p95": 2369.9,
+        "p99": 2369.9,
+        "mean": 1371.4,
+        "min": 1012.8,
+        "max": 2369.9
+      },
+      "native_pause": {
+        "n": 3,
+        "p50": 508.8,
+        "p95": 599.1,
+        "p99": 599.1,
+        "mean": 536.2,
+        "min": 500.8,
+        "max": 599.1
+      },
+      "native_resume": {
+        "n": 3,
+        "p50": 524.8,
+        "p95": 617.3,
+        "p99": 617.3,
+        "mean": 547.4,
+        "min": 500.1,
+        "max": 617.3
+      },
+      "portable_small": {
+        "files": 100,
+        "raw_bytes": 68560,
+        "snapshot_bytes": 3327,
+        "write_files_ms": 39761,
+        "snapshot_ms": 98008,
+        "restore_ms": 42185
+      },
+      "failover_to_local": {
+        "workspace": "20 files, ~8 KB",
+        "n": 3,
+        "p50": 59.1,
+        "p95": 70.9,
+        "p99": 70.9,
+        "mean": 62.6,
+        "min": 57.8,
+        "max": 70.9
+      },
+      "note": "portable snapshots built file by file (one API call per file and directory); janitor warnings in this run were false alarms (double destroy), nothing was left running"
+    },
+    {
+      "measured_at": "2026-11-23T16:00:45.812Z",
+      "provider": "e2b",
+      "create": {
+        "n": 5,
+        "p50": 1228.9,
+        "p95": 2632.8,
+        "p99": 2632.8,
+        "mean": 1521.1,
+        "min": 1144.7,
+        "max": 2632.8
+      },
+      "native_pause": {
+        "n": 3,
+        "p50": 559.6,
+        "p95": 594.7,
+        "p99": 594.7,
+        "mean": 533.4,
+        "min": 446,
+        "max": 594.7
+      },
+      "native_resume": {
+        "n": 3,
+        "p50": 509.5,
+        "p95": 611.1,
+        "p99": 611.1,
+        "mean": 527.4,
+        "min": 461.6,
+        "max": 611.1
+      },
+      "portable_small": {
+        "files": 100,
+        "raw_bytes": 68560,
+        "snapshot_bytes": 3564,
+        "write_files_ms": 40430,
+        "snapshot_ms": 1894,
+        "restore_ms": 1145
+      },
+      "failover_to_local": {
+        "workspace": "20 files, ~8 KB",
+        "n": 3,
+        "p50": 62.8,
+        "p95": 68.8,
+        "p99": 68.8,
+        "mean": 63.2,
+        "min": 57.9,
+        "max": 68.8
+      },
+      "note": "portable snapshots built by the sandbox itself (tar inside the sandbox, one download / one upload)"
+    },
+    {
+      "measured_at": "2026-11-23T16:47:50.980Z",
+      "provider": "fly",
+      "create": {
+        "n": 5,
+        "p50": 2829.1,
+        "p95": 5260.7,
+        "p99": 5260.7,
+        "mean": 3267.2,
+        "min": 2286.4,
+        "max": 5260.7
+      },
+      "native_pause": {
+        "n": 3,
+        "p50": 641.4,
+        "p95": 699.5,
+        "p99": 699.5,
+        "mean": 660.3,
+        "min": 640,
+        "max": 699.5
+      },
+      "native_resume": {
+        "n": 3,
+        "p50": 1663.8,
+        "p95": 1960.9,
+        "p99": 1960.9,
+        "mean": 1729.1,
+        "min": 1562.6,
+        "max": 1960.9
+      },
+      "portable_small": {
+        "files": 100,
+        "raw_bytes": 68560,
+        "snapshot_bytes": 3555,
+        "write_files_ms": 53762,
+        "snapshot_ms": 1638,
+        "restore_ms": 1918
+      },
+      "failover_to_local": {
+        "workspace": "20 files, ~8 KB",
+        "n": 3,
+        "p50": 61.7,
+        "p95": 62.5,
+        "p99": 62.5,
+        "mean": 60.8,
+        "min": 58.3,
+        "max": 62.5
+      },
+      "note": "Fly Sprites ($1 trial account, max 3 sprites at a time); tar fast path"
+    },
+    {
+      "measured_at": "2026-11-23T16:50:32.304Z",
+      "provider": "e2b",
+      "create": {
+        "n": 5,
+        "p50": 1052.3,
+        "p95": 2668.7,
+        "p99": 2668.7,
+        "mean": 1412.2,
+        "min": 976.1,
+        "max": 2668.7
+      },
+      "native_pause": {
+        "n": 3,
+        "p50": 450,
+        "p95": 523.7,
+        "p99": 523.7,
+        "mean": 470.2,
+        "min": 436.8,
+        "max": 523.7
+      },
+      "native_resume": {
+        "n": 3,
+        "p50": 462.5,
+        "p95": 506.5,
+        "p99": 506.5,
+        "mean": 466,
+        "min": 429.1,
+        "max": 506.5
+      },
+      "portable_small": {
+        "files": 100,
+        "raw_bytes": 68560,
+        "snapshot_bytes": 3551,
+        "write_files_ms": 40131,
+        "snapshot_ms": 2164,
+        "restore_ms": 1098
+      },
+      "failover_to_local": {
+        "workspace": "20 files, ~8 KB",
+        "n": 3,
+        "p50": 56.3,
+        "p95": 59.6,
+        "p99": 59.6,
+        "mean": 57.2,
+        "min": 55.6,
+        "max": 59.6
+      },
+      "note": "E2B, second run with the tar fast path"
+    },
+    {
+      "measured_at": "2026-11-23T16:52:12.865Z",
+      "provider": "e2b->fly",
+      "failover": {
+        "workspace": "20 files, ~8 KB",
+        "n": 3,
+        "p50": 5586.5,
+        "p95": 6402.1,
+        "p99": 6402.1,
+        "mean": 5013.7,
+        "min": 3052.4,
+        "max": 6402.1
+      },
+      "note": "cross-provider failover: real E2B sandbox -> new real Fly sprite, portable snapshot restored and checked"
+    }
+  ]
+}

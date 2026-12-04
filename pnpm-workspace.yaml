@@ -1,0 +1,12 @@
+packages:
+  - "packages/*"
+  - "!packages/sdk-py"
+allowBuilds:
+  esbuild: true
+  simple-git-hooks: true
+  '@swc/core': true
+  protobufjs: true
+  inngest-cli: true
+overrides:
+  # inngest-cli (dev only) pins a vulnerable adm-zip; 0.6.1 has the fixes and the same API.
+  adm-zip: ^0.6.1

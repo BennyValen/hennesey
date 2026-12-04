@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "postV1Snapshots",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sandbox_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "e2b",
+        "fly",
+        "daytona",
+        "local",
+        "docker",
+        "mock"
+      ]
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "const": "hennesey-portable-v1"
+        },
+        "root": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "files": {
+          "maxItems": 200000,
+          "type": "array",
+          "items": {}
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "format",
+        "root",
+        "files",
+        "created_at",
+        "source"
+      ],
+      "additionalProperties": {}
+    },
+    "size_bytes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "sandbox_id",
+    "provider",
+    "manifest"
+  ]
+}

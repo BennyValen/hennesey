@@ -1,0 +1,88 @@
+{
+  "name": "@hennesey/integrations",
+  "version": "0.4.0",
+  "description": "Route OpenAI Agents SDK and LangGraph/LangChain tool calls through Hennesey's intent journal and approval policies.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "hennesey-src": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./temporal": {
+      "hennesey-src": "./src/temporal.ts",
+      "types": "./dist/temporal.d.ts",
+      "import": "./dist/temporal.js"
+    },
+    "./inngest": {
+      "hennesey-src": "./src/inngest.ts",
+      "types": "./dist/inngest.d.ts",
+      "import": "./dist/inngest.js"
+    }
+  },
+  "files": [
+    "README.md",
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./temporal": {
+        "types": "./dist/temporal.d.ts",
+        "import": "./dist/temporal.js"
+      },
+      "./inngest": {
+        "types": "./dist/inngest.d.ts",
+        "import": "./dist/inngest.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hennesey/core": "workspace:*",
+    "hennesey": "workspace:*"
+  },
+  "devDependencies": {
+    "@hennesey/adapters": "workspace:*",
+    "@hennesey/local-server": "workspace:*",
+    "@langchain/core": "^1.5.0",
+    "@langchain/langgraph": "^1.7.5",
+    "@openai/agents": "^0.22.0",
+    "@temporalio/activity": "1.26.0",
+    "@temporalio/client": "1.26.0",
+    "@temporalio/testing": "1.26.0",
+    "@temporalio/worker": "1.26.0",
+    "@temporalio/workflow": "1.26.0",
+    "inngest": "4.26.2",
+    "inngest-cli": "1.53.0",
+    "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BennyValen/hennesey.git",
+    "directory": "packages/integrations"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "peerDependencies": {
+    "@temporalio/activity": ">=1.10.0",
+    "inngest": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@temporalio/activity": {
+      "optional": true
+    },
+    "inngest": {
+      "optional": true
+    }
+  }
+}
