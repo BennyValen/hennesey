@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-24T18:45:19.951Z",
+  "generated_at": "2026-12-04T09:19:19.311Z",
   "machine": "AMD Ryzen 7 7435HS                             , 17 GB RAM, win32, Node v24.11.1",
   "method": "With Hennesey: medians over the rounds of the real failure-injection suite (tests/failure-injection; real SIGKILLs against a local control plane with FAST_LEASE timings: 1.5 s TTL). Without Hennesey: a naive version of each scenario in scripts/proof.ts (no lease, no journal, plain retry), written by us to show the failure mode.",
   "rounds": 3,
@@ -11,29 +11,29 @@
       "problem": "A worker is SIGKILLed after two of three steps.",
       "rounds": 3,
       "with": {
-        "recover_ms": 1500,
+        "recover_ms": 1484,
         "duplicate_effects": 0,
         "data_lost": 0,
         "steps_reexecuted": 0
       },
       "runs": [
         {
-          "at": "2026-11-24T18:41:50.502Z",
-          "recover_ms": 1500,
+          "at": "2026-12-04T09:18:25.951Z",
+          "recover_ms": 1492,
           "duplicate_effects": 0,
           "data_lost": 0,
           "steps_reexecuted": 0
         },
         {
-          "at": "2026-11-24T18:43:08.888Z",
+          "at": "2026-12-04T09:18:45.265Z",
+          "recover_ms": 1484,
+          "duplicate_effects": 0,
+          "data_lost": 0,
+          "steps_reexecuted": 0
+        },
+        {
+          "at": "2026-12-04T09:19:04.815Z",
           "recover_ms": 1480,
-          "duplicate_effects": 0,
-          "data_lost": 0,
-          "steps_reexecuted": 0
-        },
-        {
-          "at": "2026-11-24T18:44:32.881Z",
-          "recover_ms": 1501,
           "duplicate_effects": 0,
           "data_lost": 0,
           "steps_reexecuted": 0
@@ -53,29 +53,29 @@
       "problem": "The card is charged, then the worker dies before writing down that it did.",
       "rounds": 3,
       "with": {
-        "recover_ms": 1535,
+        "recover_ms": 1522,
         "duplicate_effects": 0,
         "data_lost": 0,
         "charges": 1
       },
       "runs": [
         {
-          "at": "2026-11-24T18:41:52.489Z",
-          "recover_ms": 1535,
+          "at": "2026-12-04T09:18:27.950Z",
+          "recover_ms": 1533,
           "duplicate_effects": 0,
           "data_lost": 0,
           "charges": 1
         },
         {
-          "at": "2026-11-24T18:43:10.876Z",
-          "recover_ms": 1538,
+          "at": "2026-12-04T09:18:47.257Z",
+          "recover_ms": 1522,
           "duplicate_effects": 0,
           "data_lost": 0,
           "charges": 1
         },
         {
-          "at": "2026-11-24T18:44:34.854Z",
-          "recover_ms": 1530,
+          "at": "2026-12-04T09:19:06.807Z",
+          "recover_ms": 1519,
           "duplicate_effects": 0,
           "data_lost": 0,
           "charges": 1
@@ -96,7 +96,7 @@
       "rounds": 3,
       "with": {
         "recover_ms": null,
-        "decide_ms": 118,
+        "decide_ms": 126,
         "duplicate_effects": 0,
         "owners": 1,
         "conflicts": 49,
@@ -104,27 +104,27 @@
       },
       "runs": [
         {
-          "at": "2026-11-24T18:41:54.590Z",
+          "at": "2026-12-04T09:18:30.107Z",
           "recover_ms": null,
-          "decide_ms": 120,
+          "decide_ms": 126,
           "duplicate_effects": 0,
           "owners": 1,
           "conflicts": 49,
           "data_lost": 0
         },
         {
-          "at": "2026-11-24T18:43:12.999Z",
+          "at": "2026-12-04T09:18:49.371Z",
           "recover_ms": null,
-          "decide_ms": 118,
+          "decide_ms": 122,
           "duplicate_effects": 0,
           "owners": 1,
           "conflicts": 49,
           "data_lost": 0
         },
         {
-          "at": "2026-11-24T18:44:36.929Z",
+          "at": "2026-12-04T09:19:08.962Z",
           "recover_ms": null,
-          "decide_ms": 117,
+          "decide_ms": 159,
           "duplicate_effects": 0,
           "owners": 1,
           "conflicts": 49,
@@ -146,29 +146,29 @@
       "problem": "A worker freezes, loses its lease to a rescuer, then wakes up and carries on.",
       "rounds": 3,
       "with": {
-        "recover_ms": 12,
+        "recover_ms": 11,
         "duplicate_effects": 0,
         "stale_actions_accepted": 0,
         "data_lost": 0
       },
       "runs": [
         {
-          "at": "2026-11-24T18:41:55.922Z",
-          "recover_ms": 15,
-          "duplicate_effects": 0,
-          "stale_actions_accepted": 0,
-          "data_lost": 0
-        },
-        {
-          "at": "2026-11-24T18:43:14.334Z",
+          "at": "2026-12-04T09:18:31.448Z",
           "recover_ms": 12,
           "duplicate_effects": 0,
           "stale_actions_accepted": 0,
           "data_lost": 0
         },
         {
-          "at": "2026-11-24T18:44:38.269Z",
-          "recover_ms": 12,
+          "at": "2026-12-04T09:18:50.709Z",
+          "recover_ms": 11,
+          "duplicate_effects": 0,
+          "stale_actions_accepted": 0,
+          "data_lost": 0
+        },
+        {
+          "at": "2026-12-04T09:19:10.295Z",
+          "recover_ms": 11,
           "duplicate_effects": 0,
           "stale_actions_accepted": 0,
           "data_lost": 0
@@ -196,7 +196,7 @@
       },
       "runs": [
         {
-          "at": "2026-11-24T18:42:07.106Z",
+          "at": "2026-12-04T09:18:34.116Z",
           "recover_ms": null,
           "duplicate_effects": 0,
           "data_lost": 0,
@@ -204,7 +204,7 @@
           "silent_overwrites": 0
         },
         {
-          "at": "2026-11-24T18:43:25.316Z",
+          "at": "2026-12-04T09:18:52.892Z",
           "recover_ms": null,
           "duplicate_effects": 0,
           "data_lost": 0,
@@ -212,7 +212,7 @@
           "silent_overwrites": 0
         },
         {
-          "at": "2026-11-24T18:44:48.811Z",
+          "at": "2026-12-04T09:19:12.395Z",
           "recover_ms": null,
           "duplicate_effects": 0,
           "data_lost": 0,
@@ -235,7 +235,7 @@
       "problem": "An agent holding a write lock dies halfway through a file.",
       "rounds": 3,
       "with": {
-        "recover_ms": 1731,
+        "recover_ms": 1721,
         "duplicate_effects": 0,
         "data_lost": 0,
         "partial_writes_reported": 1,
@@ -243,24 +243,24 @@
       },
       "runs": [
         {
-          "at": "2026-11-24T18:42:09.623Z",
-          "recover_ms": 1730,
+          "at": "2026-12-04T09:18:36.543Z",
+          "recover_ms": 1719,
           "duplicate_effects": 0,
           "data_lost": 0,
           "partial_writes_reported": 1,
           "lock_stuck": false
         },
         {
-          "at": "2026-11-24T18:43:27.808Z",
-          "recover_ms": 1731,
+          "at": "2026-12-04T09:18:55.377Z",
+          "recover_ms": 1727,
           "duplicate_effects": 0,
           "data_lost": 0,
           "partial_writes_reported": 1,
           "lock_stuck": false
         },
         {
-          "at": "2026-11-24T18:44:51.235Z",
-          "recover_ms": 1732,
+          "at": "2026-12-04T09:19:14.828Z",
+          "recover_ms": 1721,
           "duplicate_effects": 0,
           "data_lost": 0,
           "partial_writes_reported": 1,
@@ -282,7 +282,7 @@
       "problem": "A human denies a deploy after three reversible steps already ran.",
       "rounds": 3,
       "with": {
-        "recover_ms": 1032,
+        "recover_ms": 1029,
         "duplicate_effects": 0,
         "data_lost": 0,
         "effects_undone": 3,
@@ -291,8 +291,8 @@
       },
       "runs": [
         {
-          "at": "2026-11-24T18:42:10.784Z",
-          "recover_ms": 1032,
+          "at": "2026-12-04T09:18:37.698Z",
+          "recover_ms": 1038,
           "duplicate_effects": 0,
           "data_lost": 0,
           "effects_undone": 3,
@@ -300,8 +300,8 @@
           "irreversible_flagged": 1
         },
         {
-          "at": "2026-11-24T18:43:28.975Z",
-          "recover_ms": 1034,
+          "at": "2026-12-04T09:18:56.520Z",
+          "recover_ms": 1029,
           "duplicate_effects": 0,
           "data_lost": 0,
           "effects_undone": 3,
@@ -309,8 +309,8 @@
           "irreversible_flagged": 1
         },
         {
-          "at": "2026-11-24T18:44:52.387Z",
-          "recover_ms": 1019,
+          "at": "2026-12-04T09:19:15.967Z",
+          "recover_ms": 1021,
           "duplicate_effects": 0,
           "data_lost": 0,
           "effects_undone": 3,
@@ -334,7 +334,7 @@
       "problem": "The machine running the sandbox disappears.",
       "rounds": 3,
       "with": {
-        "recover_ms": 228,
+        "recover_ms": 231,
         "duplicate_effects": 0,
         "data_lost": 0,
         "files_restored": 2,
@@ -342,24 +342,24 @@
       },
       "runs": [
         {
-          "at": "2026-11-24T18:42:11.070Z",
-          "recover_ms": 242,
+          "at": "2026-12-04T09:18:37.978Z",
+          "recover_ms": 239,
           "duplicate_effects": 0,
           "data_lost": 0,
           "files_restored": 2,
           "files_total": 2
         },
         {
-          "at": "2026-11-24T18:43:29.248Z",
-          "recover_ms": 228,
+          "at": "2026-12-04T09:18:56.793Z",
+          "recover_ms": 223,
           "duplicate_effects": 0,
           "data_lost": 0,
           "files_restored": 2,
           "files_total": 2
         },
         {
-          "at": "2026-11-24T18:44:52.658Z",
-          "recover_ms": 228,
+          "at": "2026-12-04T09:19:16.240Z",
+          "recover_ms": 231,
           "duplicate_effects": 0,
           "data_lost": 0,
           "files_restored": 2,
@@ -381,29 +381,29 @@
       "problem": "A worker asks for approval, then dies before the answer comes.",
       "rounds": 3,
       "with": {
-        "recover_ms": 1527,
+        "recover_ms": 1526,
         "duplicate_effects": 0,
         "data_lost": 0,
         "approval_requests": 1
       },
       "runs": [
         {
-          "at": "2026-11-24T18:42:13.597Z",
-          "recover_ms": 1525,
+          "at": "2026-12-04T09:18:40.354Z",
+          "recover_ms": 1526,
           "duplicate_effects": 0,
           "data_lost": 0,
           "approval_requests": 1
         },
         {
-          "at": "2026-11-24T18:43:31.595Z",
-          "recover_ms": 1529,
+          "at": "2026-12-04T09:18:59.193Z",
+          "recover_ms": 1541,
           "duplicate_effects": 0,
           "data_lost": 0,
           "approval_requests": 1
         },
         {
-          "at": "2026-11-24T18:44:55.012Z",
-          "recover_ms": 1527,
+          "at": "2026-12-04T09:19:18.638Z",
+          "recover_ms": 1524,
           "duplicate_effects": 0,
           "data_lost": 0,
           "approval_requests": 1
