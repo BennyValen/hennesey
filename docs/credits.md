@@ -8,4 +8,4 @@ Each package lists its dependencies in its `package.json` (TypeScript) or `pypro
 
 ## The website
 
-The figures on the Hennesey website were drawn with [Anatomy](https://github.com/wheresryan22/anatomy), an agent skill for isometric technical figures, MIT License, © 2026 Ryan. The website uses the fonts Source Serif 4, Geist and Geist Mono (SIL Open Font License 1.1) and Lucide icons (ISC License). The website's source is not part of this repository; its own credits page lists the same.
+The figures on the Hennesey website were drawn with [Anatomy](https://github.com/wheresryan22/anatomy), an agent skill for isometric technical figures, MIT License, © 2026 Ryan. The website uses the fonts Source Serif 4, Instrument Sans and Geist Mono (SIL Open Font License 1.1; each font file carries its copyright and license) and Lucide icons (ISC License). The website's source is not part of this repository; its own credits page lists the same.
