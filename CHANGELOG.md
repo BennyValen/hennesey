@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.5.0 (unreleased): the open-source repository
+## Unreleased
+
+- `@hennesey/protocol` declares its repository (the 0.5.0 package on npm lacks the link).
+
+## 0.5.0 (2026-12-05): the open-source repository
 
 - This repository now holds the open-source part of Hennesey under Apache-2.0: the SDKs, the CLI, the protocol, the local development server, adapters, integrations, the MCP server, the failure-injection suite and the docs. The hosted control plane (teams, dashboard, billing, approver identities, audit log) is a separate service; see [COMMERCIAL.md](COMMERCIAL.md).
 - New `@hennesey/local-server`: the protocol in one process (PGlite), used by `hennesey dev`, `hennesey demo` and the tests. It replaces `@hennesey/server` as the CLI's dependency.
