@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import { appendFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startLocalControlPlane, type LocalControlPlane } from '@hennesey/local-server/node';
 import { Hennesey, type HenneseyOptions } from 'hennesey';
@@ -49,7 +49,7 @@ export interface WorkerProcess {
 
 /** Spawn a TypeScript worker script as a real OS process (so we can really kill it). */
 export function spawnWorker(script: string, env: Record<string, string>): WorkerProcess {
-  const child = spawn(process.execPath, ['--conditions=hennesey-src', '--import', 'tsx', join(WORKERS, script)], {
+  const child = spawn(process.execPath, ['--conditions=hennesey-src', '--import', 'tsx', isAbsolute(script) ? script : join(WORKERS, script)], {
     cwd: ROOT,
     env: { ...process.env, ...env },
     stdio: ['ignore', 'pipe', 'pipe'],

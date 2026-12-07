@@ -21,6 +21,7 @@
     "prepare": "simple-git-hooks || true",
     "example": "node examples/quickstart/agent.mjs",
     "proof": "node --conditions=hennesey-src --import tsx scripts/proof.ts",
+    "verify": "node --conditions=hennesey-src --import tsx scripts/verify.ts",
     "protocol": "node --conditions=hennesey-src --import tsx packages/protocol/scripts/build.ts",
     "check:generated": "node scripts/embed-schema.mjs --check && node --conditions=hennesey-src --import tsx packages/protocol/scripts/build.ts --check",
     "test:providers": "node scripts/with-env.mjs HENNESEY_REAL_PROVIDERS?=auto -- vitest run tests/providers packages/adapters/test/contract.test.ts",
