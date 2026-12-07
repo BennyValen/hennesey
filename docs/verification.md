@@ -17,7 +17,7 @@ created.
 | `kill-worker` | The worker process is killed with SIGKILL in the middle of its task. | The next worker takes over the lease on the same sandbox and finishes the task. |
 | `stale-fence` | A call carrying the killed (or frozen) worker's old fence arrives late. | The server refuses it (HTTP 409, `LeaseLost`) and the effect never runs. |
 | `unknown-outcome` | The worker dies after a side effect ran but before its outcome was recorded. | The next worker asks the real system (the file in the sandbox, the payment API) and records what happened. |
-| `duplicate-effect` | The task is retried from the start. | Every side effect ran exactly once: one charge, one file write. |
+| `duplicate-effect` | The task is retried from the start. | No side effect ran twice: one charge created at the payment API, one file write executed. (This is what the test measured; Hennesey does not promise exactly-once in general, see `docs/limitations.md`.) |
 
 ## What runs for each integration
 
@@ -44,7 +44,10 @@ verification run has no public address.
 ## Environment variables
 
 Put them in your shell or in `.env` at the repository root (it is git-ignored). Each integration runs
-only when what it needs is present, and is reported as "not run" otherwise.
+only when what it needs is present, and is reported as "not run" otherwise. Before a sandbox
+integration runs, the suite creates and destroys one sandbox: if the provider refuses for account
+reasons (free credit used up, no payment method, quota), the integration is "not run" with that
+reason, because it says nothing about Hennesey. Any other error fails the scenarios.
 
 | Variable | Needed for |
 |---|---|
@@ -70,6 +73,11 @@ It prints a line per integration and writes two files to `.verify/`:
 - `verification.json`: for each integration, its status (`verified`, `failing` or `not_run`), the date,
   the commit, the pairing, what it ran against, and each scenario with its result and duration;
 - a run log (`<date>-local-<time>.txt`) with what each worker did. Secret values are removed from it.
+
+Provider error messages are published without links or local paths, since they can carry account
+names. `pnpm verify --merge <earlier verification.json>` keeps the last passing result of an
+integration that could not run this time; `--report-only` rebuilds the files from what a run left in
+`--out`, without running anything.
 
 The exit code is 1 if any scenario failed. A full run takes about five minutes and creates a handful of
 short-lived sandboxes. Each test destroys what it created, and `hennesey doctor --cleanup` is the

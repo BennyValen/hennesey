@@ -47,7 +47,7 @@ describe.skipIf(!requested('temporal'))('verify temporal', () => {
       pairing: `Temporal + ${sandbox.name}`,
       runtime: targets.map((t) => t.label).join(' and '),
       blocked,
-      notes: targets.length === 1 ? ['Temporal Cloud not run: no TEMPORAL_CLOUD_* secrets'] : [],
+      notes: targets.length === 1 ? ['Temporal Cloud not run yet: no Temporal Cloud account is connected (TEMPORAL_CLOUD_* not set)'] : [],
     });
     if (blocked) return log('temporal', `blocked: ${blocked}`);
     env = await TestWorkflowEnvironment.createLocal();

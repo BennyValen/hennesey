@@ -66,11 +66,38 @@ export async function dockerAvailable(): Promise<boolean> {
   return dockerOk;
 }
 
-/** Why a sandbox cannot run here, or null if it can. */
+/**
+ * A provider that refuses to create sandboxes for account reasons (free credit used up, no payment
+ * method, quota) blocks the run: it says nothing about Hennesey, so the integration is reported as
+ * "not run" with this reason, never as failing. Any other error is left to fail the scenarios.
+ */
+const ACCOUNT_REFUSAL = /HTTP 40[23]|HTTP 429|payment|trial|credit|quota|billing|insufficient/i;
+const preflights = new Map<SandboxId, Promise<string | null>>();
+
+async function preflight(s: SandboxId): Promise<string | null> {
+  const adapter = createAdapter(SANDBOXES[s].provider, {});
+  let id: string | null = null;
+  try {
+    id = (await adapter.create({ metadata: { purpose: 'hennesey-verify-preflight' } })).id;
+    return null;
+  } catch (e) {
+    const msg = String((e as Error)?.message ?? e);
+    if (!ACCOUNT_REFUSAL.test(msg)) return null;
+    const status = /HTTP (\d{3})/.exec(msg)?.[1];
+    // A fixed sentence: provider messages can carry account names and checkout links.
+    return `${SANDBOXES[s].name} refused to create a sandbox for account reasons (${status ? `HTTP ${status}, ` : ''}free usage used up or no payment method)`;
+  } finally {
+    if (id) await adapter.destroy(id).catch(() => undefined);
+  }
+}
+
+/** Why a sandbox cannot run here, or null if it can: a missing key or daemon, or an account refusal. */
 export async function sandboxBlocker(s: SandboxId): Promise<string | null> {
   const k = SANDBOXES[s].key;
-  if (k) return process.env[k] ? null : `${k} is not set`;
-  return (await dockerAvailable()) ? null : 'no Docker daemon reachable';
+  if (k && !process.env[k]) return `${k} is not set`;
+  if (!k && !(await dockerAvailable())) return 'no Docker daemon reachable';
+  if (!preflights.has(s)) preflights.set(s, preflight(s));
+  return preflights.get(s)!;
 }
 
 /** Requested integrations: HENNESEY_VERIFY=all | comma list. Empty: the suite is skipped. */
