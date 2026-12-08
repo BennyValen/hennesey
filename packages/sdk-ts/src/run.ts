@@ -31,6 +31,7 @@ import type { Hennesey } from './client.js';
 import { Emitter } from './events.js';
 import type { HttpClient, RequestOptions } from './http.js';
 import { normalizeOutcome, type HttpEffectParams, type Reconciler } from './reconcilers.js';
+import { isUncertain } from './uncertain.js';
 import { Workspace, type WorkspaceOptions } from './workspace.js';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -150,6 +151,14 @@ export class Run {
   private beating: Promise<void> | null = null;
   private inlineCompensators = new Map<string, (entry: JournalEntry) => Promise<void>>();
   private inflight = new Set<Promise<unknown>>();
+  /**
+   * What this process knows about its own effects, so a lost answer from the control plane never
+   * leaves an entry stuck in `pending`: `running` (the function is executing here), or `done` with
+   * the outcome still to be recorded if the recording call was lost.
+   */
+  private local = new Map<string, { phase: 'running' } | { phase: 'done'; state: 'confirmed' | 'failed' | 'unknown'; outcome: unknown; error: string | null }>();
+  /** Idempotency keys whose intent was sent but never answered: the function has not run for them. */
+  private unansweredIntents = new Set<string>();
 
   constructor(i: RunInit) {
     this.client = i.client;
@@ -341,6 +350,9 @@ export class Run {
    * If this worker dies in between, the entry becomes `unknown` and a reconciler
    * decides after recovery. This does NOT give exactly-once execution of arbitrary
    * external actions; idempotency keys make repeats safe where providers support them.
+   * If you sent a request but got no answer (so it may or may not have happened), throw
+   * `EffectUncertain`: the entry is marked `unknown` and the reconciler decides, instead of
+   * recording a failure that a retry would run again.
    * @example
    * ```ts
    * const charge = await run.effect('charge-card', order, () => payments.charge(order), {
@@ -371,17 +383,40 @@ export class Run {
     const def = this.client.effectDefinition(name);
     const compensable = Boolean(opts.compensate || def?.compensate);
     const irreversible = Boolean(opts.irreversible ?? def?.irreversible);
-    const intent = await this.call<{ entry: JournalEntry; existing: boolean; retry: boolean }>('POST', '/v1/journal', {
-      run_id: this.id,
-      name,
-      effect_type: opts.effectType ?? def?.effectType ?? 'generic',
-      params: params ?? null,
-      idempotency_key: opts.idempotencyKey ?? null,
-      compensable,
-      irreversible,
-      approval_id: opts.approvalId ?? null,
-    });
+    const key = opts.idempotencyKey ?? null;
+    let intent: { entry: JournalEntry; existing: boolean; retry: boolean };
+    try {
+      intent = await this.call<{ entry: JournalEntry; existing: boolean; retry: boolean }>('POST', '/v1/journal', {
+        run_id: this.id,
+        name,
+        effect_type: opts.effectType ?? def?.effectType ?? 'generic',
+        params: params ?? null,
+        idempotency_key: key,
+        compensable,
+        irreversible,
+        approval_id: opts.approvalId ?? null,
+      });
+    } catch (e) {
+      // The intent may have been written even though no answer came back; the function has not run.
+      if (key && (!isHenneseyError(e) || isHenneseyError(e, 'ProviderUnavailable'))) this.unansweredIntents.add(key);
+      throw e;
+    }
     const entry = intent.entry;
+    const wasUnanswered = key !== null && this.unansweredIntents.delete(key);
+    if (intent.existing && !intent.retry && entry.state === 'pending') {
+      const mine = this.local.get(entry.entry_id);
+      if (mine?.phase === 'done') {
+        // The function already ran here; only the recording of its outcome was lost. Record it again.
+        this.log(`effect "${name}": recording the outcome again (the first answer was lost)`);
+        return this.settle(entry, name, params, fn, opts, mine.state, mine.outcome, mine.error);
+      }
+      // Our own intent, written in this lease epoch, whose answer never arrived: the function never ran.
+      // (A pending entry from another worker or an earlier epoch is an orphan: recovery decides it.)
+      if (!mine && wasUnanswered && entry.worker_id === this.workerId && (entry.lease_version ?? -1) >= this.lease.owner_since_version) {
+        this.log(`effect "${name}": the intent was written but its answer was lost; running it now`);
+        return this.execute(entry, name, params, fn, opts);
+      }
+    }
     if (intent.existing && !intent.retry) {
       if (entry.state === 'confirmed') {
         this.log(`effect "${name}" already confirmed (key ${entry.idempotency_key}); returning the recorded outcome without running it again`);
@@ -398,25 +433,75 @@ export class Run {
       }
       throw new IdempotencyConflict(`Idempotency key ${entry.idempotency_key} is in state ${entry.state}`, { entry_id: entry.entry_id });
     }
+    return this.execute(entry, name, params, fn, opts);
+  }
+
+  private async execute<T>(entry: JournalEntry, name: string, params: unknown, fn: (params: any, ctx: EffectContext) => Promise<T> | T, opts: EffectOptions<T>): Promise<T> {
+    const id = entry.entry_id;
     if (opts.compensate) {
       const c = opts.compensate;
-      this.inlineCompensators.set(entry.entry_id, async (e) => c(e, e.outcome as T));
+      this.inlineCompensators.set(id, async (e) => c(e, e.outcome as T));
     }
+    this.local.set(id, { phase: 'running' });
     let result: T;
     try {
       result = await fn(params, { entry, idempotencyKey: entry.idempotency_key, attempt: entry.attempts });
     } catch (err) {
-      await this.recordOutcome(entry, 'failed', null, err instanceof Error ? `${err.name}: ${err.message}` : String(err)).catch((e2) => {
-        if (isHenneseyError(e2, 'LeaseLost')) throw e2;
-      });
+      const msg = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+      if (isUncertain(err)) {
+        this.local.set(id, { phase: 'done', state: 'unknown', outcome: null, error: msg });
+        return this.settle(entry, name, params, fn, opts, 'unknown', null, msg);
+      }
+      this.local.set(id, { phase: 'done', state: 'failed', outcome: null, error: msg });
+      await this.recordOutcome(entry, 'failed', null, msg).then(
+        () => this.local.delete(id),
+        (e2) => {
+          if (isHenneseyError(e2, 'LeaseLost')) throw e2;
+        },
+      );
       throw err;
     }
+    this.local.set(id, { phase: 'done', state: 'confirmed', outcome: result, error: null });
     if (this.faults.afterExecute) await this.faults.afterExecute(entry);
     await this.recordOutcome(entry, 'confirmed', result, null);
+    this.local.delete(id);
     return result;
   }
 
-  private async recordOutcome(entry: JournalEntry, state: 'confirmed' | 'failed', outcome: unknown, error: string | null): Promise<JournalEntry> {
+  /** Record an outcome this process already knows (again, if the first answer was lost). */
+  private async settle<T>(
+    entry: JournalEntry,
+    name: string,
+    params: unknown,
+    fn: (params: any, ctx: EffectContext) => Promise<T> | T,
+    opts: EffectOptions<T>,
+    state: 'confirmed' | 'failed' | 'unknown',
+    outcome: unknown,
+    error: string | null,
+  ): Promise<T> {
+    const id = entry.entry_id;
+    if (state === 'confirmed') {
+      await this.recordOutcome(entry, 'confirmed', outcome, null);
+      this.local.delete(id);
+      return outcome as T;
+    }
+    if (state === 'failed') {
+      // The caller is retrying a failed effect: record the failure, then run it again.
+      await this.recordOutcome(entry, 'failed', null, error);
+      this.local.delete(id);
+      return this.effect(name, params, fn, opts);
+    }
+    // No answer came back, so nobody knows whether it happened: mark it unknown and ask its reconciler.
+    const marked = await this.recordOutcome(entry, 'unknown', null, error);
+    this.local.delete(id);
+    this.log(`effect "${name}": the outcome is unknown (${error}); asking its reconciler`);
+    const r = await this.reconcileEntry(marked);
+    if (r.result === 'happened') return (r.entry.outcome ?? null) as T;
+    if (r.result === 'not_happened') return this.effect(name, params, fn, opts);
+    throw new OutcomeUnknown(`Outcome of "${name}" is unknown and could not be reconciled automatically; a human was asked`, { entry_id: id });
+  }
+
+  private async recordOutcome(entry: JournalEntry, state: 'confirmed' | 'failed' | 'unknown', outcome: unknown, error: string | null): Promise<JournalEntry> {
     let safe: unknown;
     try {
       safe = outcome === undefined ? null : JSON.parse(JSON.stringify(outcome));

@@ -1990,7 +1990,8 @@
                     "type": "string",
                     "enum": [
                       "confirmed",
-                      "failed"
+                      "failed",
+                      "unknown"
                     ]
                   },
                   "outcome": {},

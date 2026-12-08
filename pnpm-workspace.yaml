@@ -7,6 +7,12 @@ allowBuilds:
   '@swc/core': true
   protobufjs: true
   inngest-cli: true
+  # Local Postgres for `pnpm bench:baselines --pg embedded` (published numbers use Docker Postgres in CI).
+  '@embedded-postgres/windows-x64': true
+  '@embedded-postgres/linux-x64': true
+  '@embedded-postgres/linux-arm64': true
+  '@embedded-postgres/darwin-arm64': true
+  '@embedded-postgres/darwin-x64': true
 overrides:
   # inngest-cli (dev only) pins a vulnerable adm-zip; 0.6.1 has the fixes and the same API.
   adm-zip: ^0.6.1

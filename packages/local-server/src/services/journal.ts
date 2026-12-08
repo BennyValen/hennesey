@@ -158,7 +158,8 @@ export async function createIntent(ctx: Ctx, fence: LeaseFence | null, body: Rec
 
 export async function recordOutcome(ctx: Ctx, fence: LeaseFence | null, entryId: string, body: Record<string, unknown>): Promise<JournalEntry> {
   const state = body.state as JournalState;
-  if (state !== 'confirmed' && state !== 'failed') throw new ValidationError('state must be confirmed or failed');
+  // 'unknown': the executor sent the action but got no answer, so it cannot say what happened; a reconciler decides.
+  if (state !== 'confirmed' && state !== 'failed' && state !== 'unknown') throw new ValidationError('state must be confirmed, failed or unknown');
   return withFence(ctx, fence, { allowHalted: true }, async (q, lease) => {
     const entry = await loadEntry(ctx, q, entryId, true);
     if (entry.run_id !== lease.owner.agent_run_id) throw new ValidationError('Entry belongs to another run');
@@ -169,9 +170,9 @@ export async function recordOutcome(ctx: Ctx, fence: LeaseFence | null, entryId:
     }
     assertJournalTransition(entry.state, state);
     const rows = await q.query(
-      `update hennesey.journal_entries set state = $3, outcome = $4::jsonb, error = $5, resolved_by = 'executor', updated_at = $6::timestamptz
+      `update hennesey.journal_entries set state = $3, outcome = $4::jsonb, error = $5, resolved_by = $7, updated_at = $6::timestamptz
        where project_id = $1 and entry_id = $2 returning *`,
-      [ctx.projectId, entryId, state, json(body.outcome ?? null), (body.error as string) ?? null, ctx.nowIso()],
+      [ctx.projectId, entryId, state, json(body.outcome ?? null), (body.error as string) ?? null, ctx.nowIso(), state === 'unknown' ? null : 'executor'],
     );
     const updated = rowToEntry(rows[0]);
     if (updated.irreversible && state === 'confirmed') {

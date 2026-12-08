@@ -55,6 +55,30 @@ PlanLimitExceeded = _make("PlanLimitExceeded")
 HostedOnly = _make("HostedOnly")
 InternalError = _make("InternalError")
 
+class EffectUncertain(Exception):
+    """Raise from an effect function when you cannot tell whether the action happened.
+
+    The request was sent but no answer came back (a timeout, a reset connection). The journal entry
+    is marked ``unknown`` and the effect's reconciler decides; without one, a human is asked.
+    Recording a failure instead would make a retry run the action a second time.
+
+    Example::
+
+        def charge(order):
+            try:
+                return payments.charge(order)
+            except TimeoutError as e:
+                raise EffectUncertain("the payment API did not answer") from e
+    """
+
+    uncertain = True
+
+
+def is_uncertain(err: BaseException) -> bool:
+    """True for EffectUncertain and for any exception with ``uncertain = True``."""
+    return isinstance(err, EffectUncertain) or getattr(err, "uncertain", False) is True
+
+
 _BY_CODE = {
     c.code: c
     for c in [

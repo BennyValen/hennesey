@@ -22,6 +22,7 @@ from .errors import (
     ApprovalDenied,
     ApprovalExpired,
     AuthorityRevoked,
+    EffectUncertain,
     HenneseyError,
     IdempotencyConflict,
     LeaseConflict,
@@ -50,4 +51,5 @@ __all__ = [
     "HenneseyError", "LeaseConflict", "LeaseLost", "LeaseNotFound", "LeaseNotClaimable", "WriteConflict", "ResourceLocked",
     "AuthorityRevoked", "ApprovalDenied", "ApprovalExpired", "TaskLost", "IdempotencyConflict", "OutcomeUnknown",
     "ProviderUnavailable", "ValidationError", "Unauthorized", "Forbidden", "RateLimited", "PlanLimitExceeded",
+    "EffectUncertain",
 ]

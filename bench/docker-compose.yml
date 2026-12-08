@@ -1,0 +1,26 @@
+# The benchmark environment: Postgres for the control plane (and the hand-rolled Postgres lease
+# baseline) and Redis for the Redis lease baseline. The Temporal baseline starts Temporal's own dev
+# server through @temporalio/testing, so it needs nothing here.
+#
+#   docker compose -f bench/docker-compose.yml up -d
+#   BENCH_PG_URL=postgres://postgres:postgres@127.0.0.1:55432/postgres BENCH_REDIS_URL=redis://127.0.0.1:56379 pnpm bench:chaos --db postgres
+services:
+  postgres:
+    image: postgres:16.6
+    container_name: hennesey-bench-pg
+    environment:
+      POSTGRES_PASSWORD: postgres
+    # Settings are written into every result's env.json.
+    command: ["postgres", "-c", "max_connections=400", "-c", "shared_buffers=512MB", "-c", "synchronous_commit=on", "-c", "fsync=on"]
+    ports: ["55432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  redis:
+    image: redis:7.4.1
+    container_name: hennesey-bench-redis
+    # appendonly on, fsync every second: the configuration a careful team would run for leases.
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    ports: ["56379:6379"]

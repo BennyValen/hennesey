@@ -113,6 +113,8 @@ export interface LocalControlPlaneOptions {
   server?: Partial<ServerOptions & HandlerExtras>;
   /** Start from an empty database (deletes dataDir/pgdata). */
   reset?: boolean;
+  /** Use this database instead of PGlite (the benchmarks use real Postgres). close() closes it. */
+  db?: Db;
 }
 
 export interface LocalControlPlane {
@@ -139,7 +141,7 @@ export async function startLocalControlPlane(o: LocalControlPlaneOptions = {}): 
   const dataDir = o.dataDir ? resolve(o.dataDir) : null;
   if (dataDir && o.reset) rmSync(join(dataDir, 'pgdata'), { recursive: true, force: true });
   if (dataDir) mkdirSync(dataDir, { recursive: true });
-  const db = await createPgliteDb(dataDir ? join(dataDir, 'pgdata') : undefined);
+  const db = o.db ?? (await createPgliteDb(dataDir ? join(dataDir, 'pgdata') : undefined));
   await runMigrations(db, o.log);
   const apiKey = o.apiKey ?? process.env.HENNESEY_API_KEY ?? DEFAULT_LOCAL_API_KEY;
   await ensureProjectWithKey(db, LOCAL_PROJECT_ID, 'Local development', apiKey);

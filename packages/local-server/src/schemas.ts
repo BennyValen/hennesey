@@ -44,7 +44,7 @@ export const bodies = {
     irreversible: opt(z.boolean()),
     approval_id: opt(id),
   }),
-  outcome: z.object({ state: z.enum(['confirmed', 'failed']), outcome: anyJson, error: opt(z.string().max(10_000)) }),
+  outcome: z.object({ state: z.enum(['confirmed', 'failed', 'unknown']), outcome: anyJson, error: opt(z.string().max(10_000)) }),
   reconcile: z.object({ result: z.enum(['happened', 'not_happened', 'cannot_tell']), outcome: anyJson, note: opt(z.string().max(2000)), by: opt(z.enum(['reconciler', 'human'])) }),
   compensated: z.object({ result: anyJson }),
   compensationFailed: z.object({ error: opt(z.string().max(10_000)) }),

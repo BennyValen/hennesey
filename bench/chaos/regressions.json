@@ -1,0 +1,11 @@
+[
+  { "seed": 1002, "found": "2026-12-08", "bug": "lost-terminal-answer", "symptom": "invariant 5: a card charged twice. A lost terminal answer was recorded as failed, so the retry charged again.", "fix": "EffectUncertain: the entry becomes unknown and the reconciler decides (SDK, TS and Python)" },
+  { "seed": 1005, "found": "2026-12-08", "bug": "lost-terminal-answer", "symptom": "invariant 5: two cards charged twice", "fix": "EffectUncertain" },
+  { "seed": 1017, "found": "2026-12-08", "bug": "lost-terminal-answer", "symptom": "invariant 5 with a paused worker and a kill", "fix": "EffectUncertain" },
+  { "seed": 1028, "found": "2026-12-08", "bug": "lost-terminal-answer", "symptom": "invariant 5", "fix": "EffectUncertain" },
+  { "seed": 1029, "found": "2026-12-08", "bug": "lost-terminal-answer", "symptom": "invariant 5 with network faults", "fix": "EffectUncertain" },
+  { "seed": 1003, "found": "2026-12-08", "bug": "lost-control-plane-answer", "symptom": "run never completed: the outcome request was lost, the entry stayed pending and every retry was refused", "fix": "the SDK remembers what it ran in this process and records the outcome again, or runs an intent whose answer was lost" },
+  { "seed": 1018, "found": "2026-12-08", "bug": "lost-control-plane-answer", "symptom": "run never completed: write step-1.txt stuck in pending", "fix": "same" },
+  { "seed": 1020, "found": "2026-12-08", "bug": "lost-control-plane-answer", "symptom": "run never completed", "fix": "same" },
+  { "seed": 1021, "found": "2026-12-08", "bug": "lost-control-plane-answer", "symptom": "run never completed", "fix": "same" }
+]

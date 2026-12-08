@@ -27,6 +27,7 @@ from .errors import (
     ResourceLocked,
     ValidationError,
     WriteConflict,
+    is_uncertain,
 )
 from .http import HttpClient
 from .merge import three_way_merge
@@ -508,6 +509,11 @@ class Run:
         self._hb: threading.Thread | None = None
         self._inline_compensators: dict[str, Callable] = {}
         self._inflight = 0
+        # What this process knows about its own effects, so a lost answer never leaves an entry stuck
+        # in pending: "running", or a finished outcome whose recording may have been lost.
+        self._local: dict[str, dict[str, Any]] = {}
+        # Idempotency keys whose intent was sent but never answered: the function has not run for them.
+        self._unanswered: set[str] = set()
 
     # basics
     @property
@@ -614,16 +620,34 @@ class Run:
         """
         self.assert_active()
         d = self.client.effect_definition(name) or {}
+        again = lambda: self.effect(name, params, fn, idempotency_key, compensate, irreversible, effect_type, approval_id)  # noqa: E731
         self._inflight += 1
         try:
-            res = self.call("POST", "/v1/journal", {
-                "run_id": self.id, "name": name, "effect_type": effect_type or d.get("effect_type") or "generic",
-                "params": params, "idempotency_key": idempotency_key,
-                "compensable": bool(compensate or d.get("compensate")),
-                "irreversible": bool(irreversible if irreversible is not None else d.get("irreversible")),
-                "approval_id": approval_id,
-            })
+            try:
+                res = self.call("POST", "/v1/journal", {
+                    "run_id": self.id, "name": name, "effect_type": effect_type or d.get("effect_type") or "generic",
+                    "params": params, "idempotency_key": idempotency_key,
+                    "compensable": bool(compensate or d.get("compensate")),
+                    "irreversible": bool(irreversible if irreversible is not None else d.get("irreversible")),
+                    "approval_id": approval_id,
+                })
+            except Exception as e:
+                # The intent may have been written even though no answer came back; the function has not run.
+                if idempotency_key and (not isinstance(e, HenneseyError) or isinstance(e, ProviderUnavailable)):
+                    self._unanswered.add(idempotency_key)
+                raise
             entry = res["entry"]
+            was_unanswered = bool(idempotency_key) and idempotency_key in self._unanswered
+            self._unanswered.discard(idempotency_key or "")
+            if res["existing"] and not res["retry"] and entry["state"] == "pending":
+                mine = self._local.get(entry["entry_id"])
+                if mine and mine["phase"] == "done":
+                    # The function already ran here; only the recording of its outcome was lost.
+                    return self._settle(entry, name, again, mine["state"], mine.get("outcome"), mine.get("error"))
+                # Our own intent from this lease epoch whose answer never arrived: the function never ran.
+                if (not mine and was_unanswered and entry.get("worker_id") == self.worker_id
+                        and (entry.get("lease_version") or -1) >= self.lease["owner_since_version"]):
+                    return self._execute(entry, name, params, fn, compensate, again)
             if res["existing"] and not res["retry"]:
                 if entry["state"] == "confirmed":
                     return entry["outcome"]
@@ -637,28 +661,63 @@ class Run:
                 if entry["state"] == "pending":
                     raise OutcomeUnknown(f'"{name}" is already in flight or was left pending; run recover() first', {"entry_id": entry["entry_id"]})
                 raise IdempotencyConflict(f"Idempotency key {idempotency_key} is in state {entry['state']}")
-            if compensate:
-                self._inline_compensators[entry["entry_id"]] = compensate
-            try:
-                result = fn(params)
-            except Exception as e:
-                try:
-                    self.call("POST", f"/v1/journal/{entry['entry_id']}/outcome", {"state": "failed", "error": f"{type(e).__name__}: {e}"}, retries=3)
-                except LeaseLost:
-                    raise
-                except HenneseyError:
-                    pass
-                raise
-            if "after_execute" in self.faults:
-                self.faults["after_execute"](entry)
-            try:
-                safe = json.loads(json.dumps(result))
-            except (TypeError, ValueError):
-                safe = {"note": "outcome was not JSON-serializable"}
-            self.call("POST", f"/v1/journal/{entry['entry_id']}/outcome", {"state": "confirmed", "outcome": safe}, retries=3)
-            return result
+            return self._execute(entry, name, params, fn, compensate, again)
         finally:
             self._inflight -= 1
+
+    def _execute(self, entry: dict[str, Any], name: str, params: Any, fn: Callable[..., Any], compensate: Callable | None, again: Callable[[], Any]) -> Any:
+        eid = entry["entry_id"]
+        if compensate:
+            self._inline_compensators[eid] = compensate
+        self._local[eid] = {"phase": "running"}
+        try:
+            result = fn(params)
+        except Exception as e:
+            msg = f"{type(e).__name__}: {e}"
+            if is_uncertain(e):
+                self._local[eid] = {"phase": "done", "state": "unknown", "error": msg}
+                return self._settle(entry, name, again, "unknown", None, msg)
+            self._local[eid] = {"phase": "done", "state": "failed", "error": msg}
+            try:
+                self.call("POST", f"/v1/journal/{eid}/outcome", {"state": "failed", "error": msg}, retries=3)
+                self._local.pop(eid, None)
+            except LeaseLost:
+                raise
+            except HenneseyError:
+                pass
+            raise
+        try:
+            safe = json.loads(json.dumps(result))
+        except (TypeError, ValueError):
+            safe = {"note": "outcome was not JSON-serializable"}
+        self._local[eid] = {"phase": "done", "state": "confirmed", "outcome": safe}
+        if "after_execute" in self.faults:
+            self.faults["after_execute"](entry)
+        self.call("POST", f"/v1/journal/{eid}/outcome", {"state": "confirmed", "outcome": safe}, retries=3)
+        self._local.pop(eid, None)
+        return result
+
+    def _settle(self, entry: dict[str, Any], name: str, again: Callable[[], Any], state: str, outcome: Any, error: str | None) -> Any:
+        """Record an outcome this process already knows (again, if the first answer was lost)."""
+        eid = entry["entry_id"]
+        if state == "confirmed":
+            self.call("POST", f"/v1/journal/{eid}/outcome", {"state": "confirmed", "outcome": outcome}, retries=3)
+            self._local.pop(eid, None)
+            return outcome
+        if state == "failed":
+            # The caller is retrying a failed effect: record the failure, then run it again.
+            self.call("POST", f"/v1/journal/{eid}/outcome", {"state": "failed", "error": error}, retries=3)
+            self._local.pop(eid, None)
+            return again()
+        # No answer came back, so nobody knows whether it happened: mark it unknown and ask its reconciler.
+        marked = self.call("POST", f"/v1/journal/{eid}/outcome", {"state": "unknown", "error": error}, retries=3)["entry"]
+        self._local.pop(eid, None)
+        r = self.reconcile_entry(marked)
+        if r["result"] == "happened":
+            return r["entry"].get("outcome")
+        if r["result"] == "not_happened":
+            return again()
+        raise OutcomeUnknown(f'Outcome of "{name}" is unknown and could not be reconciled automatically; a human was asked', {"entry_id": eid})
 
     def journaled(self, name: str | None = None, **opts: Any) -> Callable:
         """Decorator: every call of the function goes through the journal.

@@ -35,6 +35,7 @@ export {
   type HenneseyConfig,
 } from './config.js';
 export { HttpClient } from './http.js';
+export { EffectUncertain, isUncertain } from './uncertain.js';
 export { BUILTIN_RECONCILERS, fsWriteReconciler, fsDeleteReconciler, httpReconciler, type Reconciler, type ReconcileContext, type ReconcileOutcome } from './reconcilers.js';
 
 // Errors and core types, re-exported so apps only depend on `hennesey`.

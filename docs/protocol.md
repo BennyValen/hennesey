@@ -99,7 +99,7 @@ unknown ──▶ confirmed | failed | unknown ("cannot tell")
 
 1. **Intent** (`POST /v1/journal`, fenced): written before execution, `state = pending`, `seq` = next per-run sequence number. With an `idempotency_key` (unique per project): an existing `confirmed` entry is returned (the SDK returns its `outcome` without executing); `failed`/`compensated` entries are reset to `pending` with `attempts + 1`; the same key with a different `params_hash` is `IdempotencyConflict`. If `approval_id` is given and that approval is not `approved`, the intent is rejected with `AuthorityRevoked`.
 2. **Execute** in the worker.
-3. **Outcome** (`POST /v1/journal/:id/outcome`, fenced, allowed while halted): `confirmed` with `outcome`, or `failed` with `error`. Only the worker and ownership epoch that wrote the intent may record its outcome.
+3. **Outcome** (`POST /v1/journal/:id/outcome`, fenced, allowed while halted): `confirmed` with `outcome`, `failed` with `error`, or `unknown` with `error` when the worker sent the action but got no answer (the SDKs' `EffectUncertain`); an `unknown` entry is then decided by a reconciler or a human, as after a crash. Only the worker and ownership epoch that wrote the intent may record its outcome. Repeating the same outcome is a no-op, so a client whose answer was lost can send it again.
 
 **Recovery** (`POST /v1/runs/:id/recover`, by the new owner): every `pending` entry written under a previous ownership (different lease, different worker, or `lease_version < owner_since_version`) becomes `unknown`. Stale resource locks are released and the partial-writes report is returned.
 

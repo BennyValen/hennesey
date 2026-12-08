@@ -21,3 +21,6 @@ test-results/
 
 # verification run output (pnpm verify)
 .verify/
+
+# local benchmark runs (published results are committed from CI under bench/results/<suite>/<date>-linux)
+bench/results/**/local-*/
