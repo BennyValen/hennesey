@@ -1,0 +1,36 @@
+name: Bench · checker sabotage
+# The chaos checkers must be able to see a failure. With --sabotage fence-bypass the fault proxy
+# rewrites stale lease numbers so the server accepts them; some trials must then be flagged.
+# This workflow fails if none are. Runs with every benchmark push and nightly.
+on:
+  schedule:
+    - cron: '47 1 * * *'
+  push:
+    branches: ['bench/run-chaos', 'bench/run-baselines']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sabotage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BENCH_RUNNER: github-actions ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - name: 100 trials with fence-bypass
+        run: pnpm bench:chaos --trials 100 --seed 424200 --sabotage fence-bypass --classes kill,pause,net --concurrency 4 --out bench-out/sabotage
+      - name: Checkers must flag violations
+        run: node -e "const s=require(process.argv[1]); console.log(JSON.stringify(s.headline)); if (!(s.headline.trials_with_violations>0)) { console.error('sabotage was not caught'); process.exit(1) }" "$PWD/bench-out/sabotage/summary.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chaos-sabotage
+          path: bench-out
+          retention-days: 90

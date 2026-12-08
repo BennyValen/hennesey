@@ -5,7 +5,7 @@
 import { fileURLToPath } from 'node:url';
 import { NativeConnection, Worker } from '@temporalio/worker';
 import * as activities from './activities.js';
-import { env, say } from '../common.js';
+import { cfg, env, say } from '../common.js';
 
 const connection = await NativeConnection.connect({ address: env('TEMPORAL_ADDRESS') });
 // The harness bundles the workflow once (WORKFLOW_BUNDLE) so each worker starts in about a second.
@@ -16,6 +16,9 @@ const worker = await Worker.create({
   taskQueue: env('TASK_QUEUE'),
   ...(bundle ? { workflowBundle: { codePath: bundle } } : { workflowsPath: fileURLToPath(new URL('./workflows.ts', import.meta.url)) }),
   activities,
+  // Fairness: by default a dead worker's workflow tasks wait 10 s on its sticky queue before going to
+  // another worker. Tuned to the lease TTL, the same failure-detection time the other systems get.
+  stickyQueueScheduleToStartTimeout: cfg.ttlMs,
 });
 say('READY');
 await worker.run();
