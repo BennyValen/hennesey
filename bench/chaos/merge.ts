@@ -26,14 +26,19 @@ if (!input || !out) throw new Error('usage: merge.ts <input dir> <out dir>');
 mkdirSync(out, { recursive: true });
 const files = find(input, 'results.jsonl');
 const results: TrialResult[] = [];
-const seen = new Set<number>();
-for (const f of files)
+// Random shards must not overlap. A replay of a kept failing seed (a folder named "regressions") is a
+// separate execution of the same plan, so it may share a seed with a random trial of the same day
+// (seeds are numbered from the date); both are counted.
+const seen = new Set<string>();
+for (const f of files) {
+  const kind = f.replace(/\\/g, '/').includes('regressions') ? 'replay' : 'random';
   for (const line of readFileSync(f, 'utf8').split('\n').filter(Boolean)) {
     const r = JSON.parse(line) as TrialResult;
-    if (seen.has(r.seed)) throw new Error(`seed ${r.seed} appears twice (shards overlap)`);
-    seen.add(r.seed);
+    if (seen.has(`${kind}:${r.seed}`)) throw new Error(`seed ${r.seed} appears twice in ${kind} trials (shards overlap)`);
+    seen.add(`${kind}:${r.seed}`);
     results.push(r);
   }
+}
 results.sort((a, b) => a.seed - b.seed);
 const envs = find(input, 'env.json').map((f) => JSON.parse(readFileSync(f, 'utf8')));
 writeFileSync(join(out, 'results.jsonl'), results.map((r) => JSON.stringify(r)).join('\n') + '\n');

@@ -129,6 +129,8 @@ This is the reason the docs recommend idempotency keys or fencing tokens for eve
   trials went. We never write "100 % reliable".
 - The bound is per trial **of this fault model**. It says nothing about faults the model does not
   contain (§6).
+- Where a bound is rounded for display, it is rounded outwards: an upper bound up, a lower bound
+  down. The raw files keep every digit.
 
 ### 2.6 Bugs found, and regression seeds
 
@@ -145,6 +147,7 @@ Every violation is a bug in the product or in the checker. Each is fixed and its
 | same run, 1 seed against an API that neither dedupes nor checks fences | the same freeze, so the journal said "failed" while the API had charged | nothing on our side can stop a request already sent: now counted as a zombie-window case (section 2.4), not a violation |
 | first baselines run (harness) | the Hennesey baseline did not look the charge up inside the action before charging in *lookup* mode, as every other implementation does, so a worker that froze there charged again on waking (7 of 20 zombie trials) | the same rule for all implementations; 0 of 20 afterwards |
 | first k6 run (harness) | the hot-sandbox test reported about 140 "wrong winners" per run: k6 runs a script's top level once per virtual user, and the sandbox name came from `Date.now()` there, so users that started in a different millisecond each contended for their own sandbox and won it once. The holder's heartbeats never failed | the name is chosen once in `setup()` and handed to every user; the run was repeated |
+| second 20,000-trial run (harness) | the CI merge stopped: a kept seed from that morning was replayed, and a random trial of the same day had the same number (seeds are numbered from the date) | the merge counts both, since they are separate executions of the same plan, and still refuses overlapping random shards; the run was merged from its shard artifacts with the fixed script |
 
 ## 3. Baselines (`bench/baselines`)
 
