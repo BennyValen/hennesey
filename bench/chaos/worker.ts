@@ -41,7 +41,7 @@ const fired = new Set<number>();
 
 const now = () => performance.timeOrigin + performance.now();
 const say = (s: string) => process.stdout.write(`${s}\n`);
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
 const hist = (o: Record<string, unknown>) => appendFileSync(HISTORY, JSON.stringify({ w: W, life: LIFE, ...o }) + '\n');
 
 function point(at: string, step: number): void {

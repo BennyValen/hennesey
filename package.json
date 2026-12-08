@@ -49,7 +49,7 @@
     "eslint": "^10.15.0",
     "hennesey": "workspace:*",
     "ioredis": "5.8.2",
-    "postgres": "3.4.7",
+    "postgres": "4.1.1",
     "simple-git-hooks": "^2.14.0",
     "tsup": "^9.0.0",
     "tsx": "^4.23.15",

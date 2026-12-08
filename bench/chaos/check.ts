@@ -57,6 +57,8 @@ export interface TrialData {
   epsMs?: number;
   /** How the card terminal treats repeats: dedupes by key, checks fences, or charges every time. */
   terminalMode?: 'non-idempotent' | 'idempotent' | 'fenced';
+  /** The leases' transfer grace period (acquire is refused until expiry + grace). */
+  graceMs?: number;
 }
 
 /** Something the guarantees do not cover, measured and reported separately (never as a pass). */
@@ -233,7 +235,7 @@ export function checkTrial(d: TrialData): CheckResult {
   }
 
   // invariant 8: linearizable lease operations
-  const lin = checkLinearizable(leaseOpsFrom(d.forwards), { toServer: d.toServer, epsMs: eps });
+  const lin = checkLinearizable(leaseOpsFrom(d.forwards), { toServer: d.toServer, epsMs: eps, graceMs: d.graceMs ?? 0 });
   if (!lin.ok) v.push({ invariant: 8, message: 'lease operations are not linearizable', detail: { stuck: lin.stuck, explained: lin.explained?.length } });
 
   return { violations: v, knownLimits, linearizable: lin, completed, epochs: epochs.length, unknownResolved, flaggedUnknown };

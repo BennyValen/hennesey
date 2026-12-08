@@ -66,7 +66,7 @@ export interface FaultProxy {
 }
 
 const now = () => performance.timeOrigin + performance.now();
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
 
 /**
  * Sabotage, for testing the checkers themselves: 'fence-bypass' rewrites every stale fence (headers and

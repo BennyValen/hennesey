@@ -91,6 +91,29 @@ describe('linearizability of lease operations', () => {
     expect(checkLinearizable(ops).ok).toBe(false);
   });
 
+  it('accepts an acquire refused after expiry but inside the grace period', () => {
+    const grace = { code: 'LeaseConflict', details: { reason: 'grace_period' } };
+    const ops = [
+      op({ kind: 'acquire', worker: 'a', inv: 0, ret: 10, status: 201, out: lease('a', 1, 1, 5, 1005) }),
+      op({ kind: 'acquire', worker: 'b', inv: 1500, ret: 1510, status: 409, out: grace }),
+    ];
+    expect(checkLinearizable(ops, { graceMs: 8000 }).ok).toBe(true);
+    // Without a grace period the same refusal is unjustified.
+    expect(checkLinearizable(ops).ok).toBe(false);
+    // And after the grace period ends it is unjustified too.
+    const late = [ops[0], op({ kind: 'acquire', worker: 'b', inv: 9500, ret: 9510, status: 409, out: grace })];
+    expect(checkLinearizable(late, { graceMs: 8000 }).ok).toBe(false);
+  });
+
+  it('rejects a fresh acquire inside the grace period', () => {
+    const ops = [
+      op({ kind: 'acquire', worker: 'a', inv: 0, ret: 10, status: 201, out: { ...lease('a', 1, 1, 5, 1005), lease_id: 'lse_a' } }),
+      op({ kind: 'acquire', worker: 'b', inv: 1500, ret: 1510, status: 201, out: { ...lease('b', 1, 1, 1505, 2505), lease_id: 'lse_b' } }),
+    ];
+    expect(checkLinearizable(ops, { graceMs: 8000 }).ok).toBe(false);
+    expect(checkLinearizable(ops).ok).toBe(true);
+  });
+
   it('rejects a refusal when nothing held the sandbox', () => {
     const ops = [op({ kind: 'acquire', worker: 'a', inv: 0, ret: 10, status: 409, out: { code: 'LeaseConflict', details: null } })];
     expect(checkLinearizable(ops).ok).toBe(false);

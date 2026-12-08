@@ -221,8 +221,21 @@ export async function runTrial(plan: TrialPlan, slot: Slot, o: { keepDir?: strin
   await proxy.close();
   await terminal.close();
 
-  // server tables
-  const db = slot.cp.db;
+  // server tables (read with retries: a database restart in another concurrent trial on the same
+  // Postgres can drop this connection too; the reads are the harness's, not part of the trial)
+  const raw = slot.cp.db;
+  const db = {
+    async query<T>(sql: string, params: unknown[]): Promise<T[]> {
+      for (let i = 0; ; i++) {
+        try {
+          return await raw.query<T & Record<string, unknown>>(sql, params);
+        } catch (e) {
+          if (i >= 9) throw e;
+          await sleep(1000);
+        }
+      }
+    },
+  };
   const lh = await db.query<Record<string, unknown>>(
     `select lease_id, event, version, worker_id, state, lease, at from hennesey.lease_history where sandbox_id = $1 order by at, version`,
     [sandbox.id],
@@ -249,7 +262,7 @@ export async function runTrial(plan: TrialPlan, slot: Slot, o: { keepDir?: strin
     for (const c of clockLog) if (c.at <= t) off = c.offset;
     return t + off;
   };
-  const check = checkTrial({ sandboxId: sandbox.id, runId, forwards: proxy.forwards, leaseHistory, journal, runStatus: runRow[0]?.status ?? null, charges: terminal.charges(), toServer, terminalMode: plan.mode });
+  const check = checkTrial({ sandboxId: sandbox.id, runId, forwards: proxy.forwards, leaseHistory, journal, runStatus: runRow[0]?.status ?? null, charges: terminal.charges(), toServer, terminalMode: plan.mode, graceMs: plan.graceMs });
   const lin = check.linearizable.inconclusive ? 'inconclusive' : check.linearizable.ok ? 'yes' : 'no';
   const result: TrialResult = {
     seed: plan.seed,

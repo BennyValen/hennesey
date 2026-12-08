@@ -58,7 +58,7 @@ const isLease = (o: unknown): o is LeaseSummary => !!o && typeof (o as LeaseSumm
 const code = (o: unknown): string | null => (o && typeof (o as ErrorSummary).code === 'string' ? (o as ErrorSummary).code : null);
 
 /** One model step. Returns the next state, or a reason string when the op cannot happen here. */
-function step(s: State, op: LeaseOp, toServer: (t: number) => number, eps: number, applyOptional: boolean): State | string {
+function step(s: State, op: LeaseOp, toServer: (t: number) => number, eps: number, grace: number, applyOptional: boolean): State | string {
   const sInv = toServer(op.inv) - eps;
   const sRet = Number.isFinite(op.ret) ? toServer(op.ret) + eps : Infinity;
   const valid = (lease: string | null, worker: string, v: number, at: number) =>
@@ -82,13 +82,17 @@ function step(s: State, op: LeaseOp, toServer: (t: number) => number, eps: numbe
         if (!isLease(op.out)) return 'acquire ok without a lease';
         const r = op.out;
         if (s.st === 'active' && s.expiresAt > r.acquired_at + eps) return `acquired while ${s.holder} still held a lease valid until ${s.expiresAt}`;
+        // After expiry, only a claim may take the sandbox until the grace period ends.
+        if ((s.st === 'active' || s.st === 'expired') && s.expiresAt + grace > r.acquired_at + eps) return `acquired during the grace period of ${s.holder}'s lease (ends ${s.expiresAt + grace})`;
         if (s.lease === r.lease_id) return 'acquire returned the existing lease id';
         return { lease: r.lease_id, holder: r.worker, osv: r.osv, version: r.version, expiresAt: r.expires_at, ttl: r.ttl_ms, st: 'active' };
       }
       if (c === 'LeaseConflict') {
-        if (s.st !== 'active') return `acquire refused (LeaseConflict) but no lease was active (state ${s.st})`;
-        if (s.expiresAt <= sInv) return 'acquire refused although the lease had already expired';
-        return s;
+        if (s.st !== 'active' && s.st !== 'expired') return `acquire refused (LeaseConflict) but no lease was active (state ${s.st})`;
+        if (s.st === 'active' && s.expiresAt > sInv) return s;
+        // Expired (recorded or lazily): refused only within the grace period, when only a claim may take it.
+        if (s.expiresAt + grace > sInv) return s;
+        return 'acquire refused although the lease and its grace period had already ended';
       }
       return s; // validation errors and the like change nothing
     }
@@ -142,9 +146,14 @@ function key(s: State): string {
   return `${s.lease}|${s.holder}|${s.osv}|${s.version}|${s.expiresAt}|${s.st}`;
 }
 
-export function checkLinearizable(input: LeaseOp[], opts: { toServer?: (t: number) => number; epsMs?: number; maxStates?: number } = {}): LinearizeResult {
+/**
+ * `graceMs` is the lease's transfer grace period: after expiry, `acquire` is refused (only `claim`
+ * may take the sandbox) until expires_at + graceMs. Default 0.
+ */
+export function checkLinearizable(input: LeaseOp[], opts: { toServer?: (t: number) => number; epsMs?: number; graceMs?: number; maxStates?: number } = {}): LinearizeResult {
   const toServer = opts.toServer ?? ((t: number) => t);
   const eps = opts.epsMs ?? 10;
+  const grace = opts.graceMs ?? 0;
   const maxStates = opts.maxStates ?? 2_000_000;
   const ops = [...input].sort((a, b) => a.inv - b.inv);
   const n = ops.length;
@@ -173,7 +182,7 @@ export function checkLinearizable(input: LeaseOp[], opts: { toServer?: (t: numbe
       if (op.inv > minRet) break; // sorted by inv: nothing later can go first
       const tries = op.optional ? [true, false] : [false];
       for (const apply of tries) {
-        const next = step(s, op, toServer, eps, apply);
+        const next = step(s, op, toServer, eps, grace, apply);
         if (typeof next === 'string') {
           stuck.push({ id: op.id, kind: op.kind, worker: op.worker, status: op.status, out: op.out, why: next });
           continue;
