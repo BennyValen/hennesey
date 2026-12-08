@@ -192,6 +192,25 @@ free-tier VM needs an account with a card on file), paid-plan capacity, more cli
 probes are not possible. Running the suites on GitHub Actions means pushing a `benchmarks` branch to the
 public repository, which needs the founder's yes.
 
+## 7b. Changes since this plan was written (2026-12-08)
+
+The method as built is in `docs/benchmarks/methodology.md`; where it differs from this plan:
+
+- **Card terminal modes.** Hennesey is not always tested against the non-idempotent terminal: each
+  trial draws non-idempotent (60 %), idempotent (20 %) or *fenced* (20 %: refuses a lease number
+  lower than one it has seen).
+- **The zombie window is a stated limit.** A worker frozen after its intent is recorded but before its
+  request leaves the machine can, after a takeover, deliver a late request. Against a non-idempotent
+  API whose second charge provably came from a stale lease, this is reported as a known limit with its
+  own rate; against an idempotent or fenced API any duplicate is a violation.
+- **Invariants 6 and 7** (workspaces, approvals) are not yet exercised by the random suite; they are
+  covered by the fixed scenario tests and listed as not measured.
+- **Trial sizes:** 2 to 4 workers (4 to 6 in races), 2 to 6 steps, TTL 0.6 to 2 s or the 20 s default
+  (5 % of trials), grace period 8 s, 30 s deadline (longer for slow plans).
+- **Database client:** postgres.js 4.1.1, the hosted version (3.4.7 crashed after a database restart).
+- **Shards:** 10 shards of 2,000 trials, not 20.
+- **Checker sensitivity** is shown by a sabotage job on every benchmark push.
+
 ## 8. Order of work
 
 1. This plan. 2. Harness, fault proxy, history checker, invariants, linearizability checker; smoke
