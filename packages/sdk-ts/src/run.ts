@@ -433,7 +433,29 @@ export class Run {
       }
       throw new IdempotencyConflict(`Idempotency key ${entry.idempotency_key} is in state ${entry.state}`, { entry_id: entry.entry_id });
     }
+    if (intent.retry && entry.attempts > 1) {
+      // A retry of an effect that failed, or that a reconciler said did not happen. A frozen earlier owner
+      // may have sent its request since then, so look again right before running (found by the chaos suite).
+      const seen = await this.lookBeforeRetry<T>(entry, name);
+      if (seen) return seen.outcome;
+    }
     return this.execute(entry, name, params, fn, opts);
+  }
+
+  /** Ask the effect's reconciler, just before a retry, whether it happened after all. Null: run it. */
+  private async lookBeforeRetry<T>(entry: JournalEntry, name: string): Promise<{ outcome: T } | null> {
+    const reconciler: Reconciler | undefined = this.client.effectDefinition(entry.name)?.reconcile ?? this.client.reconcilerFor(entry.effect_type);
+    if (!reconciler) return null;
+    let verdict: { result: 'happened' | 'not_happened' | 'cannot_tell'; outcome?: unknown; note?: string };
+    try {
+      verdict = normalizeOutcome(await reconciler(entry, { adapter: this.adapter, sandboxId: this.sandbox.id, fetch, httpHeaders: this.client.httpHeaders, fence: this.fence }));
+    } catch {
+      return null; // the lookup itself failed: the retry runs as before
+    }
+    if (verdict.result !== 'happened') return null;
+    this.log(`effect "${name}": its reconciler says it happened after all (${verdict.note ?? 'no note'}); not running it again`);
+    await this.recordOutcome(entry, 'confirmed', verdict.outcome ?? null, null);
+    return { outcome: (verdict.outcome ?? null) as T };
   }
 
   private async execute<T>(entry: JournalEntry, name: string, params: unknown, fn: (params: any, ctx: EffectContext) => Promise<T> | T, opts: EffectOptions<T>): Promise<T> {
@@ -784,7 +806,7 @@ export class Run {
     if (reconciler) {
       try {
         verdict = normalizeOutcome(
-          await reconciler(entry, { adapter: this.adapter, sandboxId: this.sandbox.id, fetch, httpHeaders: this.client.httpHeaders }),
+          await reconciler(entry, { adapter: this.adapter, sandboxId: this.sandbox.id, fetch, httpHeaders: this.client.httpHeaders, fence: this.fence }),
         );
       } catch (e) {
         verdict = { result: 'cannot_tell', note: `reconciler failed: ${(e as Error).message}` };

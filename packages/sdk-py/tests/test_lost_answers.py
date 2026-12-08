@@ -99,3 +99,25 @@ def test_lost_intent_answer_runs_the_effect_once_on_retry(hn_factory):
     assert run.effect("charge", {}, charge, idempotency_key="py-order-5:charge") == {"id": "ch_1"}
     assert charges == ["c"]
     run.complete()
+
+
+def test_retry_looks_again_before_running(hn_factory):
+    """Found by the chaos suite (2026-12-08): a frozen earlier owner's charge can land after the entry was
+    marked failed. A retry asks the reconciler first and does not charge again."""
+    charges: list[str] = []
+    hn = hn_factory(adapter=MockAdapter())
+    hn.register_reconciler("card", lambda entry, run: {"result": "happened", "outcome": {"id": "late"}} if entry["idempotency_key"] in charges else {"result": "not_happened"})
+    run = hn.start_run(lease=FAST)
+    calls = {"n": 0}
+
+    def charge(_p):
+        calls["n"] += 1
+        raise RuntimeError("terminal said 500")
+
+    with pytest.raises(RuntimeError):
+        run.effect("charge", {}, charge, idempotency_key="py-order-9:charge", effect_type="card")
+    charges.append("py-order-9:charge")  # the late request of a frozen earlier owner arrives
+    assert run.effect("charge", {}, charge, idempotency_key="py-order-9:charge", effect_type="card") == {"id": "late"}
+    assert calls["n"] == 1
+    assert hn.journal(run.id)[0]["state"] == "confirmed"
+    run.complete()

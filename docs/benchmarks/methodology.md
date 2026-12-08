@@ -106,14 +106,17 @@ outcome, and asks the reconciler (or a person). If the frozen worker then wakes 
 through, the API sees two requests. Nothing on our side can stop a request that has already left the
 worker's process; the API has to refuse it.
 
-- With a **fenced** terminal (it checks the lease number), the late request is refused. A duplicate
-  here **is counted as a violation**.
+- With a **fenced** terminal (it refuses a lease number lower than the highest it has seen), the late
+  request is refused, provided the new owner showed the terminal its fence first: the reconciler's
+  lookup carries it. A duplicate here **is counted as a violation**. (Before this was in place, the
+  first full run found 10; see 2.6.)
 - With an **idempotent** terminal, the second request returns the first charge. A duplicate here is
   counted as a violation.
 - With a **non-idempotent** terminal, the duplicate can happen. When the checker can show that one of
   the two charges came from a worker whose lease had already ended, it is reported as a **known limit**
   (`known_limits_by_terminal_mode` in `summary.json`), with its own rate and confidence interval. Any
-  other duplicate is a violation.
+  other duplicate is a violation. The same goes for a journal that says "failed" for a charge such a
+  worker made after the reconciler had looked.
 
 This is the reason the docs recommend idempotency keys or fencing tokens for every external action.
 
@@ -138,6 +141,9 @@ Every violation is a bug in the product or in the checker. Each is fixed and its
 | seeds 1003, 1018, 1020, 1021 | the control plane recorded an outcome but the answer was lost; the run stayed pending | the SDK keeps the outcome in memory and re-sends it; a lost intent answer is retried by the worker that owns it |
 | seed 777008 (checker) | the linearizability model did not know the grace period and flagged a legal refusal | the model now includes the grace period, and also flags an acquire that succeeds inside it |
 | first CI run (harness) | `postgres.js` 3.4.7 crashed the whole process after a database restart | the suite uses 4.1.1, the hosted version |
+| first 20,009-trial run, 2026-12-08: 10 seeds against the fence-checking API (`reconciler-before-fence` in `regressions.json`) | a worker froze after its intent and before its charge; the new owner's reconciler asked the API, heard "not happened", and the frozen worker's charge then arrived with its old fence. The API had not yet seen the new fence, so it accepted the charge, and the new owner's retry charged again. Re-run locally with the old reconciler: 7 duplicates in 20 trials | the reconcile context carries the new owner's fence (`ctx.fence`; Python `run.fence`) and the lookup presents it, so the API refuses the late request (0 in 30 trials on the same seeds); and a retry asks the reconciler again right before it runs (TS and Python SDKs). Documented in docs/limitations.md |
+| same run, 1 seed against an API that neither dedupes nor checks fences | the same freeze, so the journal said "failed" while the API had charged | nothing on our side can stop a request already sent: now counted as a zombie-window case (section 2.4), not a violation |
+| first baselines run (harness) | the Hennesey baseline did not look the charge up inside the action before charging in *lookup* mode, as every other implementation does, so a worker that froze there charged again on waking (7 of 20 zombie trials) | the same rule for all implementations; 0 of 20 afterwards |
 
 ## 3. Baselines (`bench/baselines`)
 

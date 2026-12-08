@@ -4,7 +4,9 @@
  * ground truth of what happened, whatever the workers believe.
  *
  *   POST /charges  {ref, amount, worker, fence}   charge (header Idempotency-Key)
- *   GET  /charges?ref=R                           look up charges for a reference (for reconcilers)
+ *   GET  /charges?ref=R[&fence=F]                 look up charges for a reference (for reconcilers); in fenced
+ *                                                 mode a fence first raises the run's highest fence, so a
+ *                                                 request from an older owner that arrives later is refused
  *
  * Modes:
  *   idempotent      a repeated Idempotency-Key returns the first charge and charges nothing (like Stripe)
@@ -61,6 +63,12 @@ export async function startTerminal(o: { logFile: string; idempotent: boolean; f
     const url = new URL(req.url ?? '/', 'http://terminal');
     if (req.method === 'GET' && url.pathname === '/charges') {
       const ref = url.searchParams.get('ref');
+      const f = Number(url.searchParams.get('fence'));
+      if (o.fenced && ref && Number.isFinite(f) && url.searchParams.has('fence')) {
+        // A fenced read: the new owner presents its fence before it decides "not happened".
+        const scope = ref.split(':charge:')[0];
+        highest.set(scope, Math.max(highest.get(scope) ?? -Infinity, f));
+      }
       const list = readCharges(o.logFile).filter((c) => c.ref === ref);
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(JSON.stringify({ charges: list }));

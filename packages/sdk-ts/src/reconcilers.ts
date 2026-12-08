@@ -2,7 +2,7 @@
  * Built-in reconcilers. A reconciler looks at the world after a crash and decides
  * whether an effect whose outcome is unknown actually happened.
  */
-import { sha256Hex, type JournalEntry, type ReconcileResult, type SandboxAdapter } from '@hennesey/core';
+import { sha256Hex, type JournalEntry, type LeaseFence, type ReconcileResult, type SandboxAdapter } from '@hennesey/core';
 
 export type ReconcileOutcome = ReconcileResult | { result: ReconcileResult; outcome?: unknown; note?: string };
 
@@ -12,6 +12,12 @@ export interface ReconcileContext {
   fetch: typeof fetch;
   /** Secret headers (e.g. Authorization) to add when re-sending an HTTP effect; never stored in the journal. */
   httpHeaders?: (url: string) => Record<string, string> | undefined;
+  /**
+   * The current owner's fence. For an API that checks fences, present it to the API *before* looking up
+   * (for example a lookup that carries the fence and makes the API refuse anything older). Otherwise a
+   * frozen previous owner can still deliver its request after the lookup said "not happened".
+   */
+  fence?: LeaseFence;
 }
 
 export type Reconciler = (entry: JournalEntry, ctx: ReconcileContext) => Promise<ReconcileOutcome>;

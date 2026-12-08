@@ -37,6 +37,12 @@ async function job(run: Run): Promise<void> {
       async () => {
         point('before-charge', i);
         try {
+          // The same rule as every other implementation here: look up first when the API allows it.
+          const existing = cfg.mode === 'lookup' ? await chargeExists(i) : null;
+          if (existing) {
+            point('after-charge', i);
+            return existing;
+          }
           const out = await charge(i, run.fence.version);
           point('after-charge', i);
           return out;

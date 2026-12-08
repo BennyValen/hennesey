@@ -195,6 +195,22 @@ describe('trial invariants', () => {
     expect(checkTrial({ ...d, terminalMode: 'non-idempotent' }).violations.map((v) => v.invariant)).toContain(5);
   });
 
+  it('a "failed" entry charged later by a worker whose lease had ended: zombie window with a plain API, invariant 4 with a fence-checking one', () => {
+    const d = base();
+    d.leaseHistory.push({ lease_id: L, event: 'expired', version: 2, worker_id: 'a', state: 'expired', osv: 1, expires_at: 1005, at: 1100 });
+    d.leaseHistory.push({ lease_id: L, event: 'claimed', version: 3, worker_id: 'b', state: 'active', osv: 3, expires_at: 2100, at: 1100 });
+    d.journal[0].state = 'failed';
+    d.runStatus = 'running';
+    d.charges = [{ id: 'ch_1', ref: 'run:charge:1', key: 'run:charge:1', amount: 100, worker: 'a', fence: 1, at: 1500 }];
+    const plain = checkTrial({ ...d, terminalMode: 'non-idempotent' });
+    expect(plain.violations.map((v) => v.invariant)).not.toContain(4);
+    expect(plain.knownLimits.map((k) => k.kind)).toEqual(['zombie-window']);
+    expect(checkTrial({ ...d, terminalMode: 'fenced' }).violations.map((v) => v.invariant)).toContain(4);
+    // A charge from the current holder is never excused.
+    d.charges[0] = { ...d.charges[0], worker: 'b', fence: 3 };
+    expect(checkTrial({ ...d, terminalMode: 'non-idempotent' }).violations.map((v) => v.invariant)).toContain(4);
+  });
+
   it('invariant 1: the server expired a lease before the expiry it promised', () => {
     const d = base();
     d.forwards.push(fwd({ path: `/v1/leases/${L}/heartbeat`, body: { worker_id: 'a', version: 1 }, inv: 400, ret: 410, out: lease('a', 1, 2, 5, 1405) }));

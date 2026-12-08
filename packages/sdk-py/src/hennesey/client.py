@@ -661,9 +661,32 @@ class Run:
                 if entry["state"] == "pending":
                     raise OutcomeUnknown(f'"{name}" is already in flight or was left pending; run recover() first', {"entry_id": entry["entry_id"]})
                 raise IdempotencyConflict(f"Idempotency key {idempotency_key} is in state {entry['state']}")
+            if res["retry"] and (entry.get("attempts") or 1) > 1:
+                # A retry of an effect that failed, or that a reconciler said did not happen. A frozen earlier
+                # owner may have sent its request since then, so look again right before running.
+                seen = self._look_before_retry(entry, name)
+                if seen is not None:
+                    return seen[0]
             return self._execute(entry, name, params, fn, compensate, again)
         finally:
             self._inflight -= 1
+
+    def _look_before_retry(self, entry: dict[str, Any], name: str) -> tuple[Any] | None:
+        """Ask the effect's reconciler, just before a retry, whether it happened after all. None: run it."""
+        d = self.client.effect_definition(entry["name"]) or {}
+        rec = d.get("reconcile") or self.client.reconciler_for(entry["effect_type"])
+        if not rec:
+            return None
+        try:
+            v = rec(entry, self)
+        except Exception:  # noqa: BLE001 - the lookup failed: the retry runs as before
+            return None
+        verdict = {"result": v} if isinstance(v, str) else v
+        if verdict.get("result") != "happened":
+            return None
+        outcome = verdict.get("outcome")
+        self.call("POST", f"/v1/journal/{entry['entry_id']}/outcome", {"state": "confirmed", "outcome": outcome}, retries=3)
+        return (outcome,)
 
     def _execute(self, entry: dict[str, Any], name: str, params: Any, fn: Callable[..., Any], compensate: Callable | None, again: Callable[[], Any]) -> Any:
         eid = entry["entry_id"]

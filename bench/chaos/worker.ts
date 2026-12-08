@@ -98,9 +98,12 @@ const recordedFetch: typeof fetch = async (input, init) => {
 
 const hn = new Hennesey({ url: env('HENNESEY_URL'), apiKey: env('HENNESEY_API_KEY'), config: false, adapter: new LocalAdapter({ root: env('SANDBOX_ROOT') }), workerId: W, pollIntervalMs: 50, fetch: recordedFetch });
 
-// After a crash, ask the terminal whether the charge for this reference exists.
-hn.registerReconciler('card', async (entry) => {
-  const res = await fetch(`${TERMINAL}/charges?ref=${encodeURIComponent(entry.idempotency_key ?? '')}`);
+// After a crash, ask the terminal whether the charge for this reference exists. The lookup carries the
+// new owner's fence: a fence-checking API then refuses a frozen previous owner's late request, so "not
+// happened" stays true (the pattern docs/journal.md recommends for such APIs; other APIs ignore it).
+hn.registerReconciler('card', async (entry, ctx) => {
+  const fence = ctx.fence ? `&fence=${ctx.fence.version}` : '';
+  const res = await fetch(`${TERMINAL}/charges?ref=${encodeURIComponent(entry.idempotency_key ?? '')}${fence}`);
   const { charges } = (await res.json()) as { charges: unknown[] };
   return charges.length ? { result: 'happened', outcome: charges[0], note: 'the terminal has a charge for this reference' } : { result: 'not_happened', note: 'the terminal has no charge for this reference' };
 });

@@ -195,6 +195,18 @@ export function checkTrial(d: TrialData): CheckResult {
     if (hi < e.start || lo > end) v.push({ invariant: 3, message: `${f.method} ${f.path} from ${e.worker} (epoch ${e.osv}) accepted after the epoch ended`, detail: { forward: f, epoch: e, end } });
   }
 
+  // A charge sent by a worker whose epoch had already ended (it froze inside the effect, after its fenced
+  // intent, and woke up after a takeover): the zombie window. See invariant 5.
+  const knownLimits: KnownLimit[] = [];
+  const staleCharge = (c: Charge): boolean => {
+    if (c.worker === null || c.fence === null) return false;
+    const e = epochs.filter((x) => x.worker === c.worker && x.osv <= c.fence!).sort((a, b) => b.osv - a.osv)[0];
+    if (!e) return false;
+    const next = epochs.find((x) => x.start > e.start);
+    const end = Math.min(e.end ?? Infinity, next?.start ?? Infinity);
+    return d.toServer(c.at) > end + eps;
+  };
+
   // invariant 4: journal states, and agreement with the terminal
   const completed = d.runStatus === 'completed';
   const chargesByRef = new Map<string, Charge[]>();
@@ -208,7 +220,15 @@ export function checkTrial(d: TrialData): CheckResult {
     if (j.name.startsWith('charge-') && j.idempotency_key) {
       const n = chargesByRef.get(j.idempotency_key)?.length ?? 0;
       if (j.state === 'confirmed' && n === 0) v.push({ invariant: 4, message: `journal says ${j.name} happened but the terminal has no charge`, detail: j });
-      if ((j.state === 'failed' || j.state === 'compensated') && n > 0 && j.state === 'failed') {
+      if (j.state === 'failed' && n > 0) {
+        const list = chargesByRef.get(j.idempotency_key) ?? [];
+        // The reconciler said "not happened", then a frozen previous owner's request arrived. Against an API
+        // that checks fences this is a violation (the fenced lookup must make the API refuse it); against
+        // one that does not, nothing on our side can stop a request already sent: a known limit.
+        if (d.terminalMode !== 'fenced' && list.every(staleCharge)) {
+          knownLimits.push({ kind: 'zombie-window', message: `journal says ${j.name} failed, but a worker whose lease had ended charged it later`, detail: { entry: j, charges: list } });
+          continue;
+        }
         v.push({ invariant: 4, message: `journal says ${j.name} failed but the terminal charged it`, detail: { entry: j, charges: chargesByRef.get(j.idempotency_key) } });
       }
     }
@@ -219,15 +239,6 @@ export function checkTrial(d: TrialData): CheckResult {
   // the documented zombie window: Hennesey cannot stop a side effect in an API that neither dedupes
   // nor checks fences. It is counted as a known limit, not hidden; with a fence-checking API it would
   // be a violation.
-  const knownLimits: KnownLimit[] = [];
-  const staleCharge = (c: Charge): boolean => {
-    if (c.worker === null || c.fence === null) return false;
-    const e = epochs.filter((x) => x.worker === c.worker && x.osv <= c.fence!).sort((a, b) => b.osv - a.osv)[0];
-    if (!e) return false;
-    const next = epochs.find((x) => x.start > e.start);
-    const end = Math.min(e.end ?? Infinity, next?.start ?? Infinity);
-    return d.toServer(c.at) > end + eps;
-  };
   for (const [ref, list] of chargesByRef) {
     if (list.length <= 1) continue;
     if (d.terminalMode === 'non-idempotent' && list.some(staleCharge)) knownLimits.push({ kind: 'zombie-window', message: `${list.length} charges for ${ref}; one from a worker whose lease had ended`, detail: list });

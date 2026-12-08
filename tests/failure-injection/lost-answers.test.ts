@@ -174,3 +174,41 @@ describe('the control plane\'s answer is lost', () => {
     await run.complete();
   });
 });
+
+describe('a frozen previous owner (found by the chaos suite, 2026-12-08)', () => {
+  it('the reconciler receives the current owner\'s fence, to present to a fence-checking API before it looks up', async () => {
+    const hn = client(cp, { adapter: new MockAdapter() });
+    let seen: { lease_id: string; worker_id: string; version: number } | undefined;
+    hn.registerReconciler('card', async (_entry, ctx) => {
+      seen = ctx.fence;
+      return { result: 'happened', outcome: { id: 'ch_1' } };
+    });
+    const run = await hn.startRun({ lease: FAST_LEASE });
+    await run.effect('charge', {}, () => {
+      throw new EffectUncertain('no answer');
+    }, { effectType: 'card', idempotencyKey: 'order-9:charge' });
+    expect(seen).toBeDefined();
+    expect(seen!.lease_id).toBe(run.fence.lease_id);
+    expect(seen!.worker_id).toBe(run.fence.worker_id);
+    expect(seen!.version).toBeGreaterThan(0);
+    await run.complete();
+  });
+
+  it('a retry asks the reconciler first: a late charge from a frozen earlier owner is not repeated', async () => {
+    const t = terminal();
+    const hn = withReconciler(client(cp, { adapter: new MockAdapter() }), t);
+    const run = await hn.startRun({ lease: FAST_LEASE });
+    let calls = 0;
+    const fail = () => {
+      calls++;
+      throw new Error('terminal said 500');
+    };
+    await expect(run.effect('charge', {}, fail, { effectType: 'card', idempotencyKey: 'order-10:charge' })).rejects.toThrow(/500/);
+    t.charges.push('order-10:charge'); // the late request of a frozen earlier owner arrives
+    const out = await run.effect('charge', {}, fail, { effectType: 'card', idempotencyKey: 'order-10:charge' });
+    expect(out).toEqual({ id: 'reconciled' });
+    expect(calls).toBe(1);
+    expect((await hn.journal(run.id))[0].state).toBe('confirmed');
+    await run.complete();
+  });
+});
