@@ -40,7 +40,7 @@ type Impl = (typeof IMPLS)[number];
 type Scenario = (typeof SCENARIOS)[number];
 
 const now = () => performance.timeOrigin + performance.now();
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
 
 export interface Shared {
   cp?: LocalControlPlane;

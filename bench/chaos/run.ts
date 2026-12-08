@@ -6,7 +6,7 @@
  *   pnpm bench:chaos --seeds bench/chaos/regressions.json      replay every kept failing seed
  *
  * Options: --trials N, --seed BASE (trial i uses BASE + i), --shard K/M, --concurrency C,
- * --db pglite|postgres, --pg-url URL, --pg-container NAME (enables the db-restart class),
+ * --db pglite|postgres, --pg-url URL (or --pg embedded for a local smoke), --pg-container NAME (enables the db-restart class),
  * --classes kill,pause,..., --uncertain fail|uncertain, --default-ttl-share 0.05, --out DIR.
  * Writes trials.csv, summary.json, env.json and failing/seed-N folders (full histories) to --out.
  */
@@ -31,7 +31,7 @@ const base = Number(arg('seed', String(today.getUTCFullYear() * 10_000 + (today.
 const [shardK, shardM] = (arg('shard', '1/1') as string).split('/').map(Number);
 const concurrency = Number(arg('concurrency', '2'));
 const dbKind = arg('db', 'pglite') as 'pglite' | 'postgres';
-const pgUrl = arg('pg-url', process.env.BENCH_PG_URL);
+let pgUrl = arg('pg-url', process.env.BENCH_PG_URL);
 const pgContainer = arg('pg-container', process.env.BENCH_PG_CONTAINER);
 const out = arg('out', join('bench', 'results', 'chaos', `local-${Date.now()}`))!;
 const uncertain = arg('uncertain', 'uncertain') as 'fail' | 'uncertain';
@@ -75,6 +75,14 @@ async function main() {
     const all = Array.from({ length: trials }, (_, i) => base + i);
     seeds = all.filter((_, i) => i % shardM === shardK - 1);
   }
+  let stopPg: (() => Promise<void>) | null = null;
+  if (dbKind === 'postgres' && !pgUrl && arg('pg') === 'embedded') {
+    const { startEmbeddedPg } = await import('../lib/embedded-pg.js');
+    const { tmpdir } = await import('node:os');
+    const pg = await startEmbeddedPg(join(tmpdir(), `hn-chaos-pg-${Date.now()}`));
+    pgUrl = pg.url;
+    stopPg = pg.stop;
+  }
   const env = await benchEnv();
   writeFileSync(join(out, 'env.json'), JSON.stringify({ ...env, db: dbKind, concurrency, classes, uncertain, sabotage, default_ttl_share: defaultTtlShare, seeds: seedsFile ? seedsFile : `${base}+i, shard ${shardK}/${shardM}` }, null, 2));
   const csv = join(out, 'trials.csv');
@@ -97,6 +105,8 @@ async function main() {
           res = { seed, scenario: plan.scenario, classes: plan.classes, mode: plan.mode, defaultTtl: plan.defaultTtl, ok: false, completed: false, linearizable: 'inconclusive', violations: [], knownLimits: [], durationMs: 0, faults: {}, epochs: 0, workersSpawned: 0, unknownResolved: 0, flaggedUnknown: 0, leaseOps: 0, error: String((e as Error).stack ?? e) };
         }
         results.push(res);
+        // One JSON line per trial (details trimmed), so shards can be merged into one summary (merge.ts).
+        appendFileSync(join(out, 'results.jsonl'), JSON.stringify({ ...res, violations: res.violations.map((v) => ({ invariant: v.invariant, message: v.message })), knownLimits: res.knownLimits.map((k) => ({ kind: k.kind, message: k.message })) }) + '\n');
         const inv = [...new Set(res.violations.map((v) => v.invariant))].join('|');
         appendFileSync(
           csv,
@@ -108,6 +118,7 @@ async function main() {
     }),
   );
   await Promise.all(slots.map((s) => s.cp.close()));
+  if (stopPg) await stopPg();
 
   const summary = summarize(results);
   writeFileSync(join(out, 'summary.json'), JSON.stringify({ env, ...summary }, null, 2) + '\n');

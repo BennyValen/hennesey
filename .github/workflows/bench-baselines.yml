@@ -1,0 +1,39 @@
+name: Bench · baselines
+# The same job and faults for Hennesey, Temporal, a Postgres lease, Redis (with and without fencing
+# tokens) and plain retry (bench/baselines). Postgres and Redis run in Docker; Temporal's dev server
+# is started by @temporalio/testing.
+on:
+  push:
+    branches: ['bench/run-baselines'] # 20 trials per cell
+  workflow_dispatch:
+    inputs:
+      trials:
+        description: 'Trials per implementation x scenario x terminal mode'
+        default: '20'
+
+permissions:
+  contents: read
+
+jobs:
+  baselines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      BENCH_PG_URL: postgres://postgres:postgres@127.0.0.1:55432/postgres
+      BENCH_REDIS_URL: redis://127.0.0.1:56379
+      BENCH_RUNNER: github-actions ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: docker compose -f bench/docker-compose.yml up -d --wait
+      - name: Baselines
+        run: pnpm bench:baselines --trials "${{ github.event.inputs.trials || '20' }}" --concurrency 3 --out bench-out/baselines
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baselines
+          path: bench-out
+          retention-days: 90

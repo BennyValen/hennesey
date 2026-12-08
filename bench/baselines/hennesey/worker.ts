@@ -14,13 +14,19 @@ const lease = { ttlMs: cfg.ttlMs, heartbeatIntervalMs: cfg.hbMs, transferGracePe
 // The sandbox itself is the shared sink (common.ts); the local adapter only holds the run's sandbox record.
 const hn = new Hennesey({ url: env('HENNESEY_URL'), apiKey: env('HENNESEY_API_KEY'), config: false, adapter: new LocalAdapter({ root: env('SANDBOX_ROOT') }), workerId: cfg.worker, pollIntervalMs: 50 });
 
+const stepOf = (key: string | null) => Number(String(key).split(':').pop());
 if (cfg.mode === 'lookup') {
+  // Ask the API whether the charge exists.
   hn.registerReconciler('card', async (entry) => {
-    const i = Number(String(entry.idempotency_key).split(':').pop());
-    const found = await chargeExists(i);
+    const found = await chargeExists(stepOf(entry.idempotency_key));
     return found ? { result: 'happened', outcome: found } : { result: 'not_happened' };
   });
+} else if (cfg.mode === 'idempotent') {
+  // The API dedupes by key: re-sending with the same key is safe and returns the original charge
+  // (what the built-in http reconciler does for httpEffect).
+  hn.registerReconciler('card', async (entry) => ({ result: 'happened', outcome: await charge(stepOf(entry.idempotency_key), null) }));
 }
+// 'none': no way to tell, so no reconciler; an unknown charge goes to a human.
 
 async function job(run: Run): Promise<void> {
   for (let i = 1; i <= cfg.steps; i++) {

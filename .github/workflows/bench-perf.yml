@@ -1,0 +1,87 @@
+name: Bench · performance
+# Latency, capacity, overhead and recovery of the control plane on real Postgres (bench/perf).
+# Load generator: k6 (open loop). Everything runs on one runner: server, Postgres and load share
+# its 4 vCPUs, which env.json records.
+on:
+  push:
+    branches: ['bench/run-perf'] # 5 repetitions and a 340-minute soak
+  workflow_dispatch:
+    inputs:
+      reps:
+        description: 'Repetitions per k6 configuration'
+        default: '5'
+      soak_minutes:
+        description: 'Soak length in minutes (0 = no soak; at most 340 on a GitHub runner)'
+        default: '0'
+
+permissions:
+  contents: read
+
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      BENCH_PG_URL: postgres://postgres:postgres@127.0.0.1:55432/postgres
+      BENCH_RUNNER: github-actions ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - uses: grafana/setup-k6-action@v1
+      - run: docker compose -f bench/docker-compose.yml up -d --wait postgres
+      - name: Lease load, hot sandbox, capacity
+        run: pnpm bench:perf --suites rtt,leases,hot,capacity --reps "${{ github.event.inputs.reps || '5' }}" --out bench-out/k6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-k6
+          path: bench-out
+          retention-days: 90
+
+  sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      BENCH_PG_URL: postgres://postgres:postgres@127.0.0.1:55432/postgres
+      BENCH_RUNNER: github-actions ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: docker compose -f bench/docker-compose.yml up -d --wait postgres
+      - name: Journal overhead, 50-step run, recovery vs TTL, false takeovers
+        run: pnpm bench:perf --suites rtt,journal,e2e,recovery,false-takeovers --out bench-out/sdk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-sdk
+          path: bench-out
+          retention-days: 90
+
+  soak:
+    if: github.event_name == 'push' || github.event.inputs.soak_minutes != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      BENCH_PG_URL: postgres://postgres:postgres@127.0.0.1:55432/postgres
+      BENCH_RUNNER: github-actions ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: docker compose -f bench/docker-compose.yml up -d --wait postgres
+      - name: Soak
+        run: pnpm bench:perf --suites soak --minutes "${{ github.event.inputs.soak_minutes || '340' }}" --out bench-out/soak
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-soak
+          path: bench-out
+          retention-days: 90

@@ -1,0 +1,108 @@
+name: Bench · chaos
+# Randomized fault injection against the control plane on real Postgres (bench/chaos).
+#   nightly: 2,000 trials, plus every kept failing seed (bench/chaos/regressions.json)
+#   manual:  shards x trials_per_shard (10 x 2,000 = 20,000 for the published run)
+#   a push to bench/run-chaos runs the 20,000-trial configuration (before this file is on main)
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  push:
+    branches: ['bench/run-chaos']
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: 'Parallel shards (each is one runner, at most 6 hours)'
+        default: '10'
+      trials_per_shard:
+        default: '2000'
+      seed:
+        description: 'Base seed (trial i uses seed + i); empty = today (YYYYMMDD000000)'
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bench-chaos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+      count: ${{ steps.p.outputs.count }}
+      per: ${{ steps.p.outputs.per }}
+      seed: ${{ steps.p.outputs.seed }}
+    steps:
+      - id: p
+        run: |
+          COUNT="${{ github.event.inputs.shards || (github.event_name == 'push' && '10') || '1' }}"
+          PER="${{ github.event.inputs.trials_per_shard || '2000' }}"
+          SEED="${{ github.event.inputs.seed }}"
+          if [ -z "$SEED" ]; then SEED="$(date -u +%Y%m%d)000000"; fi
+          echo "shards=$(seq -s, 1 "$COUNT" | sed 's/^/[/;s/$/]/')" >> "$GITHUB_OUTPUT"
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "per=$PER" >> "$GITHUB_OUTPUT"
+          echo "seed=$SEED" >> "$GITHUB_OUTPUT"
+
+  chaos:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    env:
+      BENCH_PG_URL: postgres://postgres:postgres@127.0.0.1:55432/postgres
+      BENCH_PG_CONTAINER: hennesey-bench-pg
+      BENCH_RUNNER: github-actions ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - name: Postgres 16 (Docker)
+        run: docker compose -f bench/docker-compose.yml up -d --wait postgres
+      - name: Kept failing seeds (regressions)
+        if: matrix.shard == 1
+        run: pnpm bench:chaos --seeds bench/chaos/regressions.json --db postgres --concurrency 4 --out bench-out/regressions
+      - name: Trials
+        run: |
+          TOTAL=$(( ${{ needs.plan.outputs.count }} * ${{ needs.plan.outputs.per }} ))
+          pnpm bench:chaos --trials "$TOTAL" --shard "${{ matrix.shard }}/${{ needs.plan.outputs.count }}" --seed "${{ needs.plan.outputs.seed }}" \
+            --db postgres --concurrency 4 --out "bench-out/shard-${{ matrix.shard }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chaos-shard-${{ matrix.shard }}
+          path: bench-out
+          retention-days: 90
+
+  merge:
+    needs: chaos
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chaos-shard-*
+          path: shards
+      - name: Merge shards
+        run: node --conditions=hennesey-src --import tsx bench/chaos/merge.ts shards merged
+      - name: Regressions must pass
+        run: |
+          f=$(find shards -path '*regressions*' -name summary.json | head -1)
+          [ -z "$f" ] || node -e "const s=require(process.argv[1]); if (s.headline.trials_with_violations>0) { console.error('a kept failing seed fails again'); process.exit(1) }" "$PWD/$f"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chaos-merged
+          path: merged
+          retention-days: 90

@@ -21,7 +21,7 @@ const ROOT = join(HERE, '..', '..');
 const WORKER = join(HERE, 'worker.ts');
 const SKEW = pathToFileURL(join(HERE, 'skew.mjs')).href;
 const now = () => performance.timeOrigin + performance.now();
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
 
 /** A control plane reused by consecutive trials, with a server clock the harness can move forward. */
 export interface Slot {
