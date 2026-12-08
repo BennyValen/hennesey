@@ -81,7 +81,11 @@ Every route the hosted service adds is listed in [`packages/protocol/openapi.jso
 | Lint, types | `pnpm lint` · `pnpm typecheck` |
 | Regenerate protocol files | `pnpm protocol` (CI checks them with `pnpm check:generated`) |
 | Real sandbox providers (keys in `.env`) | `pnpm test:providers` |
-| Proof numbers (failure suite against a naive baseline) | `pnpm proof` |
+| Benchmarks: random faults, load, baselines, hosted latency ([how](bench/README.md), [method](docs/benchmarks/methodology.md), [results](bench/results)) | `pnpm bench:chaos` · `pnpm bench:perf` · `pnpm bench:baselines` · `pnpm bench:hosted` |
+
+## Benchmarks
+
+Measured on Linux in GitHub Actions, raw data in [`bench/results`](bench/results), shown with confidence intervals on [/proof](https://hennesey-udsr.vercel.app/proof). The suite kills, freezes and cuts off real worker processes at random, checks eight invariants after every trial, and compares Hennesey with Temporal, a hand-rolled Postgres lease, Redis leases with and without fencing, and plain retries, including where those do as well. Found a flaw in the method? [Open an issue](https://github.com/BennyValen/hennesey/issues).
 
 ## License, contributions, trademark
 

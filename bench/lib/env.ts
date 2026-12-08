@@ -21,6 +21,8 @@ export interface BenchEnv {
   cpu: string;
   cores: number;
   ram_gb: number;
+  /** process.platform: 'linux', 'darwin', 'win32'. Only 'linux' runs are published. */
+  platform: string;
   os: string;
   kernel: string;
   arch: string;
@@ -49,6 +51,7 @@ export async function benchEnv(o: { pgVersion?: string | null; pgSettings?: Reco
     cpu: cpus()[0]?.model?.trim() ?? 'unknown',
     cores: cpus().length,
     ram_gb: Math.round((totalmem() / 1024 ** 3) * 10) / 10,
+    platform: platform(),
     os: osName,
     kernel: release(),
     arch: arch(),

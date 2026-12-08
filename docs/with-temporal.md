@@ -39,7 +39,7 @@ export const chargeCard = henneseyActivity(hn, async ({ httpEffect }, orderId: s
 ## What it costs you
 
 - **Another service and database** to run (free tiers work, but it is one more thing).
-- **Latency per effect.** Each effect writes an intent before it runs and an outcome after. Locally that is a few milliseconds. On our free-tier Vercel + Supabase deployment a control-plane call takes about 135 ms when the function runs in the database's region, and seconds when it does not (docs/benchmarks.md). Journal calls were not measured separately on the live deployment, so treat roughly 0.3 s per effect as an estimate, not a measurement.
+- **Latency per effect.** Each effect writes an intent before it runs and an outcome after. Against a local control plane on Linux that adds about 9 ms per effect (median); against the hosted control plane it adds two network round trips to its region plus the server's time. Both are measured on [/proof](https://hennesey-udsr.vercel.app/proof), with the raw data.
 - **It fails closed.** If the control plane is unreachable, an effect does not start. That is the point, but it is a new way for an Activity to fail.
 - **Recovery waits for the lease TTL.** A retry can claim the lease only after the dead worker's lease expires (2 s TTL in the test; 20 s by default).
 

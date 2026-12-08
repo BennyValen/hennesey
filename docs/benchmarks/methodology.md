@@ -222,6 +222,9 @@ Engineering goals, published hit or miss: p99 acquire and heartbeat at most 50 m
 - Paid-plan capacity. The hosted capacity test runs on the free tiers; plan limits on the pricing page
   are quotas, not measurements.
 - A 24-hour soak, and clients in more regions than we can reach for free.
+- Portable snapshots, failover between providers, and real-provider timings (E2B, Fly Sprites,
+  Daytona) on Linux. They were measured once on a Windows laptop in November 2026 (in the history of
+  `docs/benchmarks.md`) and are not part of the published runs until they are re-measured on Linux.
 
 ## 7. Needs funding
 
