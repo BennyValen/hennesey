@@ -15,7 +15,9 @@ const CONTENDERS = Number(__ENV.CONTENDERS || 1000);
 const WARMUP = Number(__ENV.WARMUP || 30);
 const DURATION = Number(__ENV.DURATION || 180);
 const headers = { authorization: `Bearer ${KEY}`, 'content-type': 'application/json' };
-const SANDBOX = `hot-${Date.now()}`;
+// The sandbox name is chosen once, in setup(), and handed to every VU: k6 runs this file's top level once
+// per VU, so a name computed here (e.g. from Date.now()) differs between VUs. The first run did exactly
+// that and counted each VU's win on its own sandbox as a "wrong winner" (about 140 per run).
 
 const conflictLat = new Trend('lat_conflict', true);
 const holderLat = new Trend('lat_holder_heartbeat', true);
@@ -34,10 +36,11 @@ export const options = {
 const measuring = () => (Date.now() - exec.scenario.startTime) / 1000 >= WARMUP;
 
 export function setup() {
-  const r = http.post(`${BASE}/v1/leases`, JSON.stringify({ sandbox_id: SANDBOX, provider: 'mock', worker_id: 'holder', agent_run_id: `${SANDBOX}-run`, ttl_ms: 20000, heartbeat_interval_ms: 500 }), { headers });
+  const sandbox = `hot-${__ENV.RUN_TAG || Date.now()}`;
+  const r = http.post(`${BASE}/v1/leases`, JSON.stringify({ sandbox_id: sandbox, provider: 'mock', worker_id: 'holder', agent_run_id: `${sandbox}-run`, ttl_ms: 20000, heartbeat_interval_ms: 500 }), { headers });
   if (r.status !== 201) throw new Error(`holder acquire failed: ${r.status} ${r.body}`);
   const l = r.json('lease');
-  return { id: l.lease_id, version: l.owner_since_version };
+  return { id: l.lease_id, version: l.owner_since_version, sandbox };
 }
 
 export function holder(data) {
@@ -47,9 +50,9 @@ export function holder(data) {
   else errors.add(1);
 }
 
-export function contend() {
+export function contend(data) {
   const i = exec.scenario.iterationInTest;
-  const r = http.post(`${BASE}/v1/leases`, JSON.stringify({ sandbox_id: SANDBOX, provider: 'mock', worker_id: `c-${i % CONTENDERS}`, agent_run_id: `${SANDBOX}-run-${i}`, ttl_ms: 20000 }), { headers });
+  const r = http.post(`${BASE}/v1/leases`, JSON.stringify({ sandbox_id: data.sandbox, provider: 'mock', worker_id: `c-${i % CONTENDERS}`, agent_run_id: `${data.sandbox}-run-${i}`, ttl_ms: 20000 }), { headers });
   if (r.status === 201) wrongWinner.add(1); // counted during warm-up too: correctness is not sampled
   if (!measuring()) return;
   if (r.status === 409) {

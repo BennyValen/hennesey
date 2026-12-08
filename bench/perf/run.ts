@@ -112,7 +112,7 @@ async function main() {
     }
     if (suite === 'hot') {
       const runs: Array<Record<string, unknown>> = [];
-      for (let r = 0; r < reps; r++) runs.push(await k6('hot.js', { BASE: t.url, KEY: t.apiKey, CONTENDERS: smoke ? 100 : 1_000, ...dur }, join(out, `hot-rep${r}.json`)));
+      for (let r = 0; r < reps; r++) runs.push(await k6('hot.js', { BASE: t.url, KEY: t.apiKey, CONTENDERS: smoke ? 100 : 1_000, RUN_TAG: `h${r}${Date.now()}`, ...dur }, join(out, `hot-rep${r}.json`)));
       save('hot', { reps: runs, wrong_winners_total: runs.reduce((a, x) => a + Number(x.wrong_winners), 0), conflict_p99_across_reps: acrossReps(runs, (x) => (x.latency_ms as Record<string, { p99: number } | null>).conflict?.p99) });
     }
     if (suite === 'capacity') {
