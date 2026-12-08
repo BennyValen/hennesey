@@ -221,9 +221,10 @@ export async function soak(t: Target, o: { minutes: number; leases?: number; win
   const held: Array<{ id: string; worker: string; version: number }> = [];
   for (let i = 0; i < leases; i++) {
     const res = await fetch(`${t.url}/v1/leases`, { method: 'POST', headers, body: JSON.stringify({ sandbox_id: `${tag}-${i}`, provider: 'mock', worker_id: `sw-${i}`, agent_run_id: `${tag}-run-${i}`, ttl_ms: 20_000, heartbeat_interval_ms: 10_000 }) });
-    const { lease } = (await res.json()) as { lease: { lease_id: string; worker_id: string; owner_since_version: number } };
-    held.push({ id: lease.lease_id, worker: lease.worker_id, version: lease.owner_since_version });
+    const { lease } = (await res.json()) as { lease: { lease_id: string; owner: { worker_id: string }; owner_since_version: number } };
+    held.push({ id: lease.lease_id, worker: lease.owner.worker_id, version: lease.owner_since_version });
   }
+  const rows: SoakRow[] = [];
   const root = mkdtempSync(join(tmpdir(), 'hn-perf-soak-'));
   const hn = client(t, root, `soak-${process.pid}`);
   writeFileSync(o.out, '');
@@ -259,8 +260,50 @@ export async function soak(t: Target, o: { minutes: number; leases?: number; win
       },
     });
     await runs;
-    const row = { window: w++, at: new Date().toISOString(), heartbeat_ms: dist(hb.latencies), heartbeat_errors: hb.errors, heartbeat_error_kinds: hb.errorKinds, run_5_effects_ms: dist(runLat), run_errors: runErrors, rss_mb: Math.round(process.memoryUsage().rss / 1e6), db_bytes: o.dbSize ? await o.dbSize() : null };
+    const row: SoakRow = { window: w++, at: new Date().toISOString(), heartbeats: hb.latencies.length + hb.errors, heartbeat_ms: dist(hb.latencies), heartbeat_errors: hb.errors, heartbeat_error_kinds: hb.errorKinds, runs: runLat.length + runErrors, run_5_effects_ms: dist(runLat), run_errors: runErrors, rss_mb: Math.round(process.memoryUsage().rss / 1e6), db_bytes: o.dbSize ? await o.dbSize() : null };
+    rows.push(row);
     appendFileSync(o.out, JSON.stringify(row) + '\n');
     console.log(`  soak window ${row.window}: hb p99 ${row.heartbeat_ms?.p99} ms, errors ${row.heartbeat_errors}+${runErrors}, rss ${row.rss_mb} MB`);
   }
+  return summarizeSoak(rows, o.minutes, windowS, leases);
+}
+
+export interface SoakRow {
+  window: number;
+  at: string;
+  heartbeats: number;
+  heartbeat_ms: ReturnType<typeof dist>;
+  heartbeat_errors: number;
+  heartbeat_error_kinds: unknown;
+  runs: number;
+  run_5_effects_ms: ReturnType<typeof dist>;
+  run_errors: number;
+  rss_mb: number;
+  db_bytes: number | null;
+}
+
+/** The soak in a few numbers: totals, and the first and last window side by side (drift). */
+export function summarizeSoak(rows: SoakRow[], minutes: number, windowS: number, leases: number) {
+  if (!rows.length) return { minutes, windows: 0 };
+  const first = rows[0];
+  const last = rows[rows.length - 1];
+  const hbTotal = rows.reduce((a, r) => a + r.heartbeats, 0);
+  const hbErr = rows.reduce((a, r) => a + r.heartbeat_errors, 0);
+  const runsTotal = rows.reduce((a, r) => a + r.runs, 0);
+  const runErr = rows.reduce((a, r) => a + r.run_errors, 0);
+  const p99s = rows.map((r) => r.heartbeat_ms?.p99).filter((x): x is number => typeof x === 'number');
+  return {
+    minutes,
+    window_s: windowS,
+    windows: rows.length,
+    active_leases: leases,
+    heartbeats: hbTotal,
+    heartbeat_errors: hbErr,
+    heartbeat_error_rate: hbTotal ? hbErr / hbTotal : 0,
+    runs: runsTotal,
+    run_errors: runErr,
+    heartbeat_p99_ms: { first_window: first.heartbeat_ms?.p99 ?? null, last_window: last.heartbeat_ms?.p99 ?? null, worst_window: p99s.length ? Math.max(...p99s) : null, median_window: p99s.length ? percentile(p99s, 50) : null },
+    rss_mb: { first_window: first.rss_mb, last_window: last.rss_mb, max: Math.max(...rows.map((r) => r.rss_mb)) },
+    db_bytes: { first_window: first.db_bytes, last_window: last.db_bytes },
+  };
 }

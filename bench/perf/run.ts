@@ -145,8 +145,7 @@ async function main() {
         const sql = postgres(pgUrl, { max: 1, onnotice: () => undefined });
         dbSize = async () => Number((await sql`select pg_database_size(current_database()) as b`)[0].b);
       }
-      await soak(t, { minutes, leases: smoke ? 50 : 1_000, windowS: smoke ? 20 : 300, out: join(out, 'soak.jsonl'), dbSize });
-      summary.soak = { minutes, windows: join(out, 'soak.jsonl') };
+      save('soak', await soak(t, { minutes, leases: smoke ? 50 : 1_000, windowS: smoke ? 20 : 300, out: join(out, 'soak.jsonl'), dbSize }));
     }
   }
   writeFileSync(join(out, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
