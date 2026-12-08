@@ -75,7 +75,7 @@ export function setup() {
     for (const r of http.batch(reqs)) {
       if (r.status !== 201) throw new Error(`setup acquire failed: ${r.status} ${r.body}`);
       const l = r.json('lease');
-      leases.push({ id: l.lease_id, worker: l.worker_id, version: l.owner_since_version });
+      leases.push({ id: l.lease_id, worker: l.owner.worker_id, version: l.owner_since_version });
     }
   }
   // A pool of short leases left to expire, for the claim measurement.
@@ -107,7 +107,7 @@ export function acquireRelease() {
   const a = http.post(`${BASE}/v1/leases`, acquireBody(sandbox, `ar-${i}`, 20000), { headers, tags: { op: 'acquire' } });
   if (!record(lat.acquire, a, [201])) return;
   const l = a.json('lease');
-  const r = http.post(`${BASE}/v1/leases/${l.lease_id}/release`, JSON.stringify({ worker_id: l.worker_id, version: l.version }), { headers, tags: { op: 'release' } });
+  const r = http.post(`${BASE}/v1/leases/${l.lease_id}/release`, JSON.stringify({ worker_id: l.owner.worker_id, version: l.version }), { headers, tags: { op: 'release' } });
   record(lat.release, r, [200]);
 }
 

@@ -25,6 +25,7 @@
     "bench:chaos": "node --conditions=hennesey-src --import tsx bench/chaos/run.ts",
     "bench:baselines": "node --conditions=hennesey-src --import tsx bench/baselines/run.ts",
     "bench:perf": "node --conditions=hennesey-src --import tsx bench/perf/run.ts",
+    "bench:hosted": "node --conditions=hennesey-src --import tsx bench/perf/hosted.ts",
     "protocol": "node --conditions=hennesey-src --import tsx packages/protocol/scripts/build.ts",
     "check:generated": "node scripts/embed-schema.mjs --check && node --conditions=hennesey-src --import tsx packages/protocol/scripts/build.ts --check",
     "test:providers": "node scripts/with-env.mjs HENNESEY_REAL_PROVIDERS?=auto -- vitest run tests/providers packages/adapters/test/contract.test.ts",
