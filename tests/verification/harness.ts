@@ -83,9 +83,9 @@ async function preflight(s: SandboxId): Promise<string | null> {
   } catch (e) {
     const msg = String((e as Error)?.message ?? e);
     if (!ACCOUNT_REFUSAL.test(msg)) return null;
-    const status = /HTTP (\d{3})/.exec(msg)?.[1];
-    // A fixed sentence: provider messages can carry account names and checkout links.
-    return `${SANDBOXES[s].name} refused to create a sandbox for account reasons (${status ? `HTTP ${status}, ` : ''}free usage used up or no payment method)`;
+    // A fixed, plain sentence (it is shown on the website): provider messages can carry account names
+    // and checkout links, and a status code means nothing to most readers.
+    return `${SANDBOXES[s].name} would not create a sandbox for our account (its free usage is used up or it needs a payment method), so the tests could not run`;
   } finally {
     if (id) await adapter.destroy(id).catch(() => undefined);
   }
