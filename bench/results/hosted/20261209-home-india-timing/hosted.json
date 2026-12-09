@@ -1,0 +1,303 @@
+{
+  "label": "Home connection (India)",
+  "target": "hennesey-udsr.vercel.app",
+  "measured_at": "2026-12-09T09:42:36.034Z",
+  "env": {
+    "date": "2026-12-09T09:42:35.994Z",
+    "commit": "a4b5699c18f4da09d4f531b30232e56380c63f7e",
+    "dirty": false,
+    "cpu": "AMD Ryzen 7 7435HS",
+    "cores": 16,
+    "ram_gb": 15.8,
+    "platform": "win32",
+    "os": "win32 Windows 11 Home Single Language",
+    "kernel": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.11.1",
+    "runner": "local machine",
+    "region": null,
+    "postgres": null,
+    "postgres_settings": null,
+    "command": "C:\\Hennesey-split\\hennesey-cloud\\public\\bench\\perf\\hosted.ts --url https://hennesey-udsr.vercel.app --label Home connection (India) --n 200 --out bench/results/hosted/20261209-home-india-timing"
+  },
+  "first_request": {
+    "health": {
+      "ms": 697.760986328125,
+      "server_ms": 20.7,
+      "status": 200
+    },
+    "acquire": {
+      "ms": 1108.05078125,
+      "server_ms": 709.6,
+      "status": 201
+    }
+  },
+  "fresh_connection": {
+    "health": {
+      "client_ms": {
+        "n": 40,
+        "p50": 289,
+        "p95": 432.5,
+        "p99": 549.3,
+        "max": 549.3,
+        "mean": 317.2
+      },
+      "server_ms": {
+        "n": 40,
+        "p50": 1.5,
+        "p95": 2.2,
+        "p99": 2.8,
+        "max": 2.8,
+        "mean": 1.6
+      },
+      "network_ms": {
+        "n": 40,
+        "p50": 286.8,
+        "p95": 431,
+        "p99": 547.6,
+        "max": 547.6,
+        "mean": 315.5
+      },
+      "requests": 40,
+      "errors": 0,
+      "statuses": {
+        "200": 40
+      }
+    },
+    "acquire": {
+      "client_ms": {
+        "n": 40,
+        "p50": 334.1,
+        "p95": 486.4,
+        "p99": 758,
+        "max": 758,
+        "mean": 358.9
+      },
+      "server_ms": {
+        "n": 40,
+        "p50": 51.3,
+        "p95": 163.9,
+        "p99": 337.6,
+        "max": 337.6,
+        "mean": 60.1
+      },
+      "network_ms": {
+        "n": 40,
+        "p50": 284,
+        "p95": 399.9,
+        "p99": 423.4,
+        "max": 423.4,
+        "mean": 298.8
+      },
+      "requests": 40,
+      "errors": 0,
+      "statuses": {
+        "201": 40
+      }
+    },
+    "heartbeat": {
+      "client_ms": {
+        "n": 40,
+        "p50": 298.1,
+        "p95": 446.5,
+        "p99": 691,
+        "max": 691,
+        "mean": 332.7
+      },
+      "server_ms": {
+        "n": 40,
+        "p50": 14.4,
+        "p95": 76.7,
+        "p99": 105.7,
+        "max": 105.7,
+        "mean": 22.9
+      },
+      "network_ms": {
+        "n": 40,
+        "p50": 281.6,
+        "p95": 383.3,
+        "p99": 675.4,
+        "max": 675.4,
+        "mean": 309.9
+      },
+      "requests": 40,
+      "errors": 0,
+      "statuses": {
+        "200": 40
+      }
+    },
+    "release": {
+      "client_ms": {
+        "n": 40,
+        "p50": 325.4,
+        "p95": 461.8,
+        "p99": 486,
+        "max": 486,
+        "mean": 336.8
+      },
+      "server_ms": {
+        "n": 40,
+        "p50": 16.7,
+        "p95": 50.2,
+        "p99": 138.7,
+        "max": 138.7,
+        "mean": 22.5
+      },
+      "network_ms": {
+        "n": 40,
+        "p50": 307.9,
+        "p95": 445.4,
+        "p99": 468.2,
+        "max": 468.2,
+        "mean": 314.2
+      },
+      "requests": 40,
+      "errors": 0,
+      "statuses": {
+        "200": 40
+      }
+    }
+  },
+  "kept_alive": {
+    "health": {
+      "client_ms": {
+        "n": 200,
+        "p50": 117,
+        "p95": 205.8,
+        "p99": 225.3,
+        "max": 306.9,
+        "mean": 131.1
+      },
+      "server_ms": {
+        "n": 200,
+        "p50": 1.6,
+        "p95": 2.2,
+        "p99": 4.9,
+        "max": 17.9,
+        "mean": 1.8
+      },
+      "network_ms": {
+        "n": 200,
+        "p50": 115.4,
+        "p95": 204.1,
+        "p99": 223.9,
+        "max": 305.7,
+        "mean": 129.3
+      },
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "200": 200
+      }
+    },
+    "acquire": {
+      "client_ms": {
+        "n": 200,
+        "p50": 182.3,
+        "p95": 256.4,
+        "p99": 594.1,
+        "max": 629.5,
+        "mean": 179.7
+      },
+      "server_ms": {
+        "n": 200,
+        "p50": 18.4,
+        "p95": 84.9,
+        "p99": 409.6,
+        "max": 501.3,
+        "mean": 33.9
+      },
+      "network_ms": {
+        "n": 200,
+        "p50": 137.3,
+        "p95": 190,
+        "p99": 287.4,
+        "max": 364.1,
+        "mean": 145.8
+      },
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "201": 200
+      }
+    },
+    "heartbeat": {
+      "client_ms": {
+        "n": 200,
+        "p50": 166.1,
+        "p95": 251,
+        "p99": 422.8,
+        "max": 456,
+        "mean": 173.4
+      },
+      "server_ms": {
+        "n": 200,
+        "p50": 17,
+        "p95": 69.1,
+        "p99": 138.4,
+        "max": 275,
+        "mean": 25.1
+      },
+      "network_ms": {
+        "n": 200,
+        "p50": 130.5,
+        "p95": 194.9,
+        "p99": 288.1,
+        "max": 360.5,
+        "mean": 148.3
+      },
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "200": 200
+      }
+    },
+    "release": {
+      "client_ms": {
+        "n": 200,
+        "p50": 157.3,
+        "p95": 210,
+        "p99": 284.5,
+        "max": 305.6,
+        "mean": 165.7
+      },
+      "server_ms": {
+        "n": 200,
+        "p50": 19.5,
+        "p95": 61.5,
+        "p99": 104.6,
+        "max": 113.9,
+        "mean": 24.3
+      },
+      "network_ms": {
+        "n": 200,
+        "p50": 130,
+        "p95": 190.7,
+        "p99": 214.4,
+        "max": 279.5,
+        "mean": 141.4
+      },
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "200": 200
+      }
+    }
+  },
+  "journal_overhead": {
+    "500ms": {
+      "tool_ms": 500,
+      "reps": 20,
+      "overhead_ms": {
+        "n": 20,
+        "p50": 340.6,
+        "p95": 618.4,
+        "p99": 684.5,
+        "max": 684.5,
+        "mean": 379.9
+      },
+      "overhead_pct_of_tool_p50": 68.1
+    }
+  },
+  "capacity": null
+}

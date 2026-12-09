@@ -7,7 +7,7 @@
   "perf_rerun": { "dir": "bench/results/perf/20261209-linux-k6-rerun", "run_url": "https://github.com/BennyValen/hennesey/actions/runs/48152596771", "note": "k6 attempt 2, same commit, another runner" },
   "soak": { "dir": "bench/results/soak/20261208-linux", "run_url": "https://github.com/BennyValen/hennesey/actions/runs/48152596771" },
   "hosted": [
-    { "dir": "bench/results/hosted/20261209-home-india", "label": "Home connection (India)" },
-    { "dir": "bench/results/hosted/20261208-github-us", "label": "GitHub Actions runner (US)" }
+    { "dir": "bench/results/hosted/20261209-home-india-timing", "label": "Home connection (India)" },
+    { "dir": "bench/results/hosted/20261209-github-us-capacity", "label": "GitHub Actions runner (US)", "note": "the later and slower of two US runs that day; the other is 20261209-github-us-timing" }
   ]
 }

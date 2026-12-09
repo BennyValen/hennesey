@@ -1,0 +1,441 @@
+{
+  "label": "GitHub Actions runner (US)",
+  "target": "hennesey-udsr.vercel.app",
+  "measured_at": "2026-12-09T09:55:35.233Z",
+  "env": {
+    "date": "2026-12-09T09:55:35.232Z",
+    "commit": "d72eec2ffe229873bd393f2323e03e6046d74e2b",
+    "dirty": false,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cores": 2,
+    "ram_gb": 7.7,
+    "platform": "linux",
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "x64",
+    "node": "v24.22.3",
+    "runner": "GitHub Actions (Linux ubuntu26, run 48274487470)",
+    "region": null,
+    "postgres": null,
+    "postgres_settings": null,
+    "command": "/home/runner/work/hennesey-cloud/hennesey-cloud/public/bench/perf/hosted.ts --url https://hennesey-udsr.vercel.app --label GitHub Actions runner (US) --n 200 --capacity --out /home/runner/work/hennesey-cloud/hennesey-cloud/hosted-out"
+  },
+  "first_request": {
+    "health": {
+      "ms": 662.32568359375,
+      "server_ms": 37.2,
+      "status": 503
+    },
+    "acquire": {
+      "ms": 359.4580078125,
+      "server_ms": 24.4,
+      "status": 500
+    }
+  },
+  "fresh_connection": {
+    "health": {
+      "client_ms": {
+        "n": 21,
+        "p50": 276.7,
+        "p95": 353.4,
+        "p99": 638.2,
+        "max": 638.2,
+        "mean": 297.8
+      },
+      "server_ms": {
+        "n": 21,
+        "p50": 2.2,
+        "p95": 2.3,
+        "p99": 2.6,
+        "max": 2.6,
+        "mean": 2.2
+      },
+      "network_ms": {
+        "n": 21,
+        "p50": 274.5,
+        "p95": 350.8,
+        "p99": 636,
+        "max": 636,
+        "mean": 295.6
+      },
+      "requests": 40,
+      "errors": 19,
+      "statuses": {
+        "200": 21,
+        "503": 19
+      }
+    },
+    "acquire": {
+      "client_ms": {
+        "n": 22,
+        "p50": 312.8,
+        "p95": 507,
+        "p99": 856.2,
+        "max": 856.2,
+        "mean": 361.7
+      },
+      "server_ms": {
+        "n": 22,
+        "p50": 50,
+        "p95": 203.6,
+        "p99": 589.2,
+        "max": 589.2,
+        "mean": 81.4
+      },
+      "network_ms": {
+        "n": 22,
+        "p50": 267.9,
+        "p95": 336.2,
+        "p99": 371.4,
+        "max": 371.4,
+        "mean": 280.4
+      },
+      "requests": 40,
+      "errors": 18,
+      "statuses": {
+        "201": 22,
+        "500": 18
+      }
+    },
+    "heartbeat": {
+      "client_ms": {
+        "n": 22,
+        "p50": 305.4,
+        "p95": 425.4,
+        "p99": 429.8,
+        "max": 429.8,
+        "mean": 322.4
+      },
+      "server_ms": {
+        "n": 22,
+        "p50": 23.2,
+        "p95": 88.7,
+        "p99": 132.1,
+        "max": 132.1,
+        "mean": 39.9
+      },
+      "network_ms": {
+        "n": 22,
+        "p50": 269.6,
+        "p95": 341.9,
+        "p99": 357.3,
+        "max": 357.3,
+        "mean": 282.5
+      },
+      "requests": 22,
+      "errors": 0,
+      "statuses": {
+        "200": 22
+      }
+    },
+    "release": {
+      "client_ms": {
+        "n": 22,
+        "p50": 303.6,
+        "p95": 449.5,
+        "p99": 573.9,
+        "max": 573.9,
+        "mean": 332.6
+      },
+      "server_ms": {
+        "n": 22,
+        "p50": 26.6,
+        "p95": 75.9,
+        "p99": 76.5,
+        "max": 76.5,
+        "mean": 32.7
+      },
+      "network_ms": {
+        "n": 22,
+        "p50": 271.8,
+        "p95": 424.2,
+        "p99": 509,
+        "max": 509,
+        "mean": 299.9
+      },
+      "requests": 22,
+      "errors": 0,
+      "statuses": {
+        "200": 22
+      }
+    }
+  },
+  "kept_alive": {
+    "health": {
+      "client_ms": {
+        "n": 200,
+        "p50": 240,
+        "p95": 274.3,
+        "p99": 389.5,
+        "max": 493.8,
+        "mean": 244
+      },
+      "server_ms": {
+        "n": 200,
+        "p50": 2.1,
+        "p95": 2.5,
+        "p99": 4.7,
+        "max": 5.5,
+        "mean": 2.2
+      },
+      "network_ms": {
+        "n": 200,
+        "p50": 237.9,
+        "p95": 271.9,
+        "p99": 387.3,
+        "max": 491.8,
+        "mean": 241.8
+      },
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "200": 200
+      }
+    },
+    "acquire": {
+      "client_ms": {
+        "n": 200,
+        "p50": 280.8,
+        "p95": 361.2,
+        "p99": 509.1,
+        "max": 531.8,
+        "mean": 289
+      },
+      "server_ms": {
+        "n": 200,
+        "p50": 29.4,
+        "p95": 93.3,
+        "p99": 126.2,
+        "max": 317.7,
+        "mean": 45.2
+      },
+      "network_ms": {
+        "n": 200,
+        "p50": 240,
+        "p95": 273.7,
+        "p99": 338.7,
+        "max": 474.4,
+        "mean": 243.8
+      },
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "201": 200
+      }
+    },
+    "heartbeat": {
+      "client_ms": {
+        "n": 200,
+        "p50": 281.5,
+        "p95": 344,
+        "p99": 527,
+        "max": 625.6,
+        "mean": 287.8
+      },
+      "server_ms": {
+        "n": 200,
+        "p50": 41.1,
+        "p95": 75,
+        "p99": 89.5,
+        "max": 109.7,
+        "mean": 40.5
+      },
+      "network_ms": {
+        "n": 200,
+        "p50": 240.4,
+        "p95": 279.8,
+        "p99": 476.6,
+        "max": 600.5,
+        "mean": 247.4
+      },
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "200": 200
+      }
+    },
+    "release": {
+      "client_ms": {
+        "n": 200,
+        "p50": 265.7,
+        "p95": 293.9,
+        "p99": 327.1,
+        "max": 459.6,
+        "mean": 268.1
+      },
+      "server_ms": {
+        "n": 200,
+        "p50": 25.9,
+        "p95": 30.5,
+        "p99": 68,
+        "max": 86.3,
+        "mean": 27.2
+      },
+      "network_ms": {
+        "n": 200,
+        "p50": 239,
+        "p95": 267.9,
+        "p99": 298.1,
+        "max": 434,
+        "mean": 240.9
+      },
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "200": 200
+      }
+    }
+  },
+  "journal_overhead": {
+    "500ms": {
+      "tool_ms": 500,
+      "reps": 20,
+      "overhead_ms": {
+        "n": 20,
+        "p50": 558.7,
+        "p95": 657.5,
+        "p99": 1086.3,
+        "max": 1086.3,
+        "mean": 593.9
+      },
+      "overhead_pct_of_tool_p50": 111.7
+    }
+  },
+  "capacity": {
+    "steps": [
+      {
+        "rps": 5,
+        "client_ms": {
+          "n": 150,
+          "p50": 268.5,
+          "p95": 337.6,
+          "p99": 470.3,
+          "max": 502.6,
+          "mean": 276.7
+        },
+        "server_ms": {
+          "n": 150,
+          "p50": 22.1,
+          "p95": 60.9,
+          "p99": 95.3,
+          "max": 100.7,
+          "mean": 29
+        },
+        "network_ms": {
+          "n": 150,
+          "p50": 243.5,
+          "p95": 298.1,
+          "p99": 417.6,
+          "max": 463.9,
+          "mean": 247.7
+        },
+        "requests": 150,
+        "errors": 0,
+        "statuses": {
+          "200": 150
+        },
+        "error_rate": 0
+      },
+      {
+        "rps": 10,
+        "client_ms": {
+          "n": 300,
+          "p50": 267,
+          "p95": 337.5,
+          "p99": 446,
+          "max": 1025.1,
+          "mean": 277.5
+        },
+        "server_ms": {
+          "n": 300,
+          "p50": 22.7,
+          "p95": 60.1,
+          "p99": 209,
+          "max": 629.3,
+          "mean": 34.4
+        },
+        "network_ms": {
+          "n": 300,
+          "p50": 238.3,
+          "p95": 276.1,
+          "p99": 395.8,
+          "max": 423.8,
+          "mean": 243.1
+        },
+        "requests": 300,
+        "errors": 0,
+        "statuses": {
+          "200": 300
+        },
+        "error_rate": 0
+      },
+      {
+        "rps": 20,
+        "client_ms": {
+          "n": 600,
+          "p50": 258.8,
+          "p95": 325.7,
+          "p99": 463.1,
+          "max": 793.3,
+          "mean": 268.8
+        },
+        "server_ms": {
+          "n": 600,
+          "p50": 21.6,
+          "p95": 61.3,
+          "p99": 114.2,
+          "max": 564,
+          "mean": 27.6
+        },
+        "network_ms": {
+          "n": 600,
+          "p50": 235.5,
+          "p95": 279.5,
+          "p99": 423.1,
+          "max": 516.2,
+          "mean": 241.2
+        },
+        "requests": 600,
+        "errors": 0,
+        "statuses": {
+          "200": 600
+        },
+        "error_rate": 0
+      },
+      {
+        "rps": 40,
+        "client_ms": {
+          "n": 1200,
+          "p50": 258,
+          "p95": 340.5,
+          "p99": 462,
+          "max": 896.7,
+          "mean": 268.4
+        },
+        "server_ms": {
+          "n": 1200,
+          "p50": 22.2,
+          "p95": 55.7,
+          "p99": 91.3,
+          "max": 273.1,
+          "mean": 27.1
+        },
+        "network_ms": {
+          "n": 1200,
+          "p50": 233.4,
+          "p95": 299.3,
+          "p99": 434.6,
+          "max": 630.7,
+          "mean": 241.3
+        },
+        "requests": 1200,
+        "errors": 0,
+        "statuses": {
+          "200": 1200
+        },
+        "error_rate": 0
+      }
+    ],
+    "note": "heartbeats on 10 leases, 30 s per step; stops at the first step with > 1 % errors or p99 > 1 s"
+  }
+}
