@@ -1,0 +1,20 @@
+--- w0 life 1
+START w0 life 1
+OWNER w0 version 1
+PAUSE 4000
+RETRY w0: Error: terminal said 409
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-424275-kcj1s4 on sandbox sbx_01m9bgcnhpcdz16399s31fz9zm (worker w0).
+!!! Lease is released; worker w1 must stop acting on sandbox sbx_01m9bgcnhpcdz16399s31fz9zm
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w0
+DONE
+--- w1 life 1
+START w1 life 1
+OWNER w1 version 3
+DONE
+--- w2 life 1
+START w2 life 1
+DONE
+--- w3 life 1
+START w3 life 1
+DONE

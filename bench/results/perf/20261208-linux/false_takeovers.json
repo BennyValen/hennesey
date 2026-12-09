@@ -1,0 +1,67 @@
+{
+  "1500ms": {
+    "ttl_ms": 1500,
+    "heartbeat_ms": 750,
+    "workers": 20,
+    "minutes": 3,
+    "worker_hours": 1,
+    "leases_lost": 57,
+    "lost_per_worker_hour": 57,
+    "jitter": {
+      "delay_share": 0.02,
+      "max_delay_ms": 2000
+    }
+  },
+  "5000ms": {
+    "ttl_ms": 5000,
+    "heartbeat_ms": 2500,
+    "workers": 20,
+    "minutes": 3,
+    "worker_hours": 1,
+    "leases_lost": 0,
+    "lost_per_worker_hour": 0,
+    "jitter": {
+      "delay_share": 0.02,
+      "max_delay_ms": 2000
+    }
+  },
+  "10000ms": {
+    "ttl_ms": 10000,
+    "heartbeat_ms": 5000,
+    "workers": 20,
+    "minutes": 3,
+    "worker_hours": 1,
+    "leases_lost": 0,
+    "lost_per_worker_hour": 0,
+    "jitter": {
+      "delay_share": 0.02,
+      "max_delay_ms": 2000
+    }
+  },
+  "20000ms": {
+    "ttl_ms": 20000,
+    "heartbeat_ms": 10000,
+    "workers": 20,
+    "minutes": 3,
+    "worker_hours": 1,
+    "leases_lost": 0,
+    "lost_per_worker_hour": 0,
+    "jitter": {
+      "delay_share": 0.02,
+      "max_delay_ms": 2000
+    }
+  },
+  "60000ms": {
+    "ttl_ms": 60000,
+    "heartbeat_ms": 30000,
+    "workers": 20,
+    "minutes": 3,
+    "worker_hours": 1,
+    "leases_lost": 0,
+    "lost_per_worker_hour": 0,
+    "jitter": {
+      "delay_share": 0.02,
+      "max_delay_ms": 2000
+    }
+  }
+}

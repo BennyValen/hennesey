@@ -211,6 +211,18 @@ and range of p99 across repetitions.
 Engineering goals, published hit or miss: p99 acquire and heartbeat at most 50 ms in-region; at most
 30 ms added by the journal; at most 0.1 % errors at 1,000 active leases.
 
+**Two attempts of the load suites, and the worse one is shown.** The k6 job of run 48152596771
+(commit 11327d2) landed on an AMD EPYC 9V74 runner and stalled for 100 to 400 ms on about one request
+in twenty (heartbeat p99 158 ms at 10 leases), with the same medians and the same 0.7 ms database
+round trip as an earlier run on an EPYC 7763. No server code changed between the two. We re-ran the
+job once at the same commit, and wrote down before seeing the result that both attempts are
+published with their machines and that the site shows the attempt with the higher p99. The second
+attempt ran on an EPYC 9V45 and was clean (heartbeat p99 3.6 ms at 1,000 leases, against 237.5 ms).
+So the site shows the first attempt (`bench/results/perf/20261208-linux`) and the second
+(`bench/results/perf/20261209-linux-k6-rerun`) next to it. The SDK suites (journal, end to end,
+recovery, false takeovers) ran once, in a separate job on an EPYC 7763. Which processor a GitHub job
+gets is not ours to choose, and on these machines it changes the tail by a factor of 50.
+
 ## 6. What is not measured
 
 - A control plane spread over several regions, or a Postgres failover to a replica (we restart one
@@ -238,7 +250,9 @@ Engineering goals, published hit or miss: p99 acquire and heartbeat at most 50 m
 ## 8. Threats to validity
 
 - GitHub runners are shared machines; latency on them is noisier than on dedicated hardware. We
-  report ranges across repetitions, not single numbers.
+  report ranges across repetitions, not single numbers. Between jobs the tail differs by far more than
+  between repetitions in one job (§5: 237.5 ms against 3.6 ms heartbeat p99 at the same commit), so
+  the load numbers describe a machine as much as the server.
 - The card terminal is a stand-in for a real API; a real API has its own failure modes.
 - The fault model is ours. A bound of "fewer than x failures per trial" holds for these faults, at
   these sizes, on this setup.

@@ -1,0 +1,102 @@
+[
+ {
+  "lease_id": "lse_01m9bgcydcthhza5n3ttshxfvg",
+  "event": "acquired",
+  "version": 1,
+  "worker_id": "w0",
+  "state": "active",
+  "osv": 1,
+  "expires_at": 1796756372484,
+  "at": 1796756371885
+ },
+ {
+  "lease_id": "lse_01m9bgcydcthhza5n3ttshxfvg",
+  "event": "expired",
+  "version": 2,
+  "worker_id": "w0",
+  "state": "expired",
+  "osv": 1,
+  "expires_at": 1796756372484,
+  "at": 1796756372486
+ },
+ {
+  "lease_id": "lse_01m9bgcydcthhza5n3ttshxfvg",
+  "event": "claimed",
+  "version": 3,
+  "worker_id": "w0",
+  "state": "active",
+  "osv": 3,
+  "expires_at": 1796756373811,
+  "at": 1796756373211
+ },
+ {
+  "lease_id": "lse_01m9bgcydcthhza5n3ttshxfvg",
+  "event": "expired",
+  "version": 10,
+  "worker_id": "w0",
+  "state": "expired",
+  "osv": 3,
+  "expires_at": 1796756375501,
+  "at": 1796756375624
+ },
+ {
+  "lease_id": "lse_01m9bgcydcthhza5n3ttshxfvg",
+  "event": "claimed",
+  "version": 11,
+  "worker_id": "w0",
+  "state": "active",
+  "osv": 11,
+  "expires_at": 1796756376247,
+  "at": 1796756375647
+ },
+ {
+  "lease_id": "lse_01m9bgcydcthhza5n3ttshxfvg",
+  "event": "expired",
+  "version": 19,
+  "worker_id": "w0",
+  "state": "expired",
+  "osv": 11,
+  "expires_at": 1796756377677,
+  "at": 1796756377776
+ },
+ {
+  "lease_id": "lse_01m9bgcydcthhza5n3ttshxfvg",
+  "event": "claimed",
+  "version": 20,
+  "worker_id": "w1",
+  "state": "active",
+  "osv": 20,
+  "expires_at": 1796756378376,
+  "at": 1796756377776
+ },
+ {
+  "lease_id": "lse_01m9bgcydcthhza5n3ttshxfvg",
+  "event": "expired",
+  "version": 23,
+  "worker_id": "w1",
+  "state": "expired",
+  "osv": 20,
+  "expires_at": 1796756378600,
+  "at": 1796756378741
+ },
+ {
+  "lease_id": "lse_01m9bgcydcthhza5n3ttshxfvg",
+  "event": "claimed",
+  "version": 24,
+  "worker_id": "w0",
+  "state": "active",
+  "osv": 24,
+  "expires_at": 1796756379348,
+  "at": 1796756378748
+ },
+ {
+  "lease_id": "lse_01m9bgcydcthhza5n3ttshxfvg",
+  "event": "released",
+  "version": 34,
+  "worker_id": "w0",
+  "state": "released",
+  "osv": 24,
+  "expires_at": 1796756380570,
+  "at": 1796756380069
+ }
+]

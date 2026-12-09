@@ -1,0 +1,79 @@
+{
+  "seed": 424241,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 2,
+  "steps": 6,
+  "stepMs": 744,
+  "ttlMs": 1500,
+  "hbMs": 375,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0,
+    "delay": 0,
+    "maxDelayMs": 0,
+    "cut": 0,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "before-complete",
+          "step": 6,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [],
+      [],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1800
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "before-charge",
+          "step": 6,
+          "action": "pause",
+          "ms": 1350
+        }
+      ],
+      [],
+      [],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 6934,
+      "kind": "stop",
+      "target": 1,
+      "ms": 750
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    750
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

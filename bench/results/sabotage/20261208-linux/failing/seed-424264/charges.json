@@ -1,0 +1,29 @@
+[
+ {
+  "id": "ch_1",
+  "ref": "run-chaos-424264-l80h7h:charge:1",
+  "key": "run-chaos-424264-l80h7h:charge:1",
+  "amount": 100,
+  "worker": "w1",
+  "fence": 1,
+  "at": 1796756332603.3306
+ },
+ {
+  "id": "ch_2",
+  "ref": "run-chaos-424264-l80h7h:charge:2",
+  "key": "run-chaos-424264-l80h7h:charge:2",
+  "amount": 200,
+  "worker": "w1",
+  "fence": 3,
+  "at": 1796756335854.3662
+ },
+ {
+  "id": "ch_3",
+  "ref": "run-chaos-424264-l80h7h:charge:3",
+  "key": "run-chaos-424264-l80h7h:charge:3",
+  "amount": 300,
+  "worker": "w0",
+  "fence": 32,
+  "at": 1796756352992.5322
+ }
+]

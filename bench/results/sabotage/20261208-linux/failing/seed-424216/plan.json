@@ -1,0 +1,124 @@
+{
+  "seed": 424216,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 3,
+  "steps": 2,
+  "stepMs": 1367,
+  "ttlMs": 2000,
+  "hbMs": 400,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "kill",
+    "pause",
+    "net"
+  ],
+  "proxy": {
+    "drop": 0.03,
+    "delay": 0.05,
+    "maxDelayMs": 3000,
+    "cut": 0.08,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [],
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 600
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 1,
+          "action": "kill"
+        },
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [
+        {
+          "at": "in-charge",
+          "step": 1,
+          "action": "kill"
+        },
+        {
+          "at": "before-file",
+          "step": 1,
+          "action": "pause",
+          "ms": 4000
+        }
+      ]
+    ],
+    [
+      [],
+      [],
+      [],
+      [
+        {
+          "at": "before-file",
+          "step": 1,
+          "action": "pause",
+          "ms": 2400
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "before-file",
+          "step": 1,
+          "action": "pause",
+          "ms": 600
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 2750,
+      "kind": "kill",
+      "target": 0
+    },
+    {
+      "atMs": 5622,
+      "kind": "stop",
+      "target": 0,
+      "ms": 2400
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    1000
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

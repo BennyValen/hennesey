@@ -1,0 +1,103 @@
+{
+  "seed": 424208,
+  "scenario": "01-worker-killed",
+  "classes": [
+    "kill",
+    "net"
+  ],
+  "mode": "non-idempotent",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": true,
+  "linearizable": "no",
+  "violations": [
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal/jrn_01m9bg7z9x16mp26s1db2p11q7/outcome from w2 (epoch 1) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w2.1.8",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal/jrn_01m9bg7z9x16mp26s1db2p11q7/outcome",
+          "body": {
+            "state": "confirmed",
+            "outcome": {
+              "path": "/workspace/step-1.txt",
+              "sha256": "d37e367bafb82d0dbd715fc9e4f96de028905a999c815c1b063975baded7f5cf"
+            },
+            "error": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bg7yhb31753y432ytc4v8a",
+            "worker": "w2",
+            "version": 2
+          },
+          "inv": 1796756210313.7976,
+          "ret": 1796756210316.5767,
+          "status": 200,
+          "out": {
+            "entry_id": "jrn_01m9bg7z9x16mp26s1db2p11q7",
+            "state": "confirmed",
+            "key": "run-chaos-424208-xx4cyt:file:1",
+            "attempts": 1,
+            "existing": null,
+            "retry": null
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bg7yhb31753y432ytc4v8a",
+          "leaseOrder": 0,
+          "osv": 1,
+          "worker": "w2",
+          "start": 1796756208172,
+          "end": 1796756209545,
+          "endEvent": "expired"
+        },
+        "end": 1796756209545
+      }
+    },
+    {
+      "invariant": 8,
+      "message": "lease operations are not linearizable",
+      "detail": {
+        "stuck": [
+          {
+            "id": "w0.1.58#1",
+            "kind": "heartbeat",
+            "worker": "w0",
+            "status": 200,
+            "out": {
+              "lease_id": "lse_01m9bg7yhb31753y432ytc4v8a",
+              "sandbox_id": "sbx_01m9bg7y4nykyd0mj7bn9mjf2g",
+              "state": "active",
+              "version": 24,
+              "osv": 23,
+              "ttl_ms": 900,
+              "worker": "w1",
+              "acquired_at": 1796756214126,
+              "expires_at": 1796756215504,
+              "previous_owner": null
+            },
+            "why": "heartbeat accepted for w0 v21 but the model has w1 (epoch 23, state active, expires 1796756215026, at 1796756214604)"
+          }
+        ],
+        "explained": 69
+      }
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 32198,
+  "faults": {
+    "kill-in-process": 2,
+    "net-delay": 108,
+    "net-drop": 8,
+    "net-cut": 14
+  },
+  "epochs": 5,
+  "workersSpawned": 5,
+  "unknownResolved": 1,
+  "flaggedUnknown": 0,
+  "leaseOps": 362
+}

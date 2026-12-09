@@ -1,0 +1,53 @@
+{
+  "seed": 20261208011487,
+  "scenario": "04-zombie",
+  "classes": [
+    "dup",
+    "pause",
+    "clock"
+  ],
+  "mode": "fenced",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": true,
+  "linearizable": "yes",
+  "violations": [
+    {
+      "invariant": 5,
+      "message": "2 charges for run-chaos-20261208011487-889x94:charge:3",
+      "detail": [
+        {
+          "id": "ch_3",
+          "ref": "run-chaos-20261208011487-889x94:charge:3",
+          "key": "run-chaos-20261208011487-889x94:charge:3",
+          "amount": 300,
+          "worker": "w1",
+          "fence": 5,
+          "at": 1796744542361.3308
+        },
+        {
+          "id": "ch_4",
+          "ref": "run-chaos-20261208011487-889x94:charge:3",
+          "key": "run-chaos-20261208011487-889x94:charge:3",
+          "amount": 300,
+          "worker": "w0",
+          "fence": 10,
+          "at": 1796744543313.6206
+        }
+      ]
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 5609,
+  "faults": {
+    "pause-in-process": 2,
+    "clock-jump": 1,
+    "net-reorder": 3,
+    "net-duplicate": 1
+  },
+  "epochs": 2,
+  "workersSpawned": 2,
+  "unknownResolved": 0,
+  "flaggedUnknown": 0,
+  "leaseOps": 44
+}

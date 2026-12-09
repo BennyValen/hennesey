@@ -1,0 +1,721 @@
+{
+  "seed": 424256,
+  "scenario": "03-race",
+  "classes": [
+    "net"
+  ],
+  "mode": "non-idempotent",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": true,
+  "linearizable": "no",
+  "violations": [
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.53",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal",
+          "body": {
+            "run_id": "run-chaos-424256-186vhp",
+            "name": "write step-3.txt",
+            "effect_type": "fs.write",
+            "params": {
+              "path": "/workspace/step-3.txt",
+              "sandbox_path": "/workspace/step-3.txt",
+              "sha256": "8a03f1fab1f5c6a2e8cdfa9952082fea8be74d1c360258e7442f463516462afa",
+              "size": 34,
+              "$observed": {
+                "previous_sha256": "8a03f1fab1f5c6a2e8cdfa9952082fea8be74d1c360258e7442f463516462afa"
+              }
+            },
+            "idempotency_key": "run-chaos-424256-186vhp:file:3",
+            "compensable": true,
+            "irreversible": false,
+            "approval_id": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 17
+          },
+          "inv": 1796756323928.2668,
+          "ret": 1796756323930.283,
+          "status": 201,
+          "out": {
+            "entry_id": "jrn_01m9bgbbc978gj95wf9pwk8q22",
+            "state": "confirmed",
+            "key": "run-chaos-424256-186vhp:file:3",
+            "attempts": 1,
+            "existing": true,
+            "retry": false
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.54",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal",
+          "body": {
+            "run_id": "run-chaos-424256-186vhp",
+            "name": "charge-4",
+            "effect_type": "card",
+            "params": {
+              "ref": "run-chaos-424256-186vhp:charge:4",
+              "amount": 400
+            },
+            "idempotency_key": "run-chaos-424256-186vhp:charge:4",
+            "compensable": false,
+            "irreversible": false,
+            "approval_id": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 17
+          },
+          "inv": 1796756323931.558,
+          "ret": 1796756323933.1418,
+          "status": 201,
+          "out": {
+            "entry_id": "jrn_01m9bgbbcgt5529hkyy0tyqx61",
+            "state": "confirmed",
+            "key": "run-chaos-424256-186vhp:charge:4",
+            "attempts": 1,
+            "existing": true,
+            "retry": false
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.55",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal",
+          "body": {
+            "run_id": "run-chaos-424256-186vhp",
+            "name": "write step-4.txt",
+            "effect_type": "fs.write",
+            "params": {
+              "path": "/workspace/step-4.txt",
+              "sandbox_path": "/workspace/step-4.txt",
+              "sha256": "52421f395a8b151a78b559365c321254087090ca51c9cf0899261b5547750893",
+              "size": 34,
+              "$observed": {
+                "previous_sha256": "52421f395a8b151a78b559365c321254087090ca51c9cf0899261b5547750893"
+              }
+            },
+            "idempotency_key": "run-chaos-424256-186vhp:file:4",
+            "compensable": true,
+            "irreversible": false,
+            "approval_id": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 22
+          },
+          "inv": 1796756324240.6355,
+          "ret": 1796756324242.4307,
+          "status": 201,
+          "out": {
+            "entry_id": "jrn_01m9bgbbpgw5k5dgrgqxzhrwcv",
+            "state": "confirmed",
+            "key": "run-chaos-424256-186vhp:file:4",
+            "attempts": 1,
+            "existing": true,
+            "retry": false
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.56",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal",
+          "body": {
+            "run_id": "run-chaos-424256-186vhp",
+            "name": "charge-5",
+            "effect_type": "card",
+            "params": {
+              "ref": "run-chaos-424256-186vhp:charge:5",
+              "amount": 500
+            },
+            "idempotency_key": "run-chaos-424256-186vhp:charge:5",
+            "compensable": false,
+            "irreversible": false,
+            "approval_id": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 22
+          },
+          "inv": 1796756324243.4011,
+          "ret": 1796756324244.612,
+          "status": 201,
+          "out": {
+            "entry_id": "jrn_01m9bgbbppvy6cm39gnqapvnqx",
+            "state": "confirmed",
+            "key": "run-chaos-424256-186vhp:charge:5",
+            "attempts": 1,
+            "existing": true,
+            "retry": false
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.59",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal",
+          "body": {
+            "run_id": "run-chaos-424256-186vhp",
+            "name": "write step-5.txt",
+            "effect_type": "fs.write",
+            "params": {
+              "path": "/workspace/step-5.txt",
+              "sandbox_path": "/workspace/step-5.txt",
+              "sha256": "b164440402e3f2ade56db88bdd56bdc6519892c4480aa849fd628f19620ab018",
+              "size": 34,
+              "$observed": {
+                "previous_sha256": null
+              }
+            },
+            "idempotency_key": "run-chaos-424256-186vhp:file:5",
+            "compensable": true,
+            "irreversible": false,
+            "approval_id": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 26
+          },
+          "inv": 1796756324552.7278,
+          "ret": 1796756324554.987,
+          "status": 201,
+          "out": {
+            "entry_id": "jrn_01m9bgbg6as9sa6mv739fewjye",
+            "state": "pending",
+            "key": "run-chaos-424256-186vhp:file:5",
+            "attempts": 1,
+            "existing": false,
+            "retry": false
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal/jrn_01m9bgbg6as9sa6mv739fewjye/outcome from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.60",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal/jrn_01m9bgbg6as9sa6mv739fewjye/outcome",
+          "body": {
+            "state": "confirmed",
+            "outcome": {
+              "path": "/workspace/step-5.txt",
+              "sha256": "b164440402e3f2ade56db88bdd56bdc6519892c4480aa849fd628f19620ab018"
+            },
+            "error": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 26
+          },
+          "inv": 1796756324557.3381,
+          "ret": 1796756324559.016,
+          "status": 200,
+          "out": {
+            "entry_id": "jrn_01m9bgbg6as9sa6mv739fewjye",
+            "state": "confirmed",
+            "key": "run-chaos-424256-186vhp:file:5",
+            "attempts": 1,
+            "existing": null,
+            "retry": null
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.61",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal",
+          "body": {
+            "run_id": "run-chaos-424256-186vhp",
+            "name": "charge-6",
+            "effect_type": "card",
+            "params": {
+              "ref": "run-chaos-424256-186vhp:charge:6",
+              "amount": 600
+            },
+            "idempotency_key": "run-chaos-424256-186vhp:charge:6",
+            "compensable": false,
+            "irreversible": false,
+            "approval_id": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 26
+          },
+          "inv": 1796756324559.9343,
+          "ret": 1796756324561.524,
+          "status": 201,
+          "out": {
+            "entry_id": "jrn_01m9bgbg6gqjqs84v3fytdmezj",
+            "state": "pending",
+            "key": "run-chaos-424256-186vhp:charge:6",
+            "attempts": 1,
+            "existing": false,
+            "retry": false
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal/jrn_01m9bgbg6gqjqs84v3fytdmezj/outcome from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.62",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal/jrn_01m9bgbg6gqjqs84v3fytdmezj/outcome",
+          "body": {
+            "state": "confirmed",
+            "outcome": {
+              "id": "ch_6",
+              "ref": "run-chaos-424256-186vhp:charge:6",
+              "key": "run-chaos-424256-186vhp:charge:6",
+              "amount": 600,
+              "worker": "w3",
+              "fence": 26,
+              "at": 1796756324562.6523
+            },
+            "error": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 26
+          },
+          "inv": 1796756324563.7964,
+          "ret": 1796756324565.3472,
+          "status": 200,
+          "out": {
+            "entry_id": "jrn_01m9bgbg6gqjqs84v3fytdmezj",
+            "state": "confirmed",
+            "key": "run-chaos-424256-186vhp:charge:6",
+            "attempts": 1,
+            "existing": null,
+            "retry": null
+          },
+          "hidden": true
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal/jrn_01m9bgbg6gqjqs84v3fytdmezj/outcome from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.63",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal/jrn_01m9bgbg6gqjqs84v3fytdmezj/outcome",
+          "body": {
+            "state": "confirmed",
+            "outcome": {
+              "id": "ch_6",
+              "ref": "run-chaos-424256-186vhp:charge:6",
+              "key": "run-chaos-424256-186vhp:charge:6",
+              "amount": 600,
+              "worker": "w3",
+              "fence": 26,
+              "at": 1796756324562.6523
+            },
+            "error": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 26
+          },
+          "inv": 1796756324667.0671,
+          "ret": 1796756324669.21,
+          "status": 200,
+          "out": {
+            "entry_id": "jrn_01m9bgbg6gqjqs84v3fytdmezj",
+            "state": "confirmed",
+            "key": "run-chaos-424256-186vhp:charge:6",
+            "attempts": 1,
+            "existing": null,
+            "retry": null
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.65",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal",
+          "body": {
+            "run_id": "run-chaos-424256-186vhp",
+            "name": "write step-6.txt",
+            "effect_type": "fs.write",
+            "params": {
+              "path": "/workspace/step-6.txt",
+              "sandbox_path": "/workspace/step-6.txt",
+              "sha256": "2d329a237a9f44384f2105da42586e8b315753b89be189b8a0b3fe25bf8099ee",
+              "size": 34,
+              "$observed": {
+                "previous_sha256": null
+              }
+            },
+            "idempotency_key": "run-chaos-424256-186vhp:file:6",
+            "compensable": true,
+            "irreversible": false,
+            "approval_id": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 29
+          },
+          "inv": 1796756324993.689,
+          "ret": 1796756325015.1948,
+          "status": 201,
+          "out": {
+            "entry_id": "jrn_01m9bgbgmdggbd1p3h2fynkr24",
+            "state": "pending",
+            "key": "run-chaos-424256-186vhp:file:6",
+            "attempts": 1,
+            "existing": false,
+            "retry": false
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal/jrn_01m9bgbgmdggbd1p3h2fynkr24/outcome from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.66",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal/jrn_01m9bgbgmdggbd1p3h2fynkr24/outcome",
+          "body": {
+            "state": "confirmed",
+            "outcome": {
+              "path": "/workspace/step-6.txt",
+              "sha256": "2d329a237a9f44384f2105da42586e8b315753b89be189b8a0b3fe25bf8099ee"
+            },
+            "error": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 29
+          },
+          "inv": 1796756325031.5806,
+          "ret": 1796756325070.861,
+          "status": 200,
+          "out": {
+            "entry_id": "jrn_01m9bgbgmdggbd1p3h2fynkr24",
+            "state": "confirmed",
+            "key": "run-chaos-424256-186vhp:file:6",
+            "attempts": 1,
+            "existing": null,
+            "retry": null
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/runs/run-chaos-424256-186vhp/complete from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.67",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/runs/run-chaos-424256-186vhp/complete",
+          "body": {
+            "status": "completed"
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 29
+          },
+          "inv": 1796756325089.4832,
+          "ret": 1796756325108.526,
+          "status": 200,
+          "out": {},
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/leases/lse_01m9bgb9w66pyp8637acgxtk8w/release from w3 (epoch 14) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w3.1.69",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/leases/lse_01m9bgb9w66pyp8637acgxtk8w/release",
+          "body": {
+            "worker_id": "w3",
+            "version": 31,
+            "reason": "run completed"
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "worker": "w3",
+            "version": 31
+          },
+          "inv": 1796756325116.2224,
+          "ret": 1796756325131.6135,
+          "status": 200,
+          "out": {
+            "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+            "sandbox_id": "sbx_01m9bgb9cahpmm6zdc8t1cafhx",
+            "state": "released",
+            "version": 32,
+            "osv": 19,
+            "ttl_ms": 900,
+            "worker": "w4",
+            "acquired_at": 1796756323637,
+            "expires_at": 1796756326003,
+            "previous_owner": null
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgb9w66pyp8637acgxtk8w",
+          "leaseOrder": 0,
+          "osv": 14,
+          "worker": "w3",
+          "start": 1796756322014,
+          "end": 1796756323633,
+          "endEvent": "expired"
+        },
+        "end": 1796756323633
+      }
+    },
+    {
+      "invariant": 8,
+      "message": "lease operations are not linearizable",
+      "detail": {
+        "stuck": [
+          {
+            "id": "w3.1.47#1",
+            "kind": "heartbeat",
+            "worker": "w3",
+            "status": 200,
+            "out": {
+              "lease_id": "lse_01m9bgb9w66pyp8637acgxtk8w",
+              "sandbox_id": "sbx_01m9bgb9cahpmm6zdc8t1cafhx",
+              "state": "active",
+              "version": 22,
+              "osv": 19,
+              "ttl_ms": 900,
+              "worker": "w4",
+              "acquired_at": 1796756323637,
+              "expires_at": 1796756325032,
+              "previous_owner": null
+            },
+            "why": "heartbeat accepted for w3 v17 but the model has w4 (epoch 19, state active, expires 1796756324903, at 1796756324132)"
+          }
+        ],
+        "explained": 111
+      }
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 8160,
+  "faults": {
+    "partition": 1,
+    "net-drop": 4,
+    "net-delay": 21,
+    "net-cut": 12,
+    "net-partition": 50
+  },
+  "epochs": 3,
+  "workersSpawned": 5,
+  "unknownResolved": 0,
+  "flaggedUnknown": 0,
+  "leaseOps": 129
+}

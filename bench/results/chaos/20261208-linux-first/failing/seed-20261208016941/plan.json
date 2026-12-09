@@ -1,0 +1,136 @@
+{
+  "seed": 20261208016941,
+  "family": "job",
+  "scenario": "03-race",
+  "workers": 5,
+  "steps": 5,
+  "stepMs": 597,
+  "ttlMs": 900,
+  "hbMs": 300,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "fenced",
+  "uncertain": "uncertain",
+  "classes": [
+    "skew",
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0,
+    "delay": 0,
+    "maxDelayMs": 0,
+    "cut": 0,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 5,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [],
+      []
+    ],
+    [
+      [],
+      [
+        {
+          "at": "before-complete",
+          "step": 5,
+          "action": "pause",
+          "ms": 2700
+        }
+      ],
+      [],
+      []
+    ],
+    [
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 2700
+        }
+      ],
+      [],
+      [],
+      [
+        {
+          "at": "after-charge",
+          "step": 5,
+          "action": "pause",
+          "ms": 810
+        }
+      ]
+    ],
+    [
+      [],
+      [],
+      [],
+      []
+    ],
+    [
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 1080
+        }
+      ],
+      [
+        {
+          "at": "in-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 270
+        }
+      ],
+      [
+        {
+          "at": "before-complete",
+          "step": 5,
+          "action": "pause",
+          "ms": 810
+        }
+      ],
+      []
+    ]
+  ],
+  "skews": [
+    8813,
+    -2168,
+    -741,
+    6795,
+    -2453
+  ],
+  "harness": [
+    {
+      "atMs": 5032,
+      "kind": "stop",
+      "target": 2,
+      "ms": 1080
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    450
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

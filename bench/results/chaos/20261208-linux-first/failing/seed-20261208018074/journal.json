@@ -1,0 +1,82 @@
+[
+ {
+  "entry_id": "jrn_01m9b6y1fgfgtzx0gr9qg32b1z",
+  "name": "charge-1",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-20261208018074-utehyu:charge:1",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9b6y1qn8kkybbkjwvpx55tp",
+  "name": "write step-1.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-20261208018074-utehyu:file:1",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9b6y1rvazay7n85zb4ndaym",
+  "name": "charge-2",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-20261208018074-utehyu:charge:2",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9b6y1yqd72zwyqh5tax3dk1",
+  "name": "write step-2.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-20261208018074-utehyu:file:2",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9b6y1z8cc760txqrdzvv33d",
+  "name": "charge-3",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-20261208018074-utehyu:charge:3",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9b6y6x8dsrk8m7mex8neh4t",
+  "name": "write step-3.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-20261208018074-utehyu:file:3",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9b6y6xk15h0xjvnwkxk7ms8",
+  "name": "charge-4",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-20261208018074-utehyu:charge:4",
+  "resolved_by": "executor",
+  "attempts": 2
+ },
+ {
+  "entry_id": "jrn_01m9b6y8jf2ywzeqh52shdzfph",
+  "name": "write step-4.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-20261208018074-utehyu:file:4",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9b6y8k6dbr075688t8e94pf",
+  "name": "charge-5",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-20261208018074-utehyu:charge:5",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9b6y8t06dvndh42d9qgssff",
+  "name": "write step-5.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-20261208018074-utehyu:file:5",
+  "resolved_by": "executor",
+  "attempts": 2
+ }
+]

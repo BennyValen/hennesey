@@ -1,0 +1,42 @@
+[
+ {
+  "lease_id": "lse_01m9bgaa3k04jyx3h02g3yvgpz",
+  "event": "acquired",
+  "version": 1,
+  "worker_id": "w0",
+  "state": "active",
+  "osv": 1,
+  "expires_at": 1796756287056,
+  "at": 1796756285556
+ },
+ {
+  "lease_id": "lse_01m9bgaa3k04jyx3h02g3yvgpz",
+  "event": "expired",
+  "version": 14,
+  "worker_id": "w0",
+  "state": "expired",
+  "osv": 1,
+  "expires_at": 1796756291825,
+  "at": 1796756291838
+ },
+ {
+  "lease_id": "lse_01m9bgaa3k04jyx3h02g3yvgpz",
+  "event": "claimed",
+  "version": 15,
+  "worker_id": "w1",
+  "state": "active",
+  "osv": 15,
+  "expires_at": 1796756293341,
+  "at": 1796756291841
+ },
+ {
+  "lease_id": "lse_01m9bgaa3k04jyx3h02g3yvgpz",
+  "event": "released",
+  "version": 38,
+  "worker_id": "w1",
+  "state": "released",
+  "osv": 15,
+  "expires_at": 1796756298472,
+  "at": 1796756297128
+ }
+]

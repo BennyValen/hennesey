@@ -1,0 +1,48 @@
+{
+  "env": {
+    "date": "2026-12-08T20:20:56.403Z",
+    "commit": "11327d2a2031fd0717a44f7d778f785cde8d8944",
+    "dirty": false,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cores": 4,
+    "ram_gb": 15.6,
+    "platform": "linux",
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "x64",
+    "node": "v24.22.3",
+    "runner": "GitHub Actions (Linux ubuntu26, run 48152596771)",
+    "region": null,
+    "postgres": null,
+    "postgres_settings": null,
+    "command": "/home/runner/work/hennesey/hennesey/bench/perf/run.ts --suites soak --minutes 340 --out bench-out/soak"
+  },
+  "target": "local",
+  "smoke": false,
+  "soak": {
+    "minutes": 340,
+    "window_s": 300,
+    "windows": 68,
+    "active_leases": 1000,
+    "heartbeats": 2034069,
+    "heartbeat_errors": 0,
+    "heartbeat_error_rate": 0,
+    "runs": 20408,
+    "run_errors": 0,
+    "heartbeat_p99_ms": {
+      "first_window": 5.9,
+      "last_window": 27.2,
+      "worst_window": 142,
+      "median_window": 6.2
+    },
+    "rss_mb": {
+      "first_window": 368,
+      "last_window": 410,
+      "max": 410
+    },
+    "db_bytes": {
+      "first_window": 12472803,
+      "last_window": 124482019
+    }
+  }
+}

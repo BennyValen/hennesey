@@ -1,0 +1,84 @@
+{
+  "seed": 424281,
+  "family": "job",
+  "scenario": "01-worker-killed",
+  "workers": 4,
+  "steps": 4,
+  "stepMs": 557,
+  "ttlMs": 900,
+  "hbMs": 180,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "kill",
+    "net"
+  ],
+  "proxy": {
+    "drop": 0.08,
+    "delay": 0.15,
+    "maxDelayMs": 720,
+    "cut": 0.01,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [],
+      [],
+      [],
+      []
+    ],
+    [
+      [],
+      [],
+      [],
+      [
+        {
+          "at": "before-file",
+          "step": 4,
+          "action": "kill"
+        }
+      ]
+    ],
+    [
+      [],
+      [],
+      [],
+      []
+    ],
+    [
+      [],
+      [
+        {
+          "at": "in-charge",
+          "step": 1,
+          "action": "kill"
+        }
+      ],
+      [],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 1754,
+      "kind": "partition",
+      "ms": 900
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    450
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

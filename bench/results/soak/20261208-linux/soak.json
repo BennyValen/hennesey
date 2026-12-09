@@ -1,0 +1,26 @@
+{
+  "minutes": 340,
+  "window_s": 300,
+  "windows": 68,
+  "active_leases": 1000,
+  "heartbeats": 2034069,
+  "heartbeat_errors": 0,
+  "heartbeat_error_rate": 0,
+  "runs": 20408,
+  "run_errors": 0,
+  "heartbeat_p99_ms": {
+    "first_window": 5.9,
+    "last_window": 27.2,
+    "worst_window": 142,
+    "median_window": 6.2
+  },
+  "rss_mb": {
+    "first_window": 368,
+    "last_window": 410,
+    "max": 410
+  },
+  "db_bytes": {
+    "first_window": 12472803,
+    "last_window": 124482019
+  }
+}

@@ -1,0 +1,20 @@
+[
+ {
+  "id": "ch_1",
+  "ref": "run-chaos-424238-pn7ya3:charge:1",
+  "key": "run-chaos-424238-pn7ya3:charge:1",
+  "amount": 100,
+  "worker": "w0",
+  "fence": 1,
+  "at": 1796756274016.209
+ },
+ {
+  "id": "ch_2",
+  "ref": "run-chaos-424238-pn7ya3:charge:2",
+  "key": "run-chaos-424238-pn7ya3:charge:2",
+  "amount": 200,
+  "worker": "w0",
+  "fence": 4,
+  "at": 1796756275141.9836
+ }
+]

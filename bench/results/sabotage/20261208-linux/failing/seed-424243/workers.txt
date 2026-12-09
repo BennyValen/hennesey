@@ -1,0 +1,33 @@
+--- w0 life 1
+START w0 life 1
+OWNER w0 version 1
+PAUSE 810
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-424243-fw5pu3 on sandbox sbx_01m9bgabq1cpda1fhhrgjbyxrc (worker w0).
+!!! Lease is expired; worker w0 must stop acting on sandbox sbx_01m9bgabq1cpda1fhhrgjbyxrc
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w0
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-424243-fw5pu3 on sandbox sbx_01m9bgabq1cpda1fhhrgjbyxrc (worker w0).
+!!! Lease is released; worker w3 must stop acting on sandbox sbx_01m9bgabq1cpda1fhhrgjbyxrc
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+DONE
+--- w1 life 1
+START w1 life 1
+--- w2 life 1
+START w2 life 1
+DONE
+--- w3 life 1
+START w3 life 1
+--- w3 life 2
+START w3 life 2
+OWNER w3 version 22
+PAUSE 270
+DONE
+--- w1 life 2
+START w1 life 2
+OWNER w1 version 15
+PAUSE 2700
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-424243-fw5pu3 on sandbox sbx_01m9bgabq1cpda1fhhrgjbyxrc (worker w1).
+!!! Lease is released; worker w3 must stop acting on sandbox sbx_01m9bgabq1cpda1fhhrgjbyxrc
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w1
+DONE

@@ -1,0 +1,58 @@
+{
+  "seed": 20261208006956,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 2,
+  "steps": 5,
+  "stepMs": 707,
+  "ttlMs": 2000,
+  "hbMs": 500,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "fenced",
+  "uncertain": "uncertain",
+  "classes": [
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0,
+    "delay": 0,
+    "maxDelayMs": 0,
+    "cut": 0,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 2400
+        }
+      ],
+      [],
+      [],
+      []
+    ],
+    [
+      [],
+      [],
+      [],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0
+  ],
+  "harness": [],
+  "restartDelayMs": [
+    50,
+    1000
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

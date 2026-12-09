@@ -1,0 +1,23 @@
+--- w0 life 1
+START w0 life 1
+OWNER w0 version 6
+RETRY w0: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:43699: fetch failed. Is it running? (try: hennesey dev)
+RETRY w0: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:43699: fetch failed. Is it running? (try: hennesey dev)
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-424201-0rmh4f on sandbox sbx_01m9bg7jcx2bzqtf5k89yryp83 (worker w0).
+!!! Lease is released; worker w0 must stop acting on sandbox sbx_01m9bg7jcx2bzqtf5k89yryp83
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w0
+DONE
+--- w1 life 1
+START w1 life 1
+OWNER w1 version 1
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:43699: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:43699: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:43699: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:43699: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:43699: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:43699: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:43699: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:43699: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:43699: fetch failed. Is it running? (try: hennesey dev)
+DONE

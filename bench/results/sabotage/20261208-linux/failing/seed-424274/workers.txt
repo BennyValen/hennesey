@@ -1,0 +1,31 @@
+--- w0 life 1
+START w0 life 1
+OWNER w0 version 7
+RETRY w0: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+DONE
+--- w1 life 1
+START w1 life 1
+OWNER w1 version 1
+PAUSE 540
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-424274-6p5ztq on sandbox sbx_01m9bgcj2j8w8y54n9k803cc62 (worker w1).
+!!! Could not renew the lease before it expired (Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev))
+!!! This worker must s
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+DONE
+--- w2 life 1
+START w2 life 1
+OWNER w2 version 4
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev)
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-424274-6p5ztq on sandbox sbx_01m9bgcj2j8w8y54n9k803cc62 (worker w2).
+!!! Could not renew the lease before it expired (Cannot reach the Hennesey control plane at http://127.0.0.1:44819: fetch failed. Is it running? (try: hennesey dev))
+!!! This worker must s
+DONE

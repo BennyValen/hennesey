@@ -1,0 +1,120 @@
+{
+  "seed": 424218,
+  "family": "job",
+  "scenario": "03-race",
+  "workers": 5,
+  "steps": 2,
+  "stepMs": 587,
+  "ttlMs": 900,
+  "hbMs": 180,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0,
+    "delay": 0,
+    "maxDelayMs": 0,
+    "cut": 0,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "before-file",
+          "step": 2,
+          "action": "pause",
+          "ms": 810
+        }
+      ],
+      [],
+      [],
+      []
+    ],
+    [
+      [],
+      [],
+      [],
+      []
+    ],
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 270
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 1080
+        }
+      ],
+      [],
+      []
+    ],
+    [
+      [],
+      [],
+      [],
+      [
+        {
+          "at": "before-file",
+          "step": 2,
+          "action": "pause",
+          "ms": 1080
+        }
+      ]
+    ],
+    [
+      [],
+      [],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 270
+        }
+      ],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 1560,
+      "kind": "stop",
+      "target": 1,
+      "ms": 1080
+    },
+    {
+      "atMs": 2394,
+      "kind": "stop",
+      "target": 2,
+      "ms": 450
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    450
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

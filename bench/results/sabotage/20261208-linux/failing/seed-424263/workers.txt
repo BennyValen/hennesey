@@ -1,0 +1,17 @@
+--- w0 life 1
+START w0 life 1
+OWNER w0 version 1
+PAUSE 1800
+--- w1 life 1
+START w1 life 1
+DONE
+--- w2 life 1
+START w2 life 1
+OWNER w2 version 4
+--- w2 life 2
+START w2 life 2
+OWNER w2 version 11
+DONE
+--- w0 life 2
+START w0 life 2
+DONE

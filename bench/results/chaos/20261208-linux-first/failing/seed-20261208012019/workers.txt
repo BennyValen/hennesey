@@ -1,0 +1,21 @@
+--- w0 life 1
+START w0 life 1
+OWNER w0 version 1
+PAUSE 1080
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-20261208012019-16g3cj on sandbox sbx_01m9b5pzmb3y2av2kamb1c7v7e (worker w0).
+!!! Lease is now owned by worker w1, not w0
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w0
+DONE
+--- w1 life 1
+START w1 life 1
+OWNER w1 version 15
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-20261208012019-16g3cj on sandbox sbx_01m9b5pzmb3y2av2kamb1c7v7e (worker w1).
+!!! Lease is expired; worker w1 must stop acting on sandbox sbx_01m9b5pzmb3y2av2kamb1c7v7e
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w1
+OWNER w1 version 21
+DONE
+--- w2 life 1
+START w2 life 1
+DONE

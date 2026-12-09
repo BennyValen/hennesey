@@ -1,0 +1,119 @@
+{
+  "seed": 20261208012019,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 3,
+  "steps": 4,
+  "stepMs": 797,
+  "ttlMs": 900,
+  "hbMs": 180,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "fenced",
+  "uncertain": "uncertain",
+  "classes": [
+    "clock",
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0,
+    "delay": 0,
+    "maxDelayMs": 0,
+    "cut": 0,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 4,
+          "action": "pause",
+          "ms": 1080
+        }
+      ],
+      [
+        {
+          "at": "in-charge",
+          "step": 4,
+          "action": "pause",
+          "ms": 810
+        }
+      ],
+      [],
+      []
+    ],
+    [
+      [],
+      [],
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 270
+        }
+      ],
+      []
+    ],
+    [
+      [
+        {
+          "at": "before-file",
+          "step": 2,
+          "action": "pause",
+          "ms": 1080
+        }
+      ],
+      [
+        {
+          "at": "before-file",
+          "step": 1,
+          "action": "pause",
+          "ms": 810
+        }
+      ],
+      [
+        {
+          "at": "after-charge",
+          "step": 4,
+          "action": "pause",
+          "ms": 1080
+        }
+      ],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 3375,
+      "kind": "stop",
+      "target": 0,
+      "ms": 2250
+    },
+    {
+      "atMs": 4618,
+      "kind": "stop",
+      "target": 1,
+      "ms": 450
+    },
+    {
+      "atMs": 5029,
+      "kind": "clock",
+      "ms": 4500
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    450
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

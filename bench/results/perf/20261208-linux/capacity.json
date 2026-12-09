@@ -1,0 +1,14 @@
+{
+  "active_leases": 1000,
+  "rows": [
+    {
+      "measured_rate": 50,
+      "total_ops_per_s": 249,
+      "worst_p99_ms": 408.73768435999995,
+      "error_rate": 0,
+      "dropped_iterations": 56
+    }
+  ],
+  "first_rate_over_goal": 50,
+  "goal": "p99 <= 50 ms and error rate <= 0.1 %"
+}

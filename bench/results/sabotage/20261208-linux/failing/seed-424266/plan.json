@@ -1,0 +1,211 @@
+{
+  "seed": 424266,
+  "family": "job",
+  "scenario": "03-race",
+  "workers": 6,
+  "steps": 3,
+  "stepMs": 248,
+  "ttlMs": 2000,
+  "hbMs": 666,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "net",
+    "pause",
+    "kill"
+  ],
+  "proxy": {
+    "drop": 0.03,
+    "delay": 0.3,
+    "maxDelayMs": 600,
+    "cut": 0.08,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "after-charge",
+          "step": 2,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "before-complete",
+          "step": 3,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "before-complete",
+          "step": 3,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      []
+    ],
+    [
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "kill"
+        }
+      ],
+      [],
+      [],
+      []
+    ],
+    [
+      [
+        {
+          "at": "after-charge",
+          "step": 3,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 4000
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 1,
+          "action": "kill"
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 4000
+        }
+      ],
+      [],
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "kill"
+        }
+      ],
+      []
+    ],
+    [
+      [
+        {
+          "at": "before-complete",
+          "step": 3,
+          "action": "kill"
+        },
+        {
+          "at": "in-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "kill"
+        }
+      ],
+      [],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "kill"
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "kill"
+        },
+        {
+          "at": "in-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 2400
+        }
+      ],
+      [
+        {
+          "at": "after-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "kill"
+        }
+      ]
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 1985,
+      "kind": "stop",
+      "target": 5,
+      "ms": 5000
+    },
+    {
+      "atMs": 2181,
+      "kind": "kill",
+      "target": 2
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    1000
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

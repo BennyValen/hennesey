@@ -1,0 +1,108 @@
+{
+  "seed": 424293,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 4,
+  "steps": 6,
+  "stepMs": 1318,
+  "ttlMs": 1500,
+  "hbMs": 500,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "net",
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0.08,
+    "delay": 0.15,
+    "maxDelayMs": 1200,
+    "cut": 0.08,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [],
+      [],
+      [
+        {
+          "at": "after-charge",
+          "step": 5,
+          "action": "pause",
+          "ms": 4500
+        }
+      ],
+      []
+    ],
+    [
+      [],
+      [],
+      [],
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 1800
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "before-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [],
+      [],
+      []
+    ],
+    [
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [],
+      [
+        {
+          "at": "in-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 1350
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 1350
+        }
+      ]
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [],
+  "restartDelayMs": [
+    50,
+    750
+  ],
+  "maxLives": 4,
+  "deadlineMs": 31908
+}

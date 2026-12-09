@@ -1,0 +1,20 @@
+--- w0 life 1
+START w0 life 1
+DONE
+--- w1 life 1
+START w1 life 1
+DONE
+--- w2 life 1
+START w2 life 1
+OWNER w2 version 1
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:37161: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:37161: fetch failed. Is it running? (try: hennesey dev)
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-424246-1vtj58 on sandbox sbx_01m9bgakscx6287xee7b7j3rwj (worker w2).
+!!! Lease is expired; worker w2 must stop acting on sandbox sbx_01m9bgakscx6287xee7b7j3rwj
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w2
+OWNER w2 version 10
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:37161: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:37161: fetch failed. Is it running? (try: hennesey dev)
+RETRY w2: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:37161: fetch failed. Is it running? (try: hennesey dev)
+DONE

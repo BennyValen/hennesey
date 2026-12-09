@@ -1,0 +1,38 @@
+[
+ {
+  "id": "ch_1",
+  "ref": "run-chaos-424281-r2a5yc:charge:1",
+  "key": "run-chaos-424281-r2a5yc:charge:1",
+  "amount": 100,
+  "worker": "w0",
+  "fence": 1,
+  "at": 1796756374067.0603
+ },
+ {
+  "id": "ch_2",
+  "ref": "run-chaos-424281-r2a5yc:charge:2",
+  "key": "run-chaos-424281-r2a5yc:charge:2",
+  "amount": 200,
+  "worker": "w0",
+  "fence": 2,
+  "at": 1796756374657.3071
+ },
+ {
+  "id": "ch_3",
+  "ref": "run-chaos-424281-r2a5yc:charge:3",
+  "key": "run-chaos-424281-r2a5yc:charge:3",
+  "amount": 300,
+  "worker": "w0",
+  "fence": 5,
+  "at": 1796756375225.5342
+ },
+ {
+  "id": "ch_4",
+  "ref": "run-chaos-424281-r2a5yc:charge:4",
+  "key": "run-chaos-424281-r2a5yc:charge:4",
+  "amount": 400,
+  "worker": "w2",
+  "fence": 32,
+  "at": 1796756379376.04
+ }
+]

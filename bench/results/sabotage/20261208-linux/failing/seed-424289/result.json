@@ -1,0 +1,53 @@
+{
+  "seed": 424289,
+  "scenario": "03-race",
+  "classes": [
+    "pause"
+  ],
+  "mode": "non-idempotent",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": true,
+  "linearizable": "no",
+  "violations": [
+    {
+      "invariant": 8,
+      "message": "lease operations are not linearizable",
+      "detail": {
+        "stuck": [
+          {
+            "id": "w0.1.23#1",
+            "kind": "heartbeat",
+            "worker": "w0",
+            "status": 200,
+            "out": {
+              "lease_id": "lse_01m9bgdhf61xv47sagx1h70arj",
+              "sandbox_id": "sbx_01m9bgdgytp30gp0s6cwr438mt",
+              "state": "active",
+              "version": 9,
+              "osv": 6,
+              "ttl_ms": 1200,
+              "worker": "w3",
+              "acquired_at": 1796756393859,
+              "expires_at": 1796756396280,
+              "previous_owner": null
+            },
+            "why": "heartbeat accepted for w0 v4 but the model has w3 (epoch 6, state active, expires 1796756395887, at 1796756395080)"
+          }
+        ],
+        "explained": 134
+      }
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 7144,
+  "faults": {
+    "pause-in-process": 2,
+    "sigstop": 1
+  },
+  "epochs": 2,
+  "workersSpawned": 5,
+  "unknownResolved": 0,
+  "flaggedUnknown": 0,
+  "leaseOps": 138
+}

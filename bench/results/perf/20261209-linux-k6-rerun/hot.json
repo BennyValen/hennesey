@@ -1,0 +1,156 @@
+{
+  "reps": [
+    {
+      "suite": "hot",
+      "contenders_per_s": 1000,
+      "warmup_s": 30,
+      "duration_s": 180,
+      "latency_ms": {
+        "conflict": {
+          "count": 180002,
+          "min": 0.719119,
+          "p50": 0.9223779999999999,
+          "p95": 1.4079284999999995,
+          "p99": 8.480473569999932,
+          "max": 94.719982
+        },
+        "holder_heartbeat": {
+          "count": 360,
+          "min": 1.203201,
+          "p50": 1.71896,
+          "p95": 2.25497835,
+          "p99": 7.315012960000037,
+          "max": 74.923638
+        }
+      },
+      "refused_ok": 180002,
+      "wrong_winners": 0,
+      "ops_error": 0,
+      "error_rate": 0,
+      "dropped_iterations": 0
+    },
+    {
+      "suite": "hot",
+      "contenders_per_s": 1000,
+      "warmup_s": 30,
+      "duration_s": 180,
+      "latency_ms": {
+        "conflict": {
+          "count": 180003,
+          "min": 0.715697,
+          "p50": 0.923497,
+          "p95": 1.4223104,
+          "p99": 8.661104520000078,
+          "max": 164.228648
+        },
+        "holder_heartbeat": {
+          "count": 360,
+          "min": 1.176417,
+          "p50": 1.7217959999999999,
+          "p95": 2.3279195000000006,
+          "p99": 10.040732790000128,
+          "max": 111.00721
+        }
+      },
+      "refused_ok": 180003,
+      "wrong_winners": 0,
+      "ops_error": 0,
+      "error_rate": 0,
+      "dropped_iterations": 0
+    },
+    {
+      "suite": "hot",
+      "contenders_per_s": 1000,
+      "warmup_s": 30,
+      "duration_s": 180,
+      "latency_ms": {
+        "conflict": {
+          "count": 180003,
+          "min": 0.711447,
+          "p50": 0.908093,
+          "p95": 1.3884977,
+          "p99": 5.669059460000038,
+          "max": 83.593039
+        },
+        "holder_heartbeat": {
+          "count": 361,
+          "min": 1.188963,
+          "p50": 1.701207,
+          "p95": 2.317997,
+          "p99": 7.6416403999999805,
+          "max": 28.883013
+        }
+      },
+      "refused_ok": 180003,
+      "wrong_winners": 0,
+      "ops_error": 0,
+      "error_rate": 0,
+      "dropped_iterations": 0
+    },
+    {
+      "suite": "hot",
+      "contenders_per_s": 1000,
+      "warmup_s": 30,
+      "duration_s": 180,
+      "latency_ms": {
+        "conflict": {
+          "count": 180002,
+          "min": 0.713516,
+          "p50": 0.920029,
+          "p95": 1.3937975,
+          "p99": 6.671075269999997,
+          "max": 105.030405
+        },
+        "holder_heartbeat": {
+          "count": 361,
+          "min": 1.202856,
+          "p50": 1.742075,
+          "p95": 2.454531,
+          "p99": 9.247997199999899,
+          "max": 50.051721
+        }
+      },
+      "refused_ok": 180002,
+      "wrong_winners": 0,
+      "ops_error": 0,
+      "error_rate": 0,
+      "dropped_iterations": 0
+    },
+    {
+      "suite": "hot",
+      "contenders_per_s": 1000,
+      "warmup_s": 30,
+      "duration_s": 180,
+      "latency_ms": {
+        "conflict": {
+          "count": 180001,
+          "min": 0.72482,
+          "p50": 0.923787,
+          "p95": 1.42164,
+          "p99": 11.373792,
+          "max": 138.214382
+        },
+        "holder_heartbeat": {
+          "count": 361,
+          "min": 1.170014,
+          "p50": 1.750802,
+          "p95": 2.453121,
+          "p99": 7.13264639999999,
+          "max": 84.57369
+        }
+      },
+      "refused_ok": 180001,
+      "wrong_winners": 0,
+      "ops_error": 0,
+      "error_rate": 0,
+      "dropped_iterations": 0
+    }
+  ],
+  "wrong_winners_total": 0,
+  "conflict_p99_across_reps": {
+    "median": 8.5,
+    "min": 5.7,
+    "max": 11.4,
+    "reps": 5
+  }
+}

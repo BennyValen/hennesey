@@ -1,0 +1,29 @@
+[
+ {
+  "id": "ch_1",
+  "ref": "run-chaos-424284-ao50hy:charge:1",
+  "key": "run-chaos-424284-ao50hy:charge:1",
+  "amount": 100,
+  "worker": "w2",
+  "fence": 1,
+  "at": 1796756381415.2373
+ },
+ {
+  "id": "ch_2",
+  "ref": "run-chaos-424284-ao50hy:charge:2",
+  "key": "run-chaos-424284-ao50hy:charge:2",
+  "amount": 200,
+  "worker": "w1",
+  "fence": 10,
+  "at": 1796756385397.6965
+ },
+ {
+  "id": "ch_3",
+  "ref": "run-chaos-424284-ao50hy:charge:3",
+  "key": "run-chaos-424284-ao50hy:charge:3",
+  "amount": 300,
+  "worker": "w1",
+  "fence": 18,
+  "at": 1796756388762.7185
+ }
+]

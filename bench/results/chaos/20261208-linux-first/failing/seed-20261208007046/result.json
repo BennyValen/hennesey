@@ -1,0 +1,55 @@
+{
+  "seed": 20261208007046,
+  "scenario": "04-zombie",
+  "classes": [
+    "net",
+    "pause"
+  ],
+  "mode": "fenced",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": true,
+  "linearizable": "yes",
+  "violations": [
+    {
+      "invariant": 5,
+      "message": "2 charges for run-chaos-20261208007046-xeoexo:charge:1",
+      "detail": [
+        {
+          "id": "ch_1",
+          "ref": "run-chaos-20261208007046-xeoexo:charge:1",
+          "key": "run-chaos-20261208007046-xeoexo:charge:1",
+          "amount": 100,
+          "worker": "w0",
+          "fence": 2,
+          "at": 1796743511918.5796
+        },
+        {
+          "id": "ch_2",
+          "ref": "run-chaos-20261208007046-xeoexo:charge:1",
+          "key": "run-chaos-20261208007046-xeoexo:charge:1",
+          "amount": 100,
+          "worker": "w2",
+          "fence": 5,
+          "at": 1796743511922.326
+        }
+      ]
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 14419,
+  "faults": {
+    "sigstop": 1,
+    "pause-in-process": 2,
+    "partition": 1,
+    "net-delay": 70,
+    "net-drop": 20,
+    "net-cut": 3,
+    "net-partition": 17
+  },
+  "epochs": 4,
+  "workersSpawned": 3,
+  "unknownResolved": 0,
+  "flaggedUnknown": 0,
+  "leaseOps": 248
+}

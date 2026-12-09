@@ -1,0 +1,128 @@
+{
+  "seed": 20261208009771,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 4,
+  "steps": 5,
+  "stepMs": 1329,
+  "ttlMs": 1500,
+  "hbMs": 375,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "fenced",
+  "uncertain": "uncertain",
+  "classes": [
+    "net",
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0.01,
+    "delay": 0.05,
+    "maxDelayMs": 2250,
+    "cut": 0.01,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [],
+      [
+        {
+          "at": "before-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 4500
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 5,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 1350
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 4500
+        }
+      ],
+      [],
+      [],
+      [
+        {
+          "at": "before-charge",
+          "step": 5,
+          "action": "pause",
+          "ms": 450
+        }
+      ]
+    ],
+    [
+      [],
+      [
+        {
+          "at": "before-complete",
+          "step": 5,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [],
+      []
+    ],
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 4,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [],
+      [],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 4602,
+      "kind": "stop",
+      "target": 0,
+      "ms": 3750
+    },
+    {
+      "atMs": 7755,
+      "kind": "stop",
+      "target": 1,
+      "ms": 3750
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    750
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

@@ -1,0 +1,242 @@
+{
+  "seed": 424257,
+  "family": "job",
+  "scenario": "03-race",
+  "workers": 6,
+  "steps": 4,
+  "stepMs": 1046,
+  "ttlMs": 1200,
+  "hbMs": 400,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "pause",
+    "net",
+    "kill"
+  ],
+  "proxy": {
+    "drop": 0.03,
+    "delay": 0.3,
+    "maxDelayMs": 960,
+    "cut": 0.01,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "after-charge",
+          "step": 2,
+          "action": "kill"
+        }
+      ],
+      [],
+      [],
+      [
+        {
+          "at": "before-complete",
+          "step": 4,
+          "action": "pause",
+          "ms": 360
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "before-file",
+          "step": 2,
+          "action": "kill"
+        }
+      ],
+      [],
+      [
+        {
+          "at": "after-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 1440
+        }
+      ],
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "kill"
+        },
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1440
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "before-complete",
+          "step": 4,
+          "action": "kill"
+        },
+        {
+          "at": "before-file",
+          "step": 2,
+          "action": "pause",
+          "ms": 3600
+        }
+      ],
+      [
+        {
+          "at": "before-file",
+          "step": 2,
+          "action": "pause",
+          "ms": 2400
+        }
+      ],
+      [
+        {
+          "at": "after-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 3600
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 360
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "after-charge",
+          "step": 4,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "before-complete",
+          "step": 4,
+          "action": "pause",
+          "ms": 2400
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 3600
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "kill"
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 360
+        }
+      ],
+      [],
+      [
+        {
+          "at": "before-file",
+          "step": 2,
+          "action": "kill"
+        },
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 2400
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1440
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "after-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 3600
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 1,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "after-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 1080
+        }
+      ],
+      [
+        {
+          "at": "before-file",
+          "step": 2,
+          "action": "kill"
+        },
+        {
+          "at": "before-complete",
+          "step": 4,
+          "action": "pause",
+          "ms": 1440
+        }
+      ]
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 4690,
+      "kind": "kill",
+      "target": 5
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    600
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

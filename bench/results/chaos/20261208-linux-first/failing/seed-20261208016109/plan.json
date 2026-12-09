@@ -1,0 +1,107 @@
+{
+  "seed": 20261208016109,
+  "family": "job",
+  "scenario": "03-race",
+  "workers": 4,
+  "steps": 4,
+  "stepMs": 541,
+  "ttlMs": 1200,
+  "hbMs": 240,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "fenced",
+  "uncertain": "uncertain",
+  "classes": [
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0,
+    "delay": 0,
+    "maxDelayMs": 0,
+    "cut": 0,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 4,
+          "action": "pause",
+          "ms": 2400
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 2400
+        }
+      ],
+      [],
+      [
+        {
+          "at": "in-charge",
+          "step": 4,
+          "action": "pause",
+          "ms": 3600
+        }
+      ]
+    ],
+    [
+      [],
+      [],
+      [
+        {
+          "at": "after-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 360
+        }
+      ],
+      []
+    ],
+    [
+      [],
+      [],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 3600
+        }
+      ],
+      []
+    ],
+    [
+      [
+        {
+          "at": "after-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 1440
+        }
+      ],
+      [],
+      [],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [],
+  "restartDelayMs": [
+    50,
+    600
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

@@ -1,0 +1,163 @@
+{
+  "seed": 20261208018074,
+  "family": "job",
+  "scenario": "03-race",
+  "workers": 6,
+  "steps": 5,
+  "stepMs": 170,
+  "ttlMs": 600,
+  "hbMs": 150,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "fenced",
+  "uncertain": "uncertain",
+  "classes": [
+    "net",
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0.03,
+    "delay": 0.05,
+    "maxDelayMs": 180,
+    "cut": 0.08,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [],
+      [
+        {
+          "at": "before-complete",
+          "step": 5,
+          "action": "pause",
+          "ms": 720
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 720
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 4,
+          "action": "pause",
+          "ms": 720
+        }
+      ]
+    ],
+    [
+      [],
+      [],
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 540
+        }
+      ],
+      []
+    ],
+    [
+      [
+        {
+          "at": "before-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1200
+        }
+      ],
+      [],
+      []
+    ],
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 4,
+          "action": "pause",
+          "ms": 720
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 720
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      []
+    ],
+    [
+      [],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 540
+        }
+      ],
+      [],
+      []
+    ],
+    [
+      [],
+      [],
+      [],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 629,
+      "kind": "stop",
+      "target": 3,
+      "ms": 720
+    },
+    {
+      "atMs": 1591,
+      "kind": "stop",
+      "target": 3,
+      "ms": 720
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    300
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "entry_id": "jrn_01m9bg7yhtb3d1ddn42asz109y",
+  "name": "charge-1",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:charge:1",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bg7z9x16mp26s1db2p11q7",
+  "name": "write step-1.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:file:1",
+  "resolved_by": "reconciler",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bg860s5ajpswjbbvvf8et4",
+  "name": "charge-2",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:charge:2",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bg86qrrh6vev5k4csbw7q1",
+  "name": "write step-2.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:file:2",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bg86r4jbs7cv001qcryv2z",
+  "name": "charge-3",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:charge:3",
+  "resolved_by": "executor",
+  "attempts": 2
+ },
+ {
+  "entry_id": "jrn_01m9bg8qqhdejvg78vvssx4t6b",
+  "name": "write step-3.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:file:3",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bg8qqs56xwpdtdt3g5wvkd",
+  "name": "charge-4",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:charge:4",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bg8sw5v6m5fh11dnb1z6v7",
+  "name": "write step-4.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:file:4",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bg8t1bh06tgd5tpk2f4cay",
+  "name": "charge-5",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:charge:5",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bg8tsg4q51tdcd02561ttc",
+  "name": "write step-5.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:file:5",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bg8vdgakvjrcn19nck1645",
+  "name": "charge-6",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:charge:6",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bg8xbt1m1e2mwtet9e07ga",
+  "name": "write step-6.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424208-xx4cyt:file:6",
+  "resolved_by": "executor",
+  "attempts": 1
+ }
+]

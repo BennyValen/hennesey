@@ -1,0 +1,56 @@
+[
+ {
+  "id": "ch_1",
+  "ref": "run-chaos-20261208009771-bzs64b:charge:1",
+  "key": "run-chaos-20261208009771-bzs64b:charge:1",
+  "amount": 100,
+  "worker": "w1",
+  "fence": 1,
+  "at": 1796744092161.2341
+ },
+ {
+  "id": "ch_2",
+  "ref": "run-chaos-20261208009771-bzs64b:charge:2",
+  "key": "run-chaos-20261208009771-bzs64b:charge:2",
+  "amount": 200,
+  "worker": "w3",
+  "fence": 6,
+  "at": 1796744095072.7058
+ },
+ {
+  "id": "ch_3",
+  "ref": "run-chaos-20261208009771-bzs64b:charge:3",
+  "key": "run-chaos-20261208009771-bzs64b:charge:3",
+  "amount": 300,
+  "worker": "w3",
+  "fence": 10,
+  "at": 1796744096419.0928
+ },
+ {
+  "id": "ch_4",
+  "ref": "run-chaos-20261208009771-bzs64b:charge:4",
+  "key": "run-chaos-20261208009771-bzs64b:charge:4",
+  "amount": 400,
+  "worker": "w3",
+  "fence": 13,
+  "at": 1796744099597.6567
+ },
+ {
+  "id": "ch_5",
+  "ref": "run-chaos-20261208009771-bzs64b:charge:4",
+  "key": "run-chaos-20261208009771-bzs64b:charge:4",
+  "amount": 400,
+  "worker": "w2",
+  "fence": 39,
+  "at": 1796744108822.176
+ },
+ {
+  "id": "ch_6",
+  "ref": "run-chaos-20261208009771-bzs64b:charge:5",
+  "key": "run-chaos-20261208009771-bzs64b:charge:5",
+  "amount": 500,
+  "worker": "w2",
+  "fence": 43,
+  "at": 1796744110164.1553
+ }
+]

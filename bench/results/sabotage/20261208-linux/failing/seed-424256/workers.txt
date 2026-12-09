@@ -1,0 +1,27 @@
+--- w0 life 1
+START w0 life 1
+OWNER w0 version 1
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-424256-186vhp on sandbox sbx_01m9bgb9cahpmm6zdc8t1cafhx (worker w0).
+!!! Lease is expired; worker w0 must stop acting on sandbox sbx_01m9bgb9cahpmm6zdc8t1cafhx
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w0
+DONE
+--- w1 life 1
+START w1 life 1
+DONE
+--- w2 life 1
+START w2 life 1
+DONE
+--- w3 life 1
+START w3 life 1
+OWNER w3 version 14
+RETRY w3: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:38531: fetch failed. Is it running? (try: hennesey dev)
+DONE
+--- w4 life 1
+START w4 life 1
+OWNER w4 version 19
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-424256-186vhp on sandbox sbx_01m9bgb9cahpmm6zdc8t1cafhx (worker w4).
+!!! Lease is released; worker w4 must stop acting on sandbox sbx_01m9bgb9cahpmm6zdc8t1cafhx
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w4
+DONE

@@ -1,0 +1,20 @@
+[
+ {
+  "id": "ch_1",
+  "ref": "run-chaos-424243-fw5pu3:charge:1",
+  "key": "run-chaos-424243-fw5pu3:charge:1",
+  "amount": 100,
+  "worker": "w0",
+  "fence": 1,
+  "at": 1796756287690.6555
+ },
+ {
+  "id": "ch_2",
+  "ref": "run-chaos-424243-fw5pu3:charge:2",
+  "key": "run-chaos-424243-fw5pu3:charge:2",
+  "amount": 200,
+  "worker": "w3",
+  "fence": 22,
+  "at": 1796756295252.828
+ }
+]

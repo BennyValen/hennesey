@@ -1,0 +1,115 @@
+{
+  "seed": 424274,
+  "scenario": "04-zombie",
+  "classes": [
+    "pause",
+    "net"
+  ],
+  "mode": "non-idempotent",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": true,
+  "linearizable": "no",
+  "violations": [
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal from w1 (epoch 1) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w1.1.11",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal",
+          "body": {
+            "run_id": "run-chaos-424274-6p5ztq",
+            "name": "write step-2.txt",
+            "effect_type": "fs.write",
+            "params": {
+              "path": "/workspace/step-2.txt",
+              "sandbox_path": "/workspace/step-2.txt",
+              "sha256": "d2444dad5fc952e555c5ea4fdfcda47b0026e757e5a8aaeb56c8c9a07ef4f92b",
+              "size": 34,
+              "$observed": {
+                "previous_sha256": null
+              }
+            },
+            "idempotency_key": "run-chaos-424274-6p5ztq:file:2",
+            "compensable": true,
+            "irreversible": false,
+            "approval_id": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgcjdnmvz9809jk6k7rh3f",
+            "worker": "w1",
+            "version": 2
+          },
+          "inv": 1796756360920.9495,
+          "ret": 1796756360926.0344,
+          "status": 201,
+          "out": {
+            "entry_id": "jrn_01m9bgckpwzh8r8gxzzc31ba7q",
+            "state": "pending",
+            "key": "run-chaos-424274-6p5ztq:file:2",
+            "attempts": 1,
+            "existing": false,
+            "retry": false
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgcjdnmvz9809jk6k7rh3f",
+          "leaseOrder": 0,
+          "osv": 1,
+          "worker": "w1",
+          "start": 1796756359607,
+          "end": 1796756360376,
+          "endEvent": "expired"
+        },
+        "end": 1796756360376
+      }
+    },
+    {
+      "invariant": 8,
+      "message": "lease operations are not linearizable",
+      "detail": {
+        "stuck": [
+          {
+            "id": "w1.1.10#1",
+            "kind": "heartbeat",
+            "worker": "w1",
+            "status": 200,
+            "out": {
+              "lease_id": "lse_01m9bgcjdnmvz9809jk6k7rh3f",
+              "sandbox_id": "sbx_01m9bgcj2j8w8y54n9k803cc62",
+              "state": "active",
+              "version": 5,
+              "osv": 4,
+              "ttl_ms": 600,
+              "worker": "w2",
+              "acquired_at": 1796756360377,
+              "expires_at": 1796756361086,
+              "previous_owner": null
+            },
+            "why": "heartbeat accepted for w1 v2 but the model has w2 (epoch 4, state active, expires 1796756360977, at 1796756360486)"
+          }
+        ],
+        "explained": 11
+      }
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 3554,
+  "faults": {
+    "sigstop": 1,
+    "pause-in-process": 2,
+    "partition": 1,
+    "net-delay": 13,
+    "net-partition": 34,
+    "net-drop": 1
+  },
+  "epochs": 3,
+  "workersSpawned": 3,
+  "unknownResolved": 1,
+  "flaggedUnknown": 0,
+  "leaseOps": 27
+}

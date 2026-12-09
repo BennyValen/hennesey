@@ -1,0 +1,124 @@
+{
+  "seed": 424232,
+  "family": "job",
+  "scenario": "03-race",
+  "workers": 4,
+  "steps": 2,
+  "stepMs": 846,
+  "ttlMs": 1500,
+  "hbMs": 500,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "net",
+    "kill"
+  ],
+  "proxy": {
+    "drop": 0.01,
+    "delay": 0.3,
+    "maxDelayMs": 1200,
+    "cut": 0.03,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [],
+      [
+        {
+          "at": "before-file",
+          "step": 1,
+          "action": "kill"
+        }
+      ],
+      [],
+      []
+    ],
+    [
+      [],
+      [],
+      [
+        {
+          "at": "in-charge",
+          "step": 2,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "in-charge",
+          "step": 1,
+          "action": "kill"
+        }
+      ]
+    ],
+    [
+      [],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "kill"
+        }
+      ],
+      []
+    ],
+    [
+      [],
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "kill"
+        }
+      ],
+      [],
+      [
+        {
+          "at": "before-file",
+          "step": 1,
+          "action": "kill"
+        }
+      ]
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 1770,
+      "kind": "partition",
+      "ms": 3000
+    },
+    {
+      "atMs": 2275,
+      "kind": "kill",
+      "target": 2
+    },
+    {
+      "atMs": 4297,
+      "kind": "kill",
+      "target": 0
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    750
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

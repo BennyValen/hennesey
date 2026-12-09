@@ -1,0 +1,154 @@
+{
+  "seed": 424250,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 4,
+  "steps": 5,
+  "stepMs": 699,
+  "ttlMs": 2000,
+  "hbMs": 666,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "kill",
+    "pause",
+    "net"
+  ],
+  "proxy": {
+    "drop": 0.08,
+    "delay": 0.15,
+    "maxDelayMs": 3000,
+    "cut": 0.01,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [],
+      [],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 600
+        }
+      ]
+    ],
+    [
+      [],
+      [
+        {
+          "at": "before-file",
+          "step": 3,
+          "action": "pause",
+          "ms": 6000
+        }
+      ],
+      [
+        {
+          "at": "before-complete",
+          "step": 5,
+          "action": "pause",
+          "ms": 6000
+        }
+      ],
+      [
+        {
+          "at": "after-charge",
+          "step": 4,
+          "action": "pause",
+          "ms": 6000
+        }
+      ]
+    ],
+    [
+      [],
+      [
+        {
+          "at": "before-complete",
+          "step": 5,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "before-file",
+          "step": 5,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "before-complete",
+          "step": 5,
+          "action": "kill"
+        },
+        {
+          "at": "before-complete",
+          "step": 5,
+          "action": "pause",
+          "ms": 1800
+        }
+      ]
+    ],
+    [
+      [],
+      [],
+      [
+        {
+          "at": "before-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 600
+        }
+      ],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 894,
+      "kind": "stop",
+      "target": 1,
+      "ms": 5000
+    },
+    {
+      "atMs": 2499,
+      "kind": "kill",
+      "target": 0
+    },
+    {
+      "atMs": 2888,
+      "kind": "kill",
+      "target": 0
+    },
+    {
+      "atMs": 3420,
+      "kind": "partition",
+      "ms": 2000
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    1000
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

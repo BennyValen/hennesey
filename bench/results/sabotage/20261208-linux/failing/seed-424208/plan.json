@@ -1,0 +1,95 @@
+{
+  "seed": 424208,
+  "family": "job",
+  "scenario": "01-worker-killed",
+  "workers": 3,
+  "steps": 6,
+  "stepMs": 720,
+  "ttlMs": 900,
+  "hbMs": 180,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "kill",
+    "net"
+  ],
+  "proxy": {
+    "drop": 0.01,
+    "delay": 0.15,
+    "maxDelayMs": 1350,
+    "cut": 0.03,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "before-charge",
+          "step": 5,
+          "action": "kill"
+        }
+      ],
+      [],
+      [
+        {
+          "at": "before-file",
+          "step": 4,
+          "action": "kill"
+        }
+      ],
+      []
+    ],
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 3,
+          "action": "kill"
+        }
+      ],
+      [],
+      [],
+      [
+        {
+          "at": "before-complete",
+          "step": 6,
+          "action": "kill"
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "before-charge",
+          "step": 3,
+          "action": "kill"
+        }
+      ],
+      [],
+      [
+        {
+          "at": "before-complete",
+          "step": 6,
+          "action": "kill"
+        }
+      ],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0
+  ],
+  "harness": [],
+  "restartDelayMs": [
+    50,
+    450
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

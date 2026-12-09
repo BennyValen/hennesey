@@ -1,0 +1,626 @@
+{
+  "env": {
+    "date": "2026-12-08T18:56:31.314Z",
+    "commit": "d7ca2d0230213c5e3a02d76b0d8860030d0954dc",
+    "dirty": false,
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cores": 4,
+    "ram_gb": 15.6,
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "x64",
+    "node": "v24.22.3",
+    "runner": "GitHub Actions (Linux ubuntu26, run 48136114337)",
+    "region": null,
+    "postgres": null,
+    "postgres_settings": null,
+    "command": "/home/runner/work/hennesey/hennesey/bench/chaos/run.ts --trials 100 --seed 424200 --sabotage fence-bypass --classes kill,pause,net --concurrency 4 --out bench-out/sabotage"
+  },
+  "headline": {
+    "trials": 100,
+    "trials_with_violations": 37,
+    "errored": 0,
+    "not_completed_by_deadline": 1,
+    "linearizable": {
+      "yes": 65,
+      "no": 35,
+      "inconclusive": 0
+    },
+    "failure_rate_95": {
+      "interval": [
+        0.2755665796145508,
+        0.47235164055168355
+      ],
+      "method": "Clopper-Pearson exact 95%"
+    }
+  },
+  "known_limits_by_terminal_mode": {
+    "idempotent": {
+      "trials": 23,
+      "with_zombie_window_duplicate": 0,
+      "rate_95": {
+        "upper": 0.12212338890652308
+      }
+    },
+    "non-idempotent": {
+      "trials": 59,
+      "with_zombie_window_duplicate": 0,
+      "rate_95": {
+        "upper": 0.04950760988822689
+      }
+    },
+    "fenced": {
+      "trials": 18,
+      "with_zombie_window_duplicate": 0,
+      "rate_95": {
+        "upper": 0.1533175539572782
+      }
+    }
+  },
+  "by_invariant": {
+    "3": 29,
+    "8": 35
+  },
+  "by_scenario": {
+    "03-race": {
+      "trials": 20,
+      "violations": 10,
+      "not_completed": 0
+    },
+    "04-zombie": {
+      "trials": 43,
+      "violations": 19,
+      "not_completed": 1
+    },
+    "mixed": {
+      "trials": 13,
+      "violations": 4,
+      "not_completed": 0
+    },
+    "01-worker-killed": {
+      "trials": 24,
+      "violations": 4,
+      "not_completed": 0
+    }
+  },
+  "by_fault_class": {
+    "kill": {
+      "trials": 52,
+      "violations": 18,
+      "not_completed": 0
+    },
+    "pause": {
+      "trials": 56,
+      "violations": 27,
+      "not_completed": 1
+    },
+    "net": {
+      "trials": 61,
+      "violations": 31,
+      "not_completed": 1
+    }
+  },
+  "by_mode": {
+    "idempotent": {
+      "trials": 23,
+      "violations": 5,
+      "not_completed": 0
+    },
+    "non-idempotent": {
+      "trials": 59,
+      "violations": 25,
+      "not_completed": 1
+    },
+    "fenced": {
+      "trials": 18,
+      "violations": 7,
+      "not_completed": 0
+    }
+  },
+  "default_ttl": {
+    "short": {
+      "trials": 97,
+      "violations": 37,
+      "not_completed": 1
+    },
+    "default 20 s": {
+      "trials": 3,
+      "violations": 0,
+      "not_completed": 0
+    }
+  },
+  "faults_applied": {
+    "partition": 29,
+    "sigstop": 47,
+    "net-delay": 2347,
+    "net-cut": 643,
+    "net-partition": 674,
+    "net-drop": 578,
+    "pause-in-process": 42,
+    "kill-harness": 39,
+    "kill-in-process": 28
+  },
+  "lease_ops_checked": 10387,
+  "takeovers": 110,
+  "unknown_outcomes_resolved_by_reconciler": 17,
+  "flagged_unknown": 0,
+  "duration_ms": {
+    "p50": 6832,
+    "p95": 23333
+  },
+  "failing_seeds": [
+    {
+      "seed": 424201,
+      "scenario": "04-zombie",
+      "classes": [
+        "pause",
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w1 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424210,
+      "scenario": "04-zombie",
+      "classes": [
+        "net",
+        "pause"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w0 (epoch 3) accepted after the epoch ended"
+    },
+    {
+      "seed": 424211,
+      "scenario": "04-zombie",
+      "classes": [
+        "net",
+        "pause"
+      ],
+      "invariants": [
+        8
+      ],
+      "first": "lease operations are not linearizable"
+    },
+    {
+      "seed": 424218,
+      "scenario": "03-race",
+      "classes": [
+        "pause"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w0 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424216,
+      "scenario": "04-zombie",
+      "classes": [
+        "kill",
+        "pause",
+        "net"
+      ],
+      "invariants": [
+        8
+      ],
+      "first": "lease operations are not linearizable"
+    },
+    {
+      "seed": 424208,
+      "scenario": "01-worker-killed",
+      "classes": [
+        "kill",
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal/jrn_01m9bg7z9x16mp26s1db2p11q7/outcome from w2 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424220,
+      "scenario": "04-zombie",
+      "classes": [
+        "net",
+        "pause",
+        "kill"
+      ],
+      "invariants": [
+        8
+      ],
+      "first": "lease operations are not linearizable"
+    },
+    {
+      "seed": 424232,
+      "scenario": "03-race",
+      "classes": [
+        "net",
+        "kill"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w3 (epoch 5) accepted after the epoch ended"
+    },
+    {
+      "seed": 424238,
+      "scenario": "04-zombie",
+      "classes": [
+        "pause",
+        "kill",
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w0 (epoch 17) accepted after the epoch ended"
+    },
+    {
+      "seed": 424237,
+      "scenario": "01-worker-killed",
+      "classes": [
+        "net",
+        "kill"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w1 (epoch 3) accepted after the epoch ended"
+    },
+    {
+      "seed": 424239,
+      "scenario": "04-zombie",
+      "classes": [
+        "pause"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal/jrn_01m9bga5zanns4e6ndfa6zrr02/outcome from w0 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424229,
+      "scenario": "04-zombie",
+      "classes": [
+        "net",
+        "pause",
+        "kill"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w2 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424242,
+      "scenario": "04-zombie",
+      "classes": [
+        "net",
+        "pause"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w0 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424243,
+      "scenario": "03-race",
+      "classes": [
+        "kill",
+        "net",
+        "pause"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w1 (epoch 8) accepted after the epoch ended"
+    },
+    {
+      "seed": 424241,
+      "scenario": "04-zombie",
+      "classes": [
+        "pause"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w0 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424246,
+      "scenario": "04-zombie",
+      "classes": [
+        "net",
+        "pause"
+      ],
+      "invariants": [
+        8
+      ],
+      "first": "lease operations are not linearizable"
+    },
+    {
+      "seed": 424245,
+      "scenario": "03-race",
+      "classes": [
+        "kill",
+        "net",
+        "pause"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w1 (epoch 3) accepted after the epoch ended"
+    },
+    {
+      "seed": 424249,
+      "scenario": "04-zombie",
+      "classes": [
+        "net",
+        "kill",
+        "pause"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal/jrn_01m9bgb00hyg5yrv52aff4qc24/outcome from w0 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424251,
+      "scenario": "mixed",
+      "classes": [
+        "net"
+      ],
+      "invariants": [
+        8
+      ],
+      "first": "lease operations are not linearizable"
+    },
+    {
+      "seed": 424250,
+      "scenario": "04-zombie",
+      "classes": [
+        "kill",
+        "pause",
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w1 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424256,
+      "scenario": "03-race",
+      "classes": [
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w3 (epoch 14) accepted after the epoch ended"
+    },
+    {
+      "seed": 424252,
+      "scenario": "04-zombie",
+      "classes": [
+        "pause",
+        "kill",
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w2 (epoch 10) accepted after the epoch ended"
+    },
+    {
+      "seed": 424265,
+      "scenario": "01-worker-killed",
+      "classes": [
+        "net",
+        "kill"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w1 (epoch 5) accepted after the epoch ended"
+    },
+    {
+      "seed": 424263,
+      "scenario": "04-zombie",
+      "classes": [
+        "net",
+        "kill",
+        "pause"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w0 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424257,
+      "scenario": "03-race",
+      "classes": [
+        "pause",
+        "net",
+        "kill"
+      ],
+      "invariants": [
+        3
+      ],
+      "first": "POST /v1/journal from w0 (epoch 17) accepted after the epoch ended"
+    },
+    {
+      "seed": 424264,
+      "scenario": "04-zombie",
+      "classes": [
+        "kill",
+        "pause",
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w1 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424274,
+      "scenario": "04-zombie",
+      "classes": [
+        "pause",
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w1 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424266,
+      "scenario": "03-race",
+      "classes": [
+        "net",
+        "pause",
+        "kill"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w3 (epoch 19) accepted after the epoch ended"
+    },
+    {
+      "seed": 424270,
+      "scenario": "mixed",
+      "classes": [
+        "net"
+      ],
+      "invariants": [
+        3
+      ],
+      "first": "POST /v1/journal from w0 (epoch 37) accepted after the epoch ended"
+    },
+    {
+      "seed": 424275,
+      "scenario": "03-race",
+      "classes": [
+        "pause"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w0 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424281,
+      "scenario": "01-worker-killed",
+      "classes": [
+        "kill",
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w0 (epoch 1) accepted after the epoch ended"
+    },
+    {
+      "seed": 424280,
+      "scenario": "mixed",
+      "classes": [
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w0 (epoch 11) accepted after the epoch ended"
+    },
+    {
+      "seed": 424284,
+      "scenario": "04-zombie",
+      "classes": [
+        "pause",
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w1 (epoch 13) accepted after the epoch ended"
+    },
+    {
+      "seed": 424289,
+      "scenario": "03-race",
+      "classes": [
+        "pause"
+      ],
+      "invariants": [
+        8
+      ],
+      "first": "lease operations are not linearizable"
+    },
+    {
+      "seed": 424290,
+      "scenario": "mixed",
+      "classes": [
+        "net"
+      ],
+      "invariants": [
+        3,
+        8
+      ],
+      "first": "POST /v1/journal from w1 (epoch 11) accepted after the epoch ended"
+    },
+    {
+      "seed": 424298,
+      "scenario": "03-race",
+      "classes": [
+        "pause"
+      ],
+      "invariants": [
+        8
+      ],
+      "first": "lease operations are not linearizable"
+    },
+    {
+      "seed": 424293,
+      "scenario": "04-zombie",
+      "classes": [
+        "net",
+        "pause"
+      ],
+      "invariants": [
+        8
+      ],
+      "first": "lease operations are not linearizable"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "seed": 424251,
+  "family": "job",
+  "scenario": "mixed",
+  "workers": 2,
+  "steps": 5,
+  "stepMs": 271,
+  "ttlMs": 900,
+  "hbMs": 225,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "net"
+  ],
+  "proxy": {
+    "drop": 0.01,
+    "delay": 0.3,
+    "maxDelayMs": 1350,
+    "cut": 0.01,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [],
+      [],
+      [],
+      []
+    ],
+    [
+      [],
+      [],
+      [],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 3688,
+      "kind": "partition",
+      "ms": 900
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    450
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

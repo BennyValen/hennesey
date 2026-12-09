@@ -1,0 +1,56 @@
+[
+ {
+  "id": "ch_1",
+  "ref": "run-chaos-424211-styr10:charge:1",
+  "key": "run-chaos-424211-styr10:charge:1",
+  "amount": 100,
+  "worker": "w1",
+  "fence": 1,
+  "at": 1796756209950.2534
+ },
+ {
+  "id": "ch_2",
+  "ref": "run-chaos-424211-styr10:charge:2",
+  "key": "run-chaos-424211-styr10:charge:2",
+  "amount": 200,
+  "worker": "w1",
+  "fence": 6,
+  "at": 1796756213232.411
+ },
+ {
+  "id": "ch_3",
+  "ref": "run-chaos-424211-styr10:charge:3",
+  "key": "run-chaos-424211-styr10:charge:3",
+  "amount": 300,
+  "worker": "w1",
+  "fence": 6,
+  "at": 1796756213592.4158
+ },
+ {
+  "id": "ch_4",
+  "ref": "run-chaos-424211-styr10:charge:4",
+  "key": "run-chaos-424211-styr10:charge:4",
+  "amount": 400,
+  "worker": "w1",
+  "fence": 17,
+  "at": 1796756216576.1125
+ },
+ {
+  "id": "ch_5",
+  "ref": "run-chaos-424211-styr10:charge:5",
+  "key": "run-chaos-424211-styr10:charge:5",
+  "amount": 500,
+  "worker": "w1",
+  "fence": 25,
+  "at": 1796756219375.1436
+ },
+ {
+  "id": "ch_6",
+  "ref": "run-chaos-424211-styr10:charge:6",
+  "key": "run-chaos-424211-styr10:charge:6",
+  "amount": 600,
+  "worker": "w1",
+  "fence": 38,
+  "at": 1796756221622.6396
+ }
+]

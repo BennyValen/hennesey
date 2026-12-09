@@ -1,0 +1,80 @@
+--- w0 life 1
+START w0 life 1
+DONE
+--- w1 life 1
+START w1 life 1
+OWNER w1 version 1
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w1: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w1: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w1: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w1: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w1: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w1: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w1: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w1: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w1: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-20261208018074-utehyu on sandbox sbx_01m9b6y0nfppf7eqschrjnv75g (worker w1).
+!!! Lease is expired; worker w1 must stop acting on sandbox sbx_01m9b6y0nfppf7eqschrjnv75g
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+DONE
+--- w2 life 1
+START w2 life 1
+OWNER w2 version 19
+PAUSE 1800
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-20261208018074-utehyu on sandbox sbx_01m9b6y0nfppf7eqschrjnv75g (worker w2).
+!!! Lease is now owned by worker w3, not w2
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w2
+DONE
+--- w3 life 1
+START w3 life 1
+OWNER w3 version 21
+PAUSE 720
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-20261208018074-utehyu on sandbox sbx_01m9b6y0nfppf7eqschrjnv75g (worker w3).
+!!! Lease is now owned by worker w4, not w3
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w3
+DONE
+--- w4 life 1
+START w4 life 1
+OWNER w4 version 28
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: InternalError: Internal error: write CONNECTION_CLOSED 127.0.0.1:55432
+RETRY w4: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w4: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w4: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:32975: fetch failed. Is it running? (try: hennesey dev)
+RETRY w4: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w4: InternalError: Internal error: connect ECONNREFUSED 127.0.0.1:55432
+RETRY w4: InternalError: Internal error: the database system is starting up
+RETRY w4: InternalError: Internal error: the database system is starting up
+RETRY w4: InternalError: Internal error: the database system is starting up
+RETRY w4: InternalError: Internal error: the database system is starting up
+RETRY w4: InternalError: Internal error: the database system is starting up
+RETRY w4: InternalError: Internal error: the database system is starting up
+RETRY w4: InternalError: Internal error: the database system is starting up
+RETRY w4: InternalError: Internal error: the database system is starting up
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-20261208018074-utehyu on sandbox sbx_01m9b6y0nfppf7eqschrjnv75g (worker w4).
+!!! Lease is expired; worker w4 must stop acting on sandbox sbx_01m9b6y0nfppf7eqschrjnv75g
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w4
+DONE
+--- w5 life 1
+START w5 life 1
+OWNER w5 version 66
+DONE

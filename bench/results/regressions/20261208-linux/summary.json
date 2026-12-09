@@ -1,0 +1,182 @@
+{
+  "env": {
+    "date": "2026-12-08T18:56:49.615Z",
+    "commit": "d7ca2d0230213c5e3a02d76b0d8860030d0954dc",
+    "dirty": false,
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cores": 4,
+    "ram_gb": 15.6,
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "x64",
+    "node": "v24.22.3",
+    "runner": "GitHub Actions (Linux ubuntu26, run 48136114385)",
+    "region": null,
+    "postgres": null,
+    "postgres_settings": null,
+    "command": "/home/runner/work/hennesey/hennesey/bench/chaos/run.ts --seeds bench/chaos/regressions.json --db postgres --concurrency 4 --out bench-out/regressions"
+  },
+  "headline": {
+    "trials": 20,
+    "trials_with_violations": 0,
+    "errored": 0,
+    "not_completed_by_deadline": 0,
+    "linearizable": {
+      "yes": 20,
+      "no": 0,
+      "inconclusive": 0
+    },
+    "failure_rate_95": {
+      "upper": 0.13910834066826516,
+      "method": "one-sided 95%, zero failures: 1 - 0.05^(1/n)"
+    }
+  },
+  "known_limits_by_terminal_mode": {
+    "fenced": {
+      "trials": 13,
+      "with_zombie_window_duplicate": 0,
+      "rate_95": {
+        "upper": 0.20581666518655062
+      }
+    },
+    "non-idempotent": {
+      "trials": 5,
+      "with_zombie_window_duplicate": 0,
+      "rate_95": {
+        "upper": 0.4507197283469411
+      }
+    },
+    "idempotent": {
+      "trials": 2,
+      "with_zombie_window_duplicate": 0,
+      "rate_95": {
+        "upper": 0.776393202250021
+      }
+    }
+  },
+  "by_invariant": {},
+  "by_scenario": {
+    "mixed": {
+      "trials": 5,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "04-zombie": {
+      "trials": 8,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "03-race": {
+      "trials": 5,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "02-crash-window": {
+      "trials": 1,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "01-worker-killed": {
+      "trials": 1,
+      "violations": 0,
+      "not_completed": 0
+    }
+  },
+  "by_fault_class": {
+    "dbrestart": {
+      "trials": 5,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "db": {
+      "trials": 3,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "pause": {
+      "trials": 12,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "dup": {
+      "trials": 4,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "clock": {
+      "trials": 3,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "net": {
+      "trials": 7,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "unknown": {
+      "trials": 1,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "kill": {
+      "trials": 1,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "skew": {
+      "trials": 1,
+      "violations": 0,
+      "not_completed": 0
+    }
+  },
+  "by_mode": {
+    "fenced": {
+      "trials": 13,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "non-idempotent": {
+      "trials": 5,
+      "violations": 0,
+      "not_completed": 0
+    },
+    "idempotent": {
+      "trials": 2,
+      "violations": 0,
+      "not_completed": 0
+    }
+  },
+  "default_ttl": {
+    "short": {
+      "trials": 20,
+      "violations": 0,
+      "not_completed": 0
+    }
+  },
+  "faults_applied": {
+    "db-restart": 4,
+    "db-kill": 2,
+    "sigstop": 11,
+    "pause-in-process": 24,
+    "net-duplicate": 70,
+    "net-reorder": 37,
+    "partition": 3,
+    "net-delay": 519,
+    "net-drop": 156,
+    "net-cut": 166,
+    "net-partition": 46,
+    "terminal-answer-lost": 1,
+    "kill-harness": 1,
+    "kill-in-process": 1,
+    "clock-jump": 2
+  },
+  "lease_ops_checked": 3408,
+  "takeovers": 21,
+  "unknown_outcomes_resolved_by_reconciler": 2,
+  "flagged_unknown": 0,
+  "duration_ms": {
+    "p50": 7060,
+    "p95": 20925
+  },
+  "failing_seeds": []
+}

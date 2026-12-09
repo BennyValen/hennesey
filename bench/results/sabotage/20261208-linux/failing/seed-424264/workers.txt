@@ -1,0 +1,23 @@
+--- w0 life 1
+START w0 life 1
+OWNER w0 version 26
+RETRY w0: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:45519: fetch failed. Is it running? (try: hennesey dev)
+RETRY w0: ProviderUnavailable: Cannot reach the Hennesey control plane at http://127.0.0.1:45519: fetch failed. Is it running? (try: hennesey dev)
+DONE
+--- w1 life 1
+START w1 life 1
+OWNER w1 version 1
+PAUSE 1800
+RETRY w1: InvalidTransition: Entry is unknown, not pending
+--- w2 life 1
+START w2 life 1
+OWNER w2 version 18
+--- w1 life 2
+START w1 life 2
+OWNER w1 version 15
+--- w1 life 3
+START w1 life 3
+DONE
+--- w2 life 2
+START w2 life 2
+DONE

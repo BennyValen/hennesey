@@ -1,0 +1,132 @@
+{
+  "seed": 424263,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 3,
+  "steps": 4,
+  "stepMs": 237,
+  "ttlMs": 1500,
+  "hbMs": 300,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "net",
+    "kill",
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0.01,
+    "delay": 0.15,
+    "maxDelayMs": 1200,
+    "cut": 0.01,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "before-file",
+          "step": 3,
+          "action": "kill"
+        },
+        {
+          "at": "before-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [
+        {
+          "at": "before-complete",
+          "step": 4,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [
+        {
+          "at": "before-complete",
+          "step": 4,
+          "action": "kill"
+        }
+      ],
+      []
+    ],
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 3,
+          "action": "kill"
+        },
+        {
+          "at": "in-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 450
+        }
+      ],
+      [],
+      [],
+      []
+    ],
+    [
+      [],
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "kill"
+        }
+      ],
+      [],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "kill"
+        }
+      ]
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 836,
+      "kind": "stop",
+      "target": 0,
+      "ms": 3750
+    },
+    {
+      "atMs": 905,
+      "kind": "stop",
+      "target": 2,
+      "ms": 750
+    },
+    {
+      "atMs": 1660,
+      "kind": "partition",
+      "ms": 750
+    },
+    {
+      "atMs": 4065,
+      "kind": "kill",
+      "target": 2
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    750
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

@@ -1,0 +1,13 @@
+--- w0 life 1
+START w0 life 1
+OWNER w0 version 7
+DONE
+--- w1 life 1
+START w1 life 1
+OWNER w1 version 1
+PAUSE 1800
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-20261208011487-889x94 on sandbox sbx_01m9b53tezmqp1tmefrgzst0vw (worker w1).
+!!! Lease is now owned by worker w0, not w1
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w1
+DONE

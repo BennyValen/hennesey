@@ -1,0 +1,240 @@
+{
+  "seed": 424218,
+  "scenario": "03-race",
+  "classes": [
+    "pause"
+  ],
+  "mode": "non-idempotent",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": true,
+  "linearizable": "no",
+  "violations": [
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal from w0 (epoch 1) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w0.1.16",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal",
+          "body": {
+            "run_id": "run-chaos-424218-yl0z4m",
+            "name": "write step-2.txt",
+            "effect_type": "fs.write",
+            "params": {
+              "path": "/workspace/step-2.txt",
+              "sandbox_path": "/workspace/step-2.txt",
+              "sha256": "e2060baea85a239f1b61795b808d2e7731621d1925c292c6d1edffcc948fcd65",
+              "size": 34,
+              "$observed": {
+                "previous_sha256": null
+              }
+            },
+            "idempotency_key": "run-chaos-424218-yl0z4m:file:2",
+            "compensable": true,
+            "irreversible": false,
+            "approval_id": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bg8sk0jy4a75590ze5qx5d",
+            "worker": "w0",
+            "version": 7
+          },
+          "inv": 1796756238029.4211,
+          "ret": 1796756238035.4028,
+          "status": 201,
+          "out": {
+            "entry_id": "jrn_01m9bg8vpgp76f64hmfjwba7vf",
+            "state": "pending",
+            "key": "run-chaos-424218-yl0z4m:file:2",
+            "attempts": 1,
+            "existing": false,
+            "retry": false
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bg8sk0jy4a75590ze5qx5d",
+          "leaseOrder": 0,
+          "osv": 1,
+          "worker": "w0",
+          "start": 1796756235876,
+          "end": 1796756237957,
+          "endEvent": "expired"
+        },
+        "end": 1796756237957
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal/jrn_01m9bg8vpgp76f64hmfjwba7vf/outcome from w0 (epoch 1) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w0.1.17",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal/jrn_01m9bg8vpgp76f64hmfjwba7vf/outcome",
+          "body": {
+            "state": "confirmed",
+            "outcome": {
+              "path": "/workspace/step-2.txt",
+              "sha256": "e2060baea85a239f1b61795b808d2e7731621d1925c292c6d1edffcc948fcd65"
+            },
+            "error": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bg8sk0jy4a75590ze5qx5d",
+            "worker": "w0",
+            "version": 10
+          },
+          "inv": 1796756238080.575,
+          "ret": 1796756238098.0671,
+          "status": 200,
+          "out": {
+            "entry_id": "jrn_01m9bg8vpgp76f64hmfjwba7vf",
+            "state": "confirmed",
+            "key": "run-chaos-424218-yl0z4m:file:2",
+            "attempts": 1,
+            "existing": null,
+            "retry": null
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bg8sk0jy4a75590ze5qx5d",
+          "leaseOrder": 0,
+          "osv": 1,
+          "worker": "w0",
+          "start": 1796756235876,
+          "end": 1796756237957,
+          "endEvent": "expired"
+        },
+        "end": 1796756237957
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/runs/run-chaos-424218-yl0z4m/complete from w0 (epoch 1) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w0.1.18",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/runs/run-chaos-424218-yl0z4m/complete",
+          "body": {
+            "status": "completed"
+          },
+          "fence": {
+            "lease_id": "lse_01m9bg8sk0jy4a75590ze5qx5d",
+            "worker": "w0",
+            "version": 10
+          },
+          "inv": 1796756238100.5146,
+          "ret": 1796756238108.5269,
+          "status": 200,
+          "out": {},
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bg8sk0jy4a75590ze5qx5d",
+          "leaseOrder": 0,
+          "osv": 1,
+          "worker": "w0",
+          "start": 1796756235876,
+          "end": 1796756237957,
+          "endEvent": "expired"
+        },
+        "end": 1796756237957
+      }
+    },
+    {
+      "invariant": 3,
+      "message": "POST /v1/leases/lse_01m9bg8sk0jy4a75590ze5qx5d/release from w0 (epoch 1) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w0.1.19",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/leases/lse_01m9bg8sk0jy4a75590ze5qx5d/release",
+          "body": {
+            "worker_id": "w0",
+            "version": 10,
+            "reason": "run completed"
+          },
+          "fence": {
+            "lease_id": "lse_01m9bg8sk0jy4a75590ze5qx5d",
+            "worker": "w0",
+            "version": 10
+          },
+          "inv": 1796756238111.2346,
+          "ret": 1796756238119.55,
+          "status": 200,
+          "out": {
+            "lease_id": "lse_01m9bg8sk0jy4a75590ze5qx5d",
+            "sandbox_id": "sbx_01m9bg8rzw0s52j9snb190yt69",
+            "state": "released",
+            "version": 11,
+            "osv": 9,
+            "ttl_ms": 900,
+            "worker": "w1",
+            "acquired_at": 1796756237961,
+            "expires_at": 1796756238930,
+            "previous_owner": null
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bg8sk0jy4a75590ze5qx5d",
+          "leaseOrder": 0,
+          "osv": 1,
+          "worker": "w0",
+          "start": 1796756235876,
+          "end": 1796756237957,
+          "endEvent": "expired"
+        },
+        "end": 1796756237957
+      }
+    },
+    {
+      "invariant": 8,
+      "message": "lease operations are not linearizable",
+      "detail": {
+        "stuck": [
+          {
+            "id": "w0.1.15#1",
+            "kind": "heartbeat",
+            "worker": "w0",
+            "status": 200,
+            "out": {
+              "lease_id": "lse_01m9bg8sk0jy4a75590ze5qx5d",
+              "sandbox_id": "sbx_01m9bg8rzw0s52j9snb190yt69",
+              "state": "active",
+              "version": 10,
+              "osv": 9,
+              "ttl_ms": 900,
+              "worker": "w1",
+              "acquired_at": 1796756237961,
+              "expires_at": 1796756238930,
+              "previous_owner": null
+            },
+            "why": "heartbeat accepted for w0 v7 but the model has w1 (epoch 9, state active, expires 1796756238861, at 1796756238030)"
+          }
+        ],
+        "explained": 80
+      }
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 3346,
+  "faults": {
+    "sigstop": 2,
+    "pause-in-process": 2
+  },
+  "epochs": 2,
+  "workersSpawned": 5,
+  "unknownResolved": 0,
+  "flaggedUnknown": 0,
+  "leaseOps": 85
+}

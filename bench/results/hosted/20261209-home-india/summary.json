@@ -1,0 +1,191 @@
+{
+  "label": "Home connection (India)",
+  "target": "hennesey-udsr.vercel.app",
+  "measured_at": "2026-12-08T19:20:00.201Z",
+  "env": {
+    "date": "2026-12-08T19:20:00.169Z",
+    "commit": "d6e732345134e2a6b72a186ba18962c5ea6901f2",
+    "dirty": false,
+    "cpu": "AMD Ryzen 7 7435HS",
+    "cores": 16,
+    "ram_gb": 15.8,
+    "platform": "win32",
+    "os": "win32 Windows 11 Home Single Language",
+    "kernel": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.11.1",
+    "runner": "local machine",
+    "region": null,
+    "postgres": null,
+    "postgres_settings": null,
+    "command": "C:\\Hennesey-split\\hennesey-cloud\\public\\bench\\perf\\hosted.ts --url https://hennesey-udsr.vercel.app --label Home connection (India) --n 200 --out bench/results/hosted/20261209-home-india"
+  },
+  "first_request": {
+    "health": {
+      "ms": 490.233642578125,
+      "server_ms": null,
+      "status": 200
+    },
+    "acquire": {
+      "ms": 811.59375,
+      "server_ms": null,
+      "status": 201
+    }
+  },
+  "fresh_connection": {
+    "health": {
+      "client_ms": {
+        "n": 40,
+        "p50": 279.1,
+        "p95": 366.4,
+        "p99": 528.8,
+        "max": 528.8,
+        "mean": 295.6
+      },
+      "server_ms": null,
+      "network_ms": null,
+      "requests": 40,
+      "errors": 0,
+      "statuses": {
+        "200": 40
+      }
+    },
+    "acquire": {
+      "client_ms": {
+        "n": 40,
+        "p50": 301.4,
+        "p95": 407.8,
+        "p99": 506.9,
+        "max": 506.9,
+        "mean": 322.5
+      },
+      "server_ms": null,
+      "network_ms": null,
+      "requests": 40,
+      "errors": 0,
+      "statuses": {
+        "201": 40
+      }
+    },
+    "heartbeat": {
+      "client_ms": {
+        "n": 40,
+        "p50": 281.3,
+        "p95": 377.3,
+        "p99": 694.7,
+        "max": 694.7,
+        "mean": 304.8
+      },
+      "server_ms": null,
+      "network_ms": null,
+      "requests": 40,
+      "errors": 0,
+      "statuses": {
+        "200": 40
+      }
+    },
+    "release": {
+      "client_ms": {
+        "n": 40,
+        "p50": 288.7,
+        "p95": 400.1,
+        "p99": 417.1,
+        "max": 417.1,
+        "mean": 312.1
+      },
+      "server_ms": null,
+      "network_ms": null,
+      "requests": 40,
+      "errors": 0,
+      "statuses": {
+        "200": 40
+      }
+    }
+  },
+  "kept_alive": {
+    "health": {
+      "client_ms": {
+        "n": 200,
+        "p50": 102.7,
+        "p95": 191.4,
+        "p99": 253.7,
+        "max": 376.2,
+        "mean": 113.9
+      },
+      "server_ms": null,
+      "network_ms": null,
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "200": 200
+      }
+    },
+    "acquire": {
+      "client_ms": {
+        "n": 200,
+        "p50": 122.5,
+        "p95": 205.3,
+        "p99": 287.4,
+        "max": 578.5,
+        "mean": 141.4
+      },
+      "server_ms": null,
+      "network_ms": null,
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "201": 200
+      }
+    },
+    "heartbeat": {
+      "client_ms": {
+        "n": 200,
+        "p50": 120.6,
+        "p95": 205.7,
+        "p99": 272.8,
+        "max": 327.1,
+        "mean": 135.6
+      },
+      "server_ms": null,
+      "network_ms": null,
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "200": 200
+      }
+    },
+    "release": {
+      "client_ms": {
+        "n": 200,
+        "p50": 122.1,
+        "p95": 205.4,
+        "p99": 224,
+        "max": 297.8,
+        "mean": 136.6
+      },
+      "server_ms": null,
+      "network_ms": null,
+      "requests": 200,
+      "errors": 0,
+      "statuses": {
+        "200": 200
+      }
+    }
+  },
+  "journal_overhead": {
+    "500ms": {
+      "tool_ms": 500,
+      "reps": 20,
+      "overhead_ms": {
+        "n": 20,
+        "p50": 317.6,
+        "p95": 471.2,
+        "p99": 561.8,
+        "max": 561.8,
+        "mean": 351.2
+      },
+      "overhead_pct_of_tool_p50": 63.5
+    }
+  },
+  "capacity": null
+}

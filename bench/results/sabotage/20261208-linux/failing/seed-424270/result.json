@@ -1,0 +1,83 @@
+{
+  "seed": 424270,
+  "scenario": "mixed",
+  "classes": [
+    "net"
+  ],
+  "mode": "non-idempotent",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": true,
+  "linearizable": "yes",
+  "violations": [
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal from w0 (epoch 37) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w0.1.98",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal",
+          "body": {
+            "run_id": "run-chaos-424270-fu271e",
+            "name": "write step-1.txt",
+            "effect_type": "fs.write",
+            "params": {
+              "path": "/workspace/step-1.txt",
+              "sandbox_path": "/workspace/step-1.txt",
+              "sha256": "22c3d73ab78e23c9903203831c0efca06ad5066b0265c4de83cddc22f9b91b86",
+              "size": 34,
+              "$observed": {
+                "previous_sha256": "22c3d73ab78e23c9903203831c0efca06ad5066b0265c4de83cddc22f9b91b86"
+              }
+            },
+            "idempotency_key": "run-chaos-424270-fu271e:file:1",
+            "compensable": true,
+            "irreversible": false,
+            "approval_id": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgc6t4h08m8rwaznh7qqbe",
+            "worker": "w0",
+            "version": 43
+          },
+          "inv": 1796756365727.133,
+          "ret": 1796756365729.0356,
+          "status": 201,
+          "out": {
+            "entry_id": "jrn_01m9bgc7cfct4v0s1ebtb6e911",
+            "state": "confirmed",
+            "key": "run-chaos-424270-fu271e:file:1",
+            "attempts": 1,
+            "existing": true,
+            "retry": false
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgc6t4h08m8rwaznh7qqbe",
+          "leaseOrder": 0,
+          "osv": 37,
+          "worker": "w0",
+          "start": 1796756362201,
+          "end": 1796756365343,
+          "endEvent": "expired"
+        },
+        "end": 1796756365343
+      }
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 22952,
+  "faults": {
+    "net-delay": 68,
+    "net-drop": 18,
+    "net-cut": 5
+  },
+  "epochs": 3,
+  "workersSpawned": 2,
+  "unknownResolved": 0,
+  "flaggedUnknown": 0,
+  "leaseOps": 111
+}

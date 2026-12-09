@@ -1,0 +1,208 @@
+{
+  "shards": 11,
+  "env": {
+    "date": "2026-12-08T18:56:49.615Z",
+    "commit": "d7ca2d0230213c5e3a02d76b0d8860030d0954dc",
+    "dirty": false,
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cores": 4,
+    "ram_gb": 15.6,
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "x64",
+    "node": "v24.22.3",
+    "runner": "GitHub Actions (Linux ubuntu26, run 48136114385)",
+    "region": null,
+    "postgres": null,
+    "postgres_settings": null,
+    "command": "/home/runner/work/hennesey/hennesey/bench/chaos/run.ts --seeds bench/chaos/regressions.json --db postgres --concurrency 4 --out bench-out/regressions",
+    "db": "postgres",
+    "concurrency": 4,
+    "classes": [
+      "kill",
+      "pause",
+      "net",
+      "dup",
+      "skew",
+      "clock",
+      "unknown",
+      "db",
+      "dbrestart"
+    ],
+    "uncertain": "uncertain",
+    "sabotage": "none",
+    "default_ttl_share": 0.05,
+    "seeds": "bench/chaos/regressions.json"
+  },
+  "headline": {
+    "trials": 20020,
+    "trials_with_violations": 0,
+    "errored": 0,
+    "not_completed_by_deadline": 572,
+    "linearizable": {
+      "yes": 20016,
+      "no": 0,
+      "inconclusive": 4
+    },
+    "failure_rate_95": {
+      "upper": 0.00014962578164701146,
+      "method": "one-sided 95%, zero failures: 1 - 0.05^(1/n)"
+    }
+  },
+  "known_limits_by_terminal_mode": {
+    "non-idempotent": {
+      "trials": 11898,
+      "with_zombie_window_duplicate": 38,
+      "rate_95": {
+        "interval": [
+          0.0022610941452945125,
+          0.0043811501957819465
+        ]
+      }
+    },
+    "fenced": {
+      "trials": 4009,
+      "with_zombie_window_duplicate": 0,
+      "rate_95": {
+        "upper": 0.0007469726288855671
+      }
+    },
+    "idempotent": {
+      "trials": 4113,
+      "with_zombie_window_duplicate": 0,
+      "rate_95": {
+        "upper": 0.0007280917960416078
+      }
+    }
+  },
+  "by_invariant": {},
+  "by_scenario": {
+    "mixed": {
+      "trials": 5849,
+      "violations": 0,
+      "not_completed": 205
+    },
+    "04-zombie": {
+      "trials": 5842,
+      "violations": 0,
+      "not_completed": 125
+    },
+    "01-worker-killed": {
+      "trials": 1955,
+      "violations": 0,
+      "not_completed": 63
+    },
+    "02-crash-window": {
+      "trials": 2247,
+      "violations": 0,
+      "not_completed": 55
+    },
+    "03-race": {
+      "trials": 4127,
+      "violations": 0,
+      "not_completed": 124
+    }
+  },
+  "by_fault_class": {
+    "db": {
+      "trials": 4019,
+      "violations": 0,
+      "not_completed": 84
+    },
+    "dbrestart": {
+      "trials": 4006,
+      "violations": 0,
+      "not_completed": 86
+    },
+    "pause": {
+      "trials": 3932,
+      "violations": 0,
+      "not_completed": 83
+    },
+    "dup": {
+      "trials": 3931,
+      "violations": 0,
+      "not_completed": 91
+    },
+    "net": {
+      "trials": 3923,
+      "violations": 0,
+      "not_completed": 553
+    },
+    "kill": {
+      "trials": 3961,
+      "violations": 0,
+      "not_completed": 106
+    },
+    "unknown": {
+      "trials": 3974,
+      "violations": 0,
+      "not_completed": 88
+    },
+    "clock": {
+      "trials": 3931,
+      "violations": 0,
+      "not_completed": 78
+    },
+    "skew": {
+      "trials": 4017,
+      "violations": 0,
+      "not_completed": 75
+    }
+  },
+  "by_mode": {
+    "non-idempotent": {
+      "trials": 11898,
+      "violations": 0,
+      "not_completed": 325
+    },
+    "fenced": {
+      "trials": 4009,
+      "violations": 0,
+      "not_completed": 128
+    },
+    "idempotent": {
+      "trials": 4113,
+      "violations": 0,
+      "not_completed": 119
+    }
+  },
+  "default_ttl": {
+    "short": {
+      "trials": 18980,
+      "violations": 0,
+      "not_completed": 536
+    },
+    "default 20 s": {
+      "trials": 1040,
+      "violations": 0,
+      "not_completed": 36
+    }
+  },
+  "faults_applied": {
+    "db-kill": 5116,
+    "sigstop": 2872,
+    "pause-in-process": 3490,
+    "db-restart": 2553,
+    "net-duplicate": 56895,
+    "net-reorder": 42094,
+    "partition": 1707,
+    "kill-harness": 3013,
+    "kill-in-process": 2145,
+    "net-partition": 86164,
+    "net-drop": 50513,
+    "net-delay": 165698,
+    "net-cut": 46793,
+    "terminal-answer-lost": 2585,
+    "clock-jump": 2538
+  },
+  "lease_ops_checked": 2289472,
+  "takeovers": 14593,
+  "unknown_outcomes_resolved_by_reconciler": 3964,
+  "flagged_unknown": 19,
+  "duration_ms": {
+    "p50": 4492,
+    "p95": 27966
+  },
+  "failing_seeds": []
+}

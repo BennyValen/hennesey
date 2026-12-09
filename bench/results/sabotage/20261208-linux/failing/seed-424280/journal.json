@@ -1,0 +1,34 @@
+[
+ {
+  "entry_id": "jrn_01m9bgcydm554s5jsdd973h6b6",
+  "name": "charge-1",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424280-l8rr56:charge:1",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bgcyysxbfr4yb2geswydj7",
+  "name": "write step-1.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424280-l8rr56:file:1",
+  "resolved_by": "reconciler",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bgd0ax8h72rr1yjwxbpr09",
+  "name": "charge-2",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424280-l8rr56:charge:2",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bgd0wn03yq67z1t3bqkyqa",
+  "name": "write step-2.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424280-l8rr56:file:2",
+  "resolved_by": "executor",
+  "attempts": 2
+ }
+]

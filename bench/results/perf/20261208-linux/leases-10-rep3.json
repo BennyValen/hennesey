@@ -1,0 +1,48 @@
+{
+  "suite": "leases",
+  "active_leases": 10,
+  "background_heartbeats_per_s": 1,
+  "measure_rate_per_s": 20,
+  "warmup_s": 30,
+  "duration_s": 180,
+  "latency_ms": {
+    "acquire": {
+      "count": 3603,
+      "min": 2.098146,
+      "p50": 2.866463,
+      "p95": 50.06201509999997,
+      "p99": 167.72722526000007,
+      "max": 430.860006
+    },
+    "heartbeat": {
+      "count": 3603,
+      "min": 1.576809,
+      "p50": 2.463972,
+      "p95": 34.05745049999989,
+      "p99": 135.87069364,
+      "max": 430.458812
+    },
+    "release": {
+      "count": 3604,
+      "min": 1.661605,
+      "p50": 1.8205935,
+      "p95": 4.353307999999999,
+      "p99": 65.9410345599997,
+      "max": 203.227226
+    },
+    "claim": null,
+    "background_heartbeat": {
+      "count": 180,
+      "min": 2.183592,
+      "p50": 2.8022095,
+      "p95": 56.46914494999999,
+      "p99": 112.19606099000012,
+      "max": 240.544978
+    }
+  },
+  "ops_ok": 10990,
+  "ops_error": 0,
+  "ops_unexpected_status": 0,
+  "error_rate": 0,
+  "dropped_iterations": 1
+}

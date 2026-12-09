@@ -1,0 +1,100 @@
+{
+  "seed": 20261208004605,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 2,
+  "steps": 5,
+  "stepMs": 538,
+  "ttlMs": 2000,
+  "hbMs": 400,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "pause",
+    "net"
+  ],
+  "proxy": {
+    "drop": 0.08,
+    "delay": 0.05,
+    "maxDelayMs": 3000,
+    "cut": 0.08,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 4000
+        }
+      ],
+      [
+        {
+          "at": "before-complete",
+          "step": 5,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 4000
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 4,
+          "action": "pause",
+          "ms": 6000
+        }
+      ],
+      [],
+      [
+        {
+          "at": "before-complete",
+          "step": 5,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 3872,
+      "kind": "stop",
+      "target": 1,
+      "ms": 5000
+    },
+    {
+      "atMs": 4525,
+      "kind": "stop",
+      "target": 1,
+      "ms": 5000
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    1000
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

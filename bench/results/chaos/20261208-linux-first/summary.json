@@ -1,0 +1,344 @@
+{
+  "shards": 11,
+  "env": {
+    "date": "2026-12-08T15:03:57.733Z",
+    "commit": "9deb54a30194d0ce47fb50b3cbb87d4668fd9e9c",
+    "dirty": false,
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cores": 4,
+    "ram_gb": 15.6,
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "x64",
+    "node": "v24.22.3",
+    "runner": "GitHub Actions (Linux ubuntu26, run 48088795977)",
+    "region": null,
+    "postgres": null,
+    "postgres_settings": null,
+    "command": "/home/runner/work/hennesey/hennesey/bench/chaos/run.ts --seeds bench/chaos/regressions.json --db postgres --concurrency 4 --out bench-out/regressions",
+    "db": "postgres",
+    "concurrency": 4,
+    "classes": [
+      "kill",
+      "pause",
+      "net",
+      "dup",
+      "skew",
+      "clock",
+      "unknown",
+      "db",
+      "dbrestart"
+    ],
+    "uncertain": "uncertain",
+    "sabotage": "none",
+    "default_ttl_share": 0.05,
+    "seeds": "bench/chaos/regressions.json"
+  },
+  "headline": {
+    "trials": 20009,
+    "trials_with_violations": 11,
+    "errored": 0,
+    "not_completed_by_deadline": 599,
+    "linearizable": {
+      "yes": 20005,
+      "no": 0,
+      "inconclusive": 4
+    },
+    "failure_rate_95": {
+      "interval": [
+        0.00027446545020296757,
+        0.0009834458746136865
+      ],
+      "method": "Clopper-Pearson exact 95%"
+    }
+  },
+  "known_limits_by_terminal_mode": {
+    "non-idempotent": {
+      "trials": 11897,
+      "with_zombie_window_duplicate": 74,
+      "rate_95": {
+        "interval": [
+          0.004887144818554146,
+          0.007802501340590295
+        ]
+      }
+    },
+    "fenced": {
+      "trials": 3999,
+      "with_zombie_window_duplicate": 0,
+      "rate_95": {
+        "upper": 0.0007488398278796549
+      }
+    },
+    "idempotent": {
+      "trials": 4113,
+      "with_zombie_window_duplicate": 0,
+      "rate_95": {
+        "upper": 0.0007280917960416078
+      }
+    }
+  },
+  "by_invariant": {
+    "4": 1,
+    "5": 10
+  },
+  "by_scenario": {
+    "mixed": {
+      "trials": 5849,
+      "violations": 0,
+      "not_completed": 216
+    },
+    "04-zombie": {
+      "trials": 5835,
+      "violations": 7,
+      "not_completed": 141
+    },
+    "01-worker-killed": {
+      "trials": 1955,
+      "violations": 0,
+      "not_completed": 58
+    },
+    "02-crash-window": {
+      "trials": 2247,
+      "violations": 0,
+      "not_completed": 58
+    },
+    "03-race": {
+      "trials": 4123,
+      "violations": 4,
+      "not_completed": 126
+    }
+  },
+  "by_fault_class": {
+    "db": {
+      "trials": 4019,
+      "violations": 0,
+      "not_completed": 85
+    },
+    "dbrestart": {
+      "trials": 4006,
+      "violations": 0,
+      "not_completed": 98
+    },
+    "pause": {
+      "trials": 3921,
+      "violations": 11,
+      "not_completed": 102
+    },
+    "dup": {
+      "trials": 3930,
+      "violations": 1,
+      "not_completed": 100
+    },
+    "net": {
+      "trials": 3919,
+      "violations": 4,
+      "not_completed": 558
+    },
+    "kill": {
+      "trials": 3961,
+      "violations": 0,
+      "not_completed": 109
+    },
+    "unknown": {
+      "trials": 3974,
+      "violations": 0,
+      "not_completed": 93
+    },
+    "clock": {
+      "trials": 3929,
+      "violations": 2,
+      "not_completed": 85
+    },
+    "skew": {
+      "trials": 4016,
+      "violations": 1,
+      "not_completed": 82
+    }
+  },
+  "by_mode": {
+    "non-idempotent": {
+      "trials": 11897,
+      "violations": 1,
+      "not_completed": 335
+    },
+    "fenced": {
+      "trials": 3999,
+      "violations": 10,
+      "not_completed": 139
+    },
+    "idempotent": {
+      "trials": 4113,
+      "violations": 0,
+      "not_completed": 125
+    }
+  },
+  "default_ttl": {
+    "short": {
+      "trials": 18969,
+      "violations": 11,
+      "not_completed": 555
+    },
+    "default 20 s": {
+      "trials": 1040,
+      "violations": 0,
+      "not_completed": 44
+    }
+  },
+  "faults_applied": {
+    "db-kill": 5319,
+    "sigstop": 2950,
+    "pause-in-process": 3584,
+    "net-duplicate": 56409,
+    "net-reorder": 42286,
+    "db-restart": 2686,
+    "partition": 1745,
+    "kill-harness": 3070,
+    "kill-in-process": 2099,
+    "net-partition": 88036,
+    "net-drop": 50264,
+    "net-delay": 166104,
+    "net-cut": 47116,
+    "terminal-answer-lost": 2571,
+    "clock-jump": 2652
+  },
+  "lease_ops_checked": 2259489,
+  "takeovers": 15090,
+  "unknown_outcomes_resolved_by_reconciler": 4108,
+  "flagged_unknown": 29,
+  "duration_ms": {
+    "p50": 4712,
+    "p95": 29619
+  },
+  "failing_seeds": [
+    {
+      "seed": 20261208004605,
+      "scenario": "04-zombie",
+      "classes": [
+        "pause",
+        "net"
+      ],
+      "invariants": [
+        4
+      ],
+      "first": "journal says charge-4 failed but the terminal charged it"
+    },
+    {
+      "seed": 20261208005030,
+      "scenario": "04-zombie",
+      "classes": [
+        "pause"
+      ],
+      "invariants": [
+        5
+      ],
+      "first": "2 charges for run-chaos-20261208005030-9h64o8:charge:3"
+    },
+    {
+      "seed": 20261208006956,
+      "scenario": "04-zombie",
+      "classes": [
+        "pause"
+      ],
+      "invariants": [
+        5
+      ],
+      "first": "2 charges for run-chaos-20261208006956-wf5c03:charge:2"
+    },
+    {
+      "seed": 20261208007046,
+      "scenario": "04-zombie",
+      "classes": [
+        "net",
+        "pause"
+      ],
+      "invariants": [
+        5
+      ],
+      "first": "2 charges for run-chaos-20261208007046-xeoexo:charge:1"
+    },
+    {
+      "seed": 20261208009771,
+      "scenario": "04-zombie",
+      "classes": [
+        "net",
+        "pause"
+      ],
+      "invariants": [
+        5
+      ],
+      "first": "2 charges for run-chaos-20261208009771-bzs64b:charge:4"
+    },
+    {
+      "seed": 20261208011487,
+      "scenario": "04-zombie",
+      "classes": [
+        "dup",
+        "pause",
+        "clock"
+      ],
+      "invariants": [
+        5
+      ],
+      "first": "2 charges for run-chaos-20261208011487-889x94:charge:3"
+    },
+    {
+      "seed": 20261208012019,
+      "scenario": "04-zombie",
+      "classes": [
+        "clock",
+        "pause"
+      ],
+      "invariants": [
+        5
+      ],
+      "first": "2 charges for run-chaos-20261208012019-16g3cj:charge:4"
+    },
+    {
+      "seed": 20261208016109,
+      "scenario": "03-race",
+      "classes": [
+        "pause"
+      ],
+      "invariants": [
+        5
+      ],
+      "first": "2 charges for run-chaos-20261208016109-e1z8m0:charge:4"
+    },
+    {
+      "seed": 20261208016941,
+      "scenario": "03-race",
+      "classes": [
+        "skew",
+        "pause"
+      ],
+      "invariants": [
+        5
+      ],
+      "first": "2 charges for run-chaos-20261208016941-g7o6to:charge:5"
+    },
+    {
+      "seed": 20261208018074,
+      "scenario": "03-race",
+      "classes": [
+        "net",
+        "pause"
+      ],
+      "invariants": [
+        5
+      ],
+      "first": "2 charges for run-chaos-20261208018074-utehyu:charge:4"
+    },
+    {
+      "seed": 20261208019945,
+      "scenario": "03-race",
+      "classes": [
+        "pause"
+      ],
+      "invariants": [
+        5
+      ],
+      "first": "2 charges for run-chaos-20261208019945-7jtq0g:charge:5"
+    }
+  ]
+}

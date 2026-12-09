@@ -1,0 +1,157 @@
+{
+  "seed": 424243,
+  "family": "job",
+  "scenario": "03-race",
+  "workers": 4,
+  "steps": 2,
+  "stepMs": 360,
+  "ttlMs": 900,
+  "hbMs": 300,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "kill",
+    "net",
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0.08,
+    "delay": 0.15,
+    "maxDelayMs": 1350,
+    "cut": 0.08,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 810
+        }
+      ],
+      [],
+      [],
+      []
+    ],
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 2,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "before-file",
+          "step": 1,
+          "action": "pause",
+          "ms": 2700
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 2700
+        }
+      ],
+      [
+        {
+          "at": "before-file",
+          "step": 1,
+          "action": "kill"
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [],
+      [
+        {
+          "at": "after-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 810
+        }
+      ],
+      [
+        {
+          "at": "in-charge",
+          "step": 1,
+          "action": "kill"
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 2700
+        }
+      ],
+      [
+        {
+          "at": "before-complete",
+          "step": 2,
+          "action": "pause",
+          "ms": 270
+        }
+      ],
+      [],
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 1080
+        }
+      ]
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 1549,
+      "kind": "partition",
+      "ms": 900
+    },
+    {
+      "atMs": 1933,
+      "kind": "kill",
+      "target": 3
+    },
+    {
+      "atMs": 2772,
+      "kind": "kill",
+      "target": 1
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    450
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

@@ -1,0 +1,99 @@
+{
+  "seed": 20261208007046,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 3,
+  "steps": 3,
+  "stepMs": 248,
+  "ttlMs": 600,
+  "hbMs": 120,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "fenced",
+  "uncertain": "uncertain",
+  "classes": [
+    "net",
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0.03,
+    "delay": 0.15,
+    "maxDelayMs": 480,
+    "cut": 0.01,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 720
+        }
+      ],
+      [
+        {
+          "at": "in-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 540
+        }
+      ],
+      [],
+      []
+    ],
+    [
+      [],
+      [],
+      [
+        {
+          "at": "after-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 720
+        }
+      ],
+      []
+    ],
+    [
+      [],
+      [
+        {
+          "at": "before-file",
+          "step": 3,
+          "action": "pause",
+          "ms": 720
+        }
+      ],
+      [],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 759,
+      "kind": "stop",
+      "target": 1,
+      "ms": 300
+    },
+    {
+      "atMs": 2238,
+      "kind": "partition",
+      "ms": 600
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    300
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

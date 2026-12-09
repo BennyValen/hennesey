@@ -1,0 +1,66 @@
+[
+ {
+  "entry_id": "jrn_01m9bgd0hbk2p3rn69k5jefb72",
+  "name": "charge-1",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424281-r2a5yc:charge:1",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bgd13r4mgjptz2g9n4exan",
+  "name": "write step-1.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424281-r2a5yc:file:1",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bgd13zmjxrjs5vdv9ysz4h",
+  "name": "charge-2",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424281-r2a5yc:charge:2",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bgd1nk66bawr9mv0ge44vd",
+  "name": "write step-2.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424281-r2a5yc:file:2",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bgd1nrmck1pj2nx7aqpj8x",
+  "name": "charge-3",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424281-r2a5yc:charge:3",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bgd51b86txb4eka3tbyxbp",
+  "name": "write step-3.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424281-r2a5yc:file:3",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bgd5qdwx5mew9q7r41rdsg",
+  "name": "charge-4",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424281-r2a5yc:charge:4",
+  "resolved_by": "executor",
+  "attempts": 1
+ },
+ {
+  "entry_id": "jrn_01m9bgd693ms59w5cpt6z2ffar",
+  "name": "write step-4.txt",
+  "state": "confirmed",
+  "idempotency_key": "run-chaos-424281-r2a5yc:file:4",
+  "resolved_by": "executor",
+  "attempts": 1
+ }
+]

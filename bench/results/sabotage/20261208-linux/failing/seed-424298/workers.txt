@@ -1,0 +1,22 @@
+--- w0 life 1
+START w0 life 1
+OWNER w0 version 3
+DONE
+--- w1 life 1
+START w1 life 1
+OWNER w1 version 1
+PAUSE 2700
+stderr: !!! HENNESEY: LEASE LOST for run run-chaos-424298-ba2ddy on sandbox sbx_01m9bge57md4e5ftf8ch6jwmz3 (worker w1).
+!!! Lease is released; worker w0 must stop acting on sandbox sbx_01m9bge57md4e5ftf8ch6jwmz3
+!!! This worker must stop acting now; every further call will throw LeaseLost.
+LOST w1
+DONE
+--- w2 life 1
+START w2 life 1
+DONE
+--- w3 life 1
+START w3 life 1
+DONE
+--- w4 life 1
+START w4 life 1
+DONE

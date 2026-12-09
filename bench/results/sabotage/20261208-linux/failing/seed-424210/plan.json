@@ -1,0 +1,78 @@
+{
+  "seed": 424210,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 3,
+  "steps": 3,
+  "stepMs": 1109,
+  "ttlMs": 2000,
+  "hbMs": 500,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "non-idempotent",
+  "uncertain": "uncertain",
+  "classes": [
+    "net",
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0.01,
+    "delay": 0.05,
+    "maxDelayMs": 3000,
+    "cut": 0.08,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [],
+      [],
+      [],
+      []
+    ],
+    [
+      [],
+      [],
+      [],
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 2400
+        }
+      ]
+    ],
+    [
+      [],
+      [],
+      [],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 718,
+      "kind": "partition",
+      "ms": 2000
+    },
+    {
+      "atMs": 3115,
+      "kind": "stop",
+      "target": 0,
+      "ms": 2400
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    1000
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

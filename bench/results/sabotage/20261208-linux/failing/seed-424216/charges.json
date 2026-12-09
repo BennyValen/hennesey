@@ -1,0 +1,20 @@
+[
+ {
+  "id": "ch_1",
+  "ref": "run-chaos-424216-w2lmk9:charge:1",
+  "key": "run-chaos-424216-w2lmk9:charge:1",
+  "amount": 100,
+  "worker": "w0",
+  "fence": 1,
+  "at": 1796756228208.3477
+ },
+ {
+  "id": "ch_2",
+  "ref": "run-chaos-424216-w2lmk9:charge:2",
+  "key": "run-chaos-424216-w2lmk9:charge:2",
+  "amount": 200,
+  "worker": "w0",
+  "fence": 4,
+  "at": 1796756229642.7349
+ }
+]

@@ -1,0 +1,29 @@
+{
+  "suite": "hot",
+  "contenders_per_s": 1000,
+  "warmup_s": 30,
+  "duration_s": 180,
+  "latency_ms": {
+    "conflict": {
+      "count": 180002,
+      "min": 0.719119,
+      "p50": 0.9223779999999999,
+      "p95": 1.4079284999999995,
+      "p99": 8.480473569999932,
+      "max": 94.719982
+    },
+    "holder_heartbeat": {
+      "count": 360,
+      "min": 1.203201,
+      "p50": 1.71896,
+      "p95": 2.25497835,
+      "p99": 7.315012960000037,
+      "max": 74.923638
+    }
+  },
+  "refused_ok": 180002,
+  "wrong_winners": 0,
+  "ops_error": 0,
+  "error_rate": 0,
+  "dropped_iterations": 0
+}

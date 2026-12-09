@@ -1,0 +1,104 @@
+{
+  "seed": 424239,
+  "scenario": "04-zombie",
+  "classes": [
+    "pause"
+  ],
+  "mode": "fenced",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": true,
+  "linearizable": "no",
+  "violations": [
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal/jrn_01m9bga5zanns4e6ndfa6zrr02/outcome from w0 (epoch 1) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w0.1.5",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal/jrn_01m9bga5zanns4e6ndfa6zrr02/outcome",
+          "body": {
+            "state": "confirmed",
+            "outcome": {
+              "id": "ch_1",
+              "ref": "run-chaos-424239-8e0g2i:charge:1",
+              "key": "run-chaos-424239-8e0g2i:charge:1",
+              "amount": 100,
+              "worker": "w0",
+              "fence": 1,
+              "at": 1796756281367.4468
+            },
+            "error": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bga5y961evshxy2cht4pk9",
+            "worker": "w0",
+            "version": 1
+          },
+          "inv": 1796756286349.371,
+          "ret": 1796756286353.786,
+          "status": 200,
+          "out": {
+            "entry_id": "jrn_01m9bga5zanns4e6ndfa6zrr02",
+            "state": "confirmed",
+            "key": "run-chaos-424239-8e0g2i:charge:1",
+            "attempts": 1,
+            "existing": null,
+            "retry": null
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bga5y961evshxy2cht4pk9",
+          "leaseOrder": 0,
+          "osv": 1,
+          "worker": "w0",
+          "start": 1796756281290,
+          "end": 1796756283293,
+          "endEvent": "expired"
+        },
+        "end": 1796756283293
+      }
+    },
+    {
+      "invariant": 8,
+      "message": "lease operations are not linearizable",
+      "detail": {
+        "stuck": [
+          {
+            "id": "w0.1.4#1",
+            "kind": "heartbeat",
+            "worker": "w0",
+            "status": 200,
+            "out": {
+              "lease_id": "lse_01m9bga5y961evshxy2cht4pk9",
+              "sandbox_id": "sbx_01m9bga5hs24hbqbs6ghz6j8cj",
+              "state": "active",
+              "version": 11,
+              "osv": 3,
+              "ttl_ms": 2000,
+              "worker": "w1",
+              "acquired_at": 1796756283294,
+              "expires_at": 1796756288350,
+              "previous_owner": null
+            },
+            "why": "heartbeat accepted for w0 v1 but the model has w1 (epoch 3, state active, expires 1796756288184, at 1796756286350)"
+          }
+        ],
+        "explained": 90
+      }
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 6310,
+  "faults": {
+    "sigstop": 2
+  },
+  "epochs": 2,
+  "workersSpawned": 4,
+  "unknownResolved": 1,
+  "flaggedUnknown": 0,
+  "leaseOps": 100
+}

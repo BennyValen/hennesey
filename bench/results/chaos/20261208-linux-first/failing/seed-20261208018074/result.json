@@ -1,0 +1,53 @@
+{
+  "seed": 20261208018074,
+  "scenario": "03-race",
+  "classes": [
+    "net",
+    "pause"
+  ],
+  "mode": "fenced",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": true,
+  "linearizable": "yes",
+  "violations": [
+    {
+      "invariant": 5,
+      "message": "2 charges for run-chaos-20261208018074-utehyu:charge:4",
+      "detail": [
+        {
+          "id": "ch_4",
+          "ref": "run-chaos-20261208018074-utehyu:charge:4",
+          "key": "run-chaos-20261208018074-utehyu:charge:4",
+          "amount": 400,
+          "worker": "w3",
+          "fence": 26,
+          "at": 1796746452617.3042
+        },
+        {
+          "id": "ch_5",
+          "ref": "run-chaos-20261208018074-utehyu:charge:4",
+          "key": "run-chaos-20261208018074-utehyu:charge:4",
+          "amount": 400,
+          "worker": "w4",
+          "fence": 33,
+          "at": 1796746453391.6238
+        }
+      ]
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 15353,
+  "faults": {
+    "sigstop": 2,
+    "pause-in-process": 4,
+    "net-delay": 58,
+    "net-drop": 42,
+    "net-cut": 95
+  },
+  "epochs": 5,
+  "workersSpawned": 6,
+  "unknownResolved": 0,
+  "flaggedUnknown": 0,
+  "leaseOps": 498
+}

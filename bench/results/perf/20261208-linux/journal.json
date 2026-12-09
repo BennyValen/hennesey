@@ -1,0 +1,41 @@
+{
+  "500ms": {
+    "tool_ms": 500,
+    "reps": 40,
+    "overhead_ms": {
+      "n": 40,
+      "p50": 7.8,
+      "p95": 9.9,
+      "p99": 14.3,
+      "max": 14.3,
+      "mean": 8.1
+    },
+    "overhead_pct_of_tool_p50": 1.6
+  },
+  "2000ms": {
+    "tool_ms": 2000,
+    "reps": 20,
+    "overhead_ms": {
+      "n": 20,
+      "p50": 8.2,
+      "p95": 9.4,
+      "p99": 15.4,
+      "max": 15.4,
+      "mean": 8.6
+    },
+    "overhead_pct_of_tool_p50": 0.4
+  },
+  "10000ms": {
+    "tool_ms": 10000,
+    "reps": 6,
+    "overhead_ms": {
+      "n": 6,
+      "p50": 7.7,
+      "p95": 13.7,
+      "p99": 13.7,
+      "max": 13.7,
+      "mean": 8.7
+    },
+    "overhead_pct_of_tool_p50": 0.1
+  }
+}

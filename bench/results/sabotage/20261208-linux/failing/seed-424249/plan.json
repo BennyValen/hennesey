@@ -1,0 +1,139 @@
+{
+  "seed": 424249,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 4,
+  "steps": 6,
+  "stepMs": 168,
+  "ttlMs": 2000,
+  "hbMs": 400,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "fenced",
+  "uncertain": "uncertain",
+  "classes": [
+    "net",
+    "kill",
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0.08,
+    "delay": 0.15,
+    "maxDelayMs": 3000,
+    "cut": 0.08,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [],
+      [],
+      [
+        {
+          "at": "before-file",
+          "step": 5,
+          "action": "pause",
+          "ms": 6000
+        }
+      ],
+      [
+        {
+          "at": "after-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 600
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "before-charge",
+          "step": 5,
+          "action": "pause",
+          "ms": 2400
+        }
+      ],
+      [],
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "kill"
+        }
+      ],
+      [
+        {
+          "at": "before-complete",
+          "step": 6,
+          "action": "pause",
+          "ms": 4000
+        }
+      ]
+    ],
+    [
+      [],
+      [],
+      [],
+      [
+        {
+          "at": "in-charge",
+          "step": 1,
+          "action": "pause",
+          "ms": 4000
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "kill"
+        }
+      ],
+      [],
+      [
+        {
+          "at": "after-charge",
+          "step": 1,
+          "action": "kill"
+        },
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "kill"
+        }
+      ]
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [
+    {
+      "atMs": 4478,
+      "kind": "stop",
+      "target": 1,
+      "ms": 1000
+    }
+  ],
+  "restartDelayMs": [
+    50,
+    1000
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

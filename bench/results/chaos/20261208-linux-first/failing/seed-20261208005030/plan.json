@@ -1,0 +1,135 @@
+{
+  "seed": 20261208005030,
+  "family": "job",
+  "scenario": "04-zombie",
+  "workers": 4,
+  "steps": 5,
+  "stepMs": 485,
+  "ttlMs": 600,
+  "hbMs": 120,
+  "graceMs": 8000,
+  "defaultTtl": false,
+  "mode": "fenced",
+  "uncertain": "uncertain",
+  "classes": [
+    "pause"
+  ],
+  "proxy": {
+    "drop": 0,
+    "delay": 0,
+    "maxDelayMs": 0,
+    "cut": 0,
+    "duplicate": 0,
+    "reorder": 0
+  },
+  "terminalLoss": 0,
+  "workerFaults": [
+    [
+      [
+        {
+          "at": "in-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 720
+        }
+      ],
+      [],
+      [],
+      [
+        {
+          "at": "in-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 540
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 1200
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 180
+        }
+      ],
+      [],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 540
+        }
+      ]
+    ],
+    [
+      [],
+      [],
+      [
+        {
+          "at": "before-charge",
+          "step": 5,
+          "action": "pause",
+          "ms": 1800
+        }
+      ],
+      [
+        {
+          "at": "after-acquire",
+          "step": 0,
+          "action": "pause",
+          "ms": 720
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "at": "before-charge",
+          "step": 4,
+          "action": "pause",
+          "ms": 1200
+        }
+      ],
+      [
+        {
+          "at": "after-charge",
+          "step": 2,
+          "action": "pause",
+          "ms": 1200
+        }
+      ],
+      [
+        {
+          "at": "before-charge",
+          "step": 3,
+          "action": "pause",
+          "ms": 540
+        }
+      ],
+      []
+    ]
+  ],
+  "skews": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "harness": [],
+  "restartDelayMs": [
+    50,
+    300
+  ],
+  "maxLives": 4,
+  "deadlineMs": 30000
+}

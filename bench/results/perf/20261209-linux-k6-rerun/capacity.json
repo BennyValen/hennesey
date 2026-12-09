@@ -1,0 +1,35 @@
+{
+  "active_leases": 1000,
+  "rows": [
+    {
+      "measured_rate": 50,
+      "total_ops_per_s": 250,
+      "worst_p99_ms": 10.188524359999985,
+      "error_rate": 0,
+      "dropped_iterations": 0
+    },
+    {
+      "measured_rate": 100,
+      "total_ops_per_s": 400,
+      "worst_p99_ms": 4.378549230000003,
+      "error_rate": 0,
+      "dropped_iterations": 0
+    },
+    {
+      "measured_rate": 200,
+      "total_ops_per_s": 700,
+      "worst_p99_ms": 13.558414,
+      "error_rate": 0,
+      "dropped_iterations": 0
+    },
+    {
+      "measured_rate": 400,
+      "total_ops_per_s": 1301,
+      "worst_p99_ms": 55.88152611999995,
+      "error_rate": 0,
+      "dropped_iterations": 0
+    }
+  ],
+  "first_rate_over_goal": 400,
+  "goal": "p99 <= 50 ms and error rate <= 0.1 %"
+}

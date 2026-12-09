@@ -1,0 +1,82 @@
+{
+  "seed": 424257,
+  "scenario": "03-race",
+  "classes": [
+    "pause",
+    "net",
+    "kill"
+  ],
+  "mode": "non-idempotent",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": true,
+  "linearizable": "yes",
+  "violations": [
+    {
+      "invariant": 3,
+      "message": "POST /v1/journal from w0 (epoch 17) accepted after the epoch ended",
+      "detail": {
+        "forward": {
+          "op": "w0.1.58",
+          "n": 1,
+          "method": "POST",
+          "path": "/v1/journal",
+          "body": {
+            "run_id": "run-chaos-424257-dcfal5",
+            "name": "charge-3",
+            "effect_type": "card",
+            "params": {
+              "ref": "run-chaos-424257-dcfal5:charge:3",
+              "amount": 300
+            },
+            "idempotency_key": "run-chaos-424257-dcfal5:charge:3",
+            "compensable": false,
+            "irreversible": false,
+            "approval_id": null
+          },
+          "fence": {
+            "lease_id": "lse_01m9bgbek7ptt5n21estrc7hk3",
+            "worker": "w0",
+            "version": 24
+          },
+          "inv": 1796756335644.146,
+          "ret": 1796756335645.7764,
+          "status": 201,
+          "out": {
+            "entry_id": "jrn_01m9bgbj3b931y164v8g9cfenc",
+            "state": "confirmed",
+            "key": "run-chaos-424257-dcfal5:charge:3",
+            "attempts": 1,
+            "existing": true,
+            "retry": false
+          },
+          "hidden": false
+        },
+        "epoch": {
+          "lease": "lse_01m9bgbek7ptt5n21estrc7hk3",
+          "leaseOrder": 0,
+          "osv": 17,
+          "worker": "w0",
+          "start": 1796756331369,
+          "end": 1796756335563,
+          "endEvent": "expired"
+        },
+        "end": 1796756335563
+      }
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 25233,
+  "faults": {
+    "kill-harness": 1,
+    "kill-in-process": 2,
+    "net-delay": 211,
+    "net-cut": 10,
+    "net-drop": 21
+  },
+  "epochs": 6,
+  "workersSpawned": 9,
+  "unknownResolved": 1,
+  "flaggedUnknown": 0,
+  "leaseOps": 325
+}

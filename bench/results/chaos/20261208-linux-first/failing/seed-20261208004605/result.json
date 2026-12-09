@@ -1,0 +1,54 @@
+{
+  "seed": 20261208004605,
+  "scenario": "04-zombie",
+  "classes": [
+    "pause",
+    "net"
+  ],
+  "mode": "non-idempotent",
+  "defaultTtl": false,
+  "ok": false,
+  "completed": false,
+  "linearizable": "yes",
+  "violations": [
+    {
+      "invariant": 4,
+      "message": "journal says charge-4 failed but the terminal charged it",
+      "detail": {
+        "entry": {
+          "entry_id": "jrn_01m9b3vf9qzcbnh037eqvp33yx",
+          "name": "charge-4",
+          "state": "failed",
+          "idempotency_key": "run-chaos-20261208004605-wkoynb:charge:4",
+          "resolved_by": "reconciler",
+          "attempts": 1
+        },
+        "charges": [
+          {
+            "id": "ch_4",
+            "ref": "run-chaos-20261208004605-wkoynb:charge:4",
+            "key": "run-chaos-20261208004605-wkoynb:charge:4",
+            "amount": 400,
+            "worker": "w1",
+            "fence": 25,
+            "at": 1796743222443.5908
+          }
+        ]
+      }
+    }
+  ],
+  "knownLimits": [],
+  "durationMs": 31929,
+  "faults": {
+    "sigstop": 2,
+    "pause-in-process": 4,
+    "net-delay": 19,
+    "net-cut": 33,
+    "net-drop": 26
+  },
+  "epochs": 7,
+  "workersSpawned": 2,
+  "unknownResolved": 1,
+  "flaggedUnknown": 0,
+  "leaseOps": 138
+}

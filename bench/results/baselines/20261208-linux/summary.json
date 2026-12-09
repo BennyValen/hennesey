@@ -1,0 +1,2793 @@
+{
+  "env": {
+    "date": "2026-12-08T18:56:46.863Z",
+    "commit": "d7ca2d0230213c5e3a02d76b0d8860030d0954dc",
+    "dirty": false,
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cores": 4,
+    "ram_gb": 15.6,
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "x64",
+    "node": "v24.22.3",
+    "runner": "GitHub Actions (Linux ubuntu26, run 48136114347)",
+    "region": null,
+    "postgres": null,
+    "postgres_settings": null,
+    "command": "/home/runner/work/hennesey/hennesey/bench/baselines/run.ts --trials 20 --concurrency 3 --out bench-out/baselines"
+  },
+  "skipped": {},
+  "cells": {
+    "hennesey|killed|idempotent": {
+      "impl": "hennesey",
+      "scenario": "killed",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2032,
+        "p95": 2519,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "hennesey|killed|lookup": {
+      "impl": "hennesey",
+      "scenario": "killed",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2036,
+        "p95": 2543,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "hennesey|killed|none": {
+      "impl": "hennesey",
+      "scenario": "killed",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 10,
+      "needs_human": 10,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2095,
+        "p95": 2574,
+        "n": 10
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "hennesey|crash-window|idempotent": {
+      "impl": "hennesey",
+      "scenario": "crash-window",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2195,
+        "p95": 2649,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "hennesey|crash-window|lookup": {
+      "impl": "hennesey",
+      "scenario": "crash-window",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2198,
+        "p95": 2656,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "hennesey|crash-window|none": {
+      "impl": "hennesey",
+      "scenario": "crash-window",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 0,
+      "needs_human": 20,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "hennesey|race|idempotent": {
+      "impl": "hennesey",
+      "scenario": "race",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 16,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "hennesey|race|lookup": {
+      "impl": "hennesey",
+      "scenario": "race",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 19,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "hennesey|race|none": {
+      "impl": "hennesey",
+      "scenario": "race",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 17,
+      "needs_human": 3,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 14,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "hennesey|zombie|idempotent": {
+      "impl": "hennesey",
+      "scenario": "zombie",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 3,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.03207093718546383,
+          0.37892682654531373
+        ]
+      },
+      "zombie_actions_total": 3,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2484,
+        "p95": 2809,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "hennesey|zombie|lookup": {
+      "impl": "hennesey",
+      "scenario": "zombie",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 3,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.03207093718546383,
+          0.37892682654531373
+        ]
+      },
+      "zombie_actions_total": 3,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2594,
+        "p95": 2802,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "hennesey|zombie|none": {
+      "impl": "hennesey",
+      "scenario": "zombie",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 10,
+      "needs_human": 10,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 3,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.03207093718546383,
+          0.37892682654531373
+        ]
+      },
+      "zombie_actions_total": 3,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2605,
+        "p95": 2777,
+        "n": 10
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "temporal|killed|idempotent": {
+      "impl": "temporal",
+      "scenario": "killed",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2937,
+        "p95": 3038,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "temporal|killed|lookup": {
+      "impl": "temporal",
+      "scenario": "killed",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2999,
+        "p95": 3038,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "temporal|killed|none": {
+      "impl": "temporal",
+      "scenario": "killed",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2936,
+        "p95": 3041,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "temporal|crash-window|idempotent": {
+      "impl": "temporal",
+      "scenario": "crash-window",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 5947,
+        "p95": 6199,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "temporal|crash-window|lookup": {
+      "impl": "temporal",
+      "scenario": "crash-window",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 5864,
+        "p95": 6071,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "temporal|crash-window|none": {
+      "impl": "temporal",
+      "scenario": "crash-window",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 20,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "duplicate_charges_total": 20,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2856,
+        "p95": 3038,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 20,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "temporal|race|idempotent": {
+      "impl": "temporal",
+      "scenario": "race",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "temporal|race|lookup": {
+      "impl": "temporal",
+      "scenario": "race",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 1,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.0012650894979498051,
+          0.24873276277202766
+        ]
+      },
+      "zombie_actions_total": 1,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 1,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "temporal|race|none": {
+      "impl": "temporal",
+      "scenario": "race",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "temporal|zombie|idempotent": {
+      "impl": "temporal",
+      "scenario": "zombie",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 3,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.03207093718546383,
+          0.37892682654531373
+        ]
+      },
+      "zombie_actions_total": 6,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 4979,
+        "p95": 5151,
+        "n": 3
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 1
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 1
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 1
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "temporal|zombie|lookup": {
+      "impl": "temporal",
+      "scenario": "zombie",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 3,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.03207093718546383,
+          0.37892682654531373
+        ]
+      },
+      "duplicate_charges_total": 3,
+      "trials_with_zombie_actions": 5,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.08657146910143448,
+          0.491045871707957
+        ]
+      },
+      "zombie_actions_total": 16,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 5334,
+        "p95": 6010,
+        "n": 5
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 1,
+          "with_zombie_actions": 3
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 2,
+          "with_zombie_actions": 1
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 1
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "temporal|zombie|none": {
+      "impl": "temporal",
+      "scenario": "zombie",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 17,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.6210731734546859,
+          0.9679290628145361
+        ]
+      },
+      "duplicate_charges_total": 23,
+      "trials_with_zombie_actions": 10,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.27195784956079216,
+          0.7280421504392078
+        ]
+      },
+      "zombie_actions_total": 38,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 5734,
+        "p95": 6046,
+        "n": 10
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 7,
+          "with_zombie_actions": 4
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 7,
+          "with_zombie_actions": 3
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 2
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 3,
+          "with_zombie_actions": 1
+        }
+      }
+    },
+    "pg-lease|killed|idempotent": {
+      "impl": "pg-lease",
+      "scenario": "killed",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1836,
+        "p95": 2093,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "pg-lease|killed|lookup": {
+      "impl": "pg-lease",
+      "scenario": "killed",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1871,
+        "p95": 2065,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "pg-lease|killed|none": {
+      "impl": "pg-lease",
+      "scenario": "killed",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1847,
+        "p95": 2054,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "pg-lease|crash-window|idempotent": {
+      "impl": "pg-lease",
+      "scenario": "crash-window",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1922,
+        "p95": 2212,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "pg-lease|crash-window|lookup": {
+      "impl": "pg-lease",
+      "scenario": "crash-window",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1914,
+        "p95": 2222,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "pg-lease|crash-window|none": {
+      "impl": "pg-lease",
+      "scenario": "crash-window",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 20,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "duplicate_charges_total": 20,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1748,
+        "p95": 2184,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 20,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "pg-lease|race|idempotent": {
+      "impl": "pg-lease",
+      "scenario": "race",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "pg-lease|race|lookup": {
+      "impl": "pg-lease",
+      "scenario": "race",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "pg-lease|race|none": {
+      "impl": "pg-lease",
+      "scenario": "race",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "pg-lease|zombie|idempotent": {
+      "impl": "pg-lease",
+      "scenario": "zombie",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 3,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.03207093718546383,
+          0.37892682654531373
+        ]
+      },
+      "zombie_actions_total": 3,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2207,
+        "p95": 2363,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "pg-lease|zombie|lookup": {
+      "impl": "pg-lease",
+      "scenario": "zombie",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 3,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.03207093718546383,
+          0.37892682654531373
+        ]
+      },
+      "zombie_actions_total": 3,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2208,
+        "p95": 2360,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "pg-lease|zombie|none": {
+      "impl": "pg-lease",
+      "scenario": "zombie",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 10,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.27195784956079216,
+          0.7280421504392078
+        ]
+      },
+      "duplicate_charges_total": 10,
+      "trials_with_zombie_actions": 8,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.1911900607253072,
+          0.6394574126925101
+        ]
+      },
+      "zombie_actions_total": 8,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2197,
+        "p95": 2226,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 7,
+          "with_zombie_actions": 5
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 3,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-nofence|killed|idempotent": {
+      "impl": "redis-nofence",
+      "scenario": "killed",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1866,
+        "p95": 2119,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-nofence|killed|lookup": {
+      "impl": "redis-nofence",
+      "scenario": "killed",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1841,
+        "p95": 2134,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-nofence|killed|none": {
+      "impl": "redis-nofence",
+      "scenario": "killed",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1920,
+        "p95": 2121,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-nofence|crash-window|idempotent": {
+      "impl": "redis-nofence",
+      "scenario": "crash-window",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1917,
+        "p95": 2218,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-nofence|crash-window|lookup": {
+      "impl": "redis-nofence",
+      "scenario": "crash-window",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1898,
+        "p95": 2201,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-nofence|crash-window|none": {
+      "impl": "redis-nofence",
+      "scenario": "crash-window",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 20,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "duplicate_charges_total": 20,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1737,
+        "p95": 2428,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 20,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-nofence|race|idempotent": {
+      "impl": "redis-nofence",
+      "scenario": "race",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "redis-nofence|race|lookup": {
+      "impl": "redis-nofence",
+      "scenario": "race",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "redis-nofence|race|none": {
+      "impl": "redis-nofence",
+      "scenario": "race",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "redis-nofence|zombie|idempotent": {
+      "impl": "redis-nofence",
+      "scenario": "zombie",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 3,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.03207093718546383,
+          0.37892682654531373
+        ]
+      },
+      "zombie_actions_total": 3,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2382,
+        "p95": 2528,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-nofence|zombie|lookup": {
+      "impl": "redis-nofence",
+      "scenario": "zombie",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 3,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.03207093718546383,
+          0.37892682654531373
+        ]
+      },
+      "zombie_actions_total": 3,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2320,
+        "p95": 2468,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-nofence|zombie|none": {
+      "impl": "redis-nofence",
+      "scenario": "zombie",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 10,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.27195784956079216,
+          0.7280421504392078
+        ]
+      },
+      "duplicate_charges_total": 10,
+      "trials_with_zombie_actions": 8,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.1911900607253072,
+          0.6394574126925101
+        ]
+      },
+      "zombie_actions_total": 8,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2304,
+        "p95": 2342,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 7,
+          "with_zombie_actions": 5
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 3,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-fence|killed|idempotent": {
+      "impl": "redis-fence",
+      "scenario": "killed",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1840,
+        "p95": 2075,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-fence|killed|lookup": {
+      "impl": "redis-fence",
+      "scenario": "killed",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1827,
+        "p95": 2128,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-fence|killed|none": {
+      "impl": "redis-fence",
+      "scenario": "killed",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1922,
+        "p95": 2122,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-fence|crash-window|idempotent": {
+      "impl": "redis-fence",
+      "scenario": "crash-window",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1915,
+        "p95": 2193,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-fence|crash-window|lookup": {
+      "impl": "redis-fence",
+      "scenario": "crash-window",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1939,
+        "p95": 2211,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-fence|crash-window|none": {
+      "impl": "redis-fence",
+      "scenario": "crash-window",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 20,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "duplicate_charges_total": 20,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 1789,
+        "p95": 2138,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 20,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-fence|race|idempotent": {
+      "impl": "redis-fence",
+      "scenario": "race",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "redis-fence|race|lookup": {
+      "impl": "redis-fence",
+      "scenario": "race",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "redis-fence|race|none": {
+      "impl": "redis-fence",
+      "scenario": "race",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 0,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "redis-fence|zombie|idempotent": {
+      "impl": "redis-fence",
+      "scenario": "zombie",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 3,
+      "recovery_ms": {
+        "p50": 2354,
+        "p95": 2507,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-fence|zombie|lookup": {
+      "impl": "redis-fence",
+      "scenario": "zombie",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 3,
+      "recovery_ms": {
+        "p50": 2324,
+        "p95": 2466,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "redis-fence|zombie|none": {
+      "impl": "redis-fence",
+      "scenario": "zombie",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 10,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.27195784956079216,
+          0.7280421504392078
+        ]
+      },
+      "duplicate_charges_total": 10,
+      "trials_with_zombie_actions": 5,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.08657146910143448,
+          0.491045871707957
+        ]
+      },
+      "zombie_actions_total": 5,
+      "refused_stale_writes": 3,
+      "recovery_ms": {
+        "p50": 2302,
+        "p95": 2351,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 7,
+          "with_zombie_actions": 5
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 3,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "retry|killed|idempotent": {
+      "impl": "retry",
+      "scenario": "killed",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 294,
+        "p95": 314,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "retry|killed|lookup": {
+      "impl": "retry",
+      "scenario": "killed",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 18,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.6830172859809183,
+          0.9876514728297052
+        ]
+      },
+      "duplicate_charges_total": 39,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 143,
+        "p95": 153,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 8,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 3,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 7,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "retry|killed|none": {
+      "impl": "retry",
+      "scenario": "killed",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 18,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.6830172859809183,
+          0.9876514728297052
+        ]
+      },
+      "duplicate_charges_total": 39,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 139,
+        "p95": 172,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 10,
+          "with_duplicates": 8,
+          "with_zombie_actions": 0
+        },
+        "after-write": {
+          "trials": 3,
+          "with_duplicates": 3,
+          "with_zombie_actions": 0
+        },
+        "before-write": {
+          "trials": 7,
+          "with_duplicates": 7,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "retry|crash-window|idempotent": {
+      "impl": "retry",
+      "scenario": "crash-window",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 304,
+        "p95": 326,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 0,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "retry|crash-window|lookup": {
+      "impl": "retry",
+      "scenario": "crash-window",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 20,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "duplicate_charges_total": 49,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 146,
+        "p95": 160,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 20,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "retry|crash-window|none": {
+      "impl": "retry",
+      "scenario": "crash-window",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 20,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "duplicate_charges_total": 49,
+      "trials_with_zombie_actions": 0,
+      "zombie_action_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "zombie_actions_total": 0,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 142,
+        "p95": 155,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "after-charge": {
+          "trials": 20,
+          "with_duplicates": 20,
+          "with_zombie_actions": 0
+        }
+      }
+    },
+    "retry|race|idempotent": {
+      "impl": "retry",
+      "scenario": "race",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 20,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "zombie_actions_total": 1097,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 20,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "retry|race|lookup": {
+      "impl": "retry",
+      "scenario": "race",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 20,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "duplicate_charges_total": 1422,
+      "trials_with_zombie_actions": 20,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "zombie_actions_total": 2395,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 20,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "retry|race|none": {
+      "impl": "retry",
+      "scenario": "race",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 20,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "duplicate_charges_total": 1394,
+      "trials_with_zombie_actions": 20,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "zombie_actions_total": 2317,
+      "refused_stale_writes": 0,
+      "trials_with_two_acting_workers": 20,
+      "recovery_ms": null,
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {}
+    },
+    "retry|zombie|idempotent": {
+      "impl": "retry",
+      "scenario": "zombie",
+      "mode": "idempotent",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 0,
+      "duplicate_charge_rate": {
+        "upper_95": 0.13910834066826516
+      },
+      "duplicate_charges_total": 0,
+      "trials_with_zombie_actions": 17,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.6210731734546859,
+          0.9679290628145361
+        ]
+      },
+      "zombie_actions_total": 39,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2313,
+        "p95": 2339,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 5
+        },
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 0,
+          "with_zombie_actions": 6
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 0,
+          "with_zombie_actions": 3
+        }
+      }
+    },
+    "retry|zombie|lookup": {
+      "impl": "retry",
+      "scenario": "zombie",
+      "mode": "lookup",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 20,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "duplicate_charges_total": 80,
+      "trials_with_zombie_actions": 17,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.6210731734546859,
+          0.9679290628145361
+        ]
+      },
+      "zombie_actions_total": 72,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2128,
+        "p95": 2142,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 7,
+          "with_zombie_actions": 6
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 7,
+          "with_zombie_actions": 5
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 3,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 3,
+          "with_zombie_actions": 3
+        }
+      }
+    },
+    "retry|zombie|none": {
+      "impl": "retry",
+      "scenario": "zombie",
+      "mode": "none",
+      "trials": 20,
+      "errored": 0,
+      "completed": 20,
+      "needs_human": 0,
+      "trials_with_duplicate_charges": 20,
+      "duplicate_charge_rate": {
+        "ci_95": [
+          0.8315665290169147,
+          1
+        ]
+      },
+      "duplicate_charges_total": 80,
+      "trials_with_zombie_actions": 17,
+      "zombie_action_rate": {
+        "ci_95": [
+          0.6210731734546859,
+          0.9679290628145361
+        ]
+      },
+      "zombie_actions_total": 72,
+      "refused_stale_writes": 0,
+      "recovery_ms": {
+        "p50": 2127,
+        "p95": 2142,
+        "n": 20
+      },
+      "missing_charges_in_completed_runs": 0,
+      "by_fault_point": {
+        "before-step": {
+          "trials": 7,
+          "with_duplicates": 7,
+          "with_zombie_actions": 6
+        },
+        "before-charge": {
+          "trials": 7,
+          "with_duplicates": 7,
+          "with_zombie_actions": 5
+        },
+        "before-write": {
+          "trials": 3,
+          "with_duplicates": 3,
+          "with_zombie_actions": 3
+        },
+        "after-charge": {
+          "trials": 3,
+          "with_duplicates": 3,
+          "with_zombie_actions": 3
+        }
+      }
+    }
+  }
+}
